@@ -1,0 +1,18 @@
+# make dump of db
+## macOS/Linux:
+* sqlite3 data/db.sqlite .dump > data/db_dump.sql
+## Windows (PowerShell):
+* sqlite3 data\db.sqlite .dump > data\db_dump.sql
+
+
+
+# code for db dump recreate
+
+
+
+## macOS/Linux:
+* rm -f data/db.sqlite
+* sqlite3 data/db.sqlite < data/db_dump.sql
+## Windows (PowerShell):
+* Remove-Item -Force .\data\db.sqlite
+* Get-Content data\db_dump.sql | sqlite3 data\db.sqlite
