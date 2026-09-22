@@ -9,7 +9,8 @@
 </head>
 <body>
 
-
+<a href="pages/login%20page/loginPage.php"> <button>login </button></a>
+<a href="pages/singInPage/singInPage.php"> <button>signIn </button></a>
 
 </body>
 </html>
