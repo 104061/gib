@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"] ?? '';
     $password = $_POST["password"] ?? '';
 
-    if (SingUp($username, $password)) {
+    if (SignIn($username, $password)) {
         $_SESSION['username'] = $username;
         $_SESSION['password'] = $password;
         $_SESSION['id'] = GetUserIDAfterLogin();

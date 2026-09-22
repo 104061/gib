@@ -10,7 +10,7 @@
 <body>
 
 
-<form action="singInPage_bewerk.php" method="post">
+<form action="signInPage_bewerk.php" method="post">
 <label>username</label><input name="username">
 <label>password</label><input name="password">
 

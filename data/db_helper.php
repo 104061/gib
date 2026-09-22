@@ -1,21 +1,12 @@
 <?php
 
 
-function SingUp($username, $password){
+function SignIn($username, $password){
 
-   // global $conn;
-   // $query = "INSERT INTO user (username, password, 'Start datum', 'daily calories') VALUES (:username, :password, :date, :calories)";
-   // $stmt = $conn->prepare($query);
-   // $date = date("Y-m-d");
-   // $calories = 0;
-   // $stmt->bindParam(':username', $username);
-   // $stmt->bindParam(':password', $password);
-   // $stmt->bindParam(':date', $date);
-   // $stmt->bindParam(':calories', $calories);
-   // return $stmt->execute();
+
     global $conn;
 
-$query = "INSERT INTO user (username, password, `Start datum`, `daily calories`) VALUES (:username, :password, :date, :calories)";
+$query = "INSERT INTO users (username, password, `Start datum`, `daily calories`) VALUES (:username, :password, :date, :calories)";
 $stmt = $conn->prepare($query);
 
 $date = '2026-01-01';
@@ -34,7 +25,7 @@ return $stmt->execute();
 }
 function Login($username, $password){
     global $conn;
-    $query = "SELECT * FROM user WHERE username = :username AND password = :password";
+    $query = "SELECT * FROM users WHERE username = :username AND password = :password";
     $stmt = $conn->prepare($query);
     $stmt->bindParam(':username', $username);
     $stmt->bindParam(':password', $password);
