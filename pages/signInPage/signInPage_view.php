@@ -8,16 +8,9 @@
     <title>Document</title>
 </head>
 <body>
+    
 
 
-<form action="signInPage_bewerk.php" method="post">
-<label>email</label><input name="email">
-<label>password</label><input name="password">
-<label>dsplay name</label><input name="display_name">
-
-
-    <button type="submit">SignIn</button>
-</form>
 
 </body>
 </html>
