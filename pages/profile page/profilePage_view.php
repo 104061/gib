@@ -18,7 +18,7 @@
 
       $user = GetUser($_SESSION['id']);
       echo "you are logged in as ";
-      echo $user['username'];
+      echo $user['display_name'];
 
 
   }

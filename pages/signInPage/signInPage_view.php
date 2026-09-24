@@ -11,8 +11,9 @@
 
 
 <form action="signInPage_bewerk.php" method="post">
-<label>username</label><input name="username">
+<label>email</label><input name="email">
 <label>password</label><input name="password">
+<label>dsplay name</label><input name="display_name">
 
 
     <button type="submit">SignIn</button>

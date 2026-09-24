@@ -1,21 +1,22 @@
 <?php
 
 
-function SignIn($username, $password){
+function SignIn($email, $password, $display_name){
 
 
     global $conn;
 
-$query = "INSERT INTO users (username, password, `Start datum`, `daily calories`) VALUES (:username, :password, :date, :calories)";
+$query = "INSERT INTO users (email, display_name, password_hash, created_at, updated_at) VALUES (:email, :display_name, :password_hash, :created_at, :updated_at)";
 $stmt = $conn->prepare($query);
 
-$date = '2026-01-01';
-$calories = 0;
+$date = "00:00:00";
+$password_hash = password_hash($password, PASSWORD_DEFAULT);
+$stmt->bindParam(':display_name', $display_name);
+$stmt->bindParam(':password_hash', $password_hash);
+$stmt->bindParam(':email', $email);
+$stmt->bindParam(':created_at', $date);
+$stmt->bindParam(':updated_at', $date);
 
-$stmt->bindParam(':username', $username);
-$stmt->bindParam(':password', $password);
-$stmt->bindParam(':date', $date);
-$stmt->bindParam(':calories', $calories, PDO::PARAM_INT);
 
 return $stmt->execute();
 
@@ -23,11 +24,12 @@ return $stmt->execute();
 
 
 }
-function Login($username, $password){
+function Login($email, $password){
     global $conn;
-    $query = "SELECT * FROM users WHERE username = :username AND password = :password";
+    $query = "SELECT * FROM users WHERE email = :email AND password_hash = :password";
     $stmt = $conn->prepare($query);
-    $stmt->bindParam(':username', $username);
+    password_verify($password, PASSWORD_DEFAULT);
+    $stmt->bindParam(':email', $email);
     $stmt->bindParam(':password', $password);
     return $stmt->execute();
 
@@ -84,11 +86,11 @@ function GetUserIDAfterLogin()
 {
     global $conn;
 
-    $query = "SELECT id FROM user WHERE username = :username";
+    $query = "SELECT id FROM users WHERE email = :email";
 
     $stmt = $conn->prepare($query);
 
-    $stmt->bindParam(':username', $_SESSION['username']);
+    $stmt->bindParam(':email', $_SESSION['email']);
 
     $stmt->execute();
 
