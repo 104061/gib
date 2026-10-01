@@ -1,8 +1,8 @@
 # make dump of db
 ## macOS/Linux:
-* sqlite3 data/db.sqlite .dump > data/db_dump.sql
+* `sqlite3 data/db.sqlite .dump > data/db_dump.sql`
 ## Windows (PowerShell):
-* sqlite3 data\db.sqlite .dump > data\db_dump.sql
+* `sqlite3 data\db.sqlite .dump > data\db_dump.sql`
 
 
 
@@ -11,8 +11,13 @@
 
 
 ## macOS/Linux:
-* rm -f data/db.sqlite
-* sqlite3 data/db.sqlite < data/db_dump.sql
+* `rm -f data/db.sqlite`
+* `sqlite3 data/db.sqlite < data/db_dump.sql`
 ## Windows (PowerShell):
-* Remove-Item -Force .\data\db.sqlite
-* Get-Content data\db_dump.sql | sqlite3 data\db.sqlite
+* `Remove-Item -Force .\data\db.sqlite`
+* `Get-Content data\db_dump.sql | sqlite3 data\db.sqlite`
+
+## how to rebuild the tailwind 
+* `npm ci`
+* `npm run build:css`
+* during development run `npm run watch:css` to watch for changes in the tailwind files and rebuild the css automatically
