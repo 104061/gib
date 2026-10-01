@@ -80,7 +80,17 @@ function AcceptFriendRequest(){}
 function RemoveFriend(){}
 function SetMaxDailyCaloriesAmount(){}
 function GetMaxDailyCaloriesAmount(){}
-function GetTodayCaloriesAmount(){}
+function GetTodayCaloriesAmount(){
+   // session_start();
+   // global $conn;
+   // $query = "SELECT * FROM users WHERE ID = :id";
+   // $stmt = $conn->prepare($query);
+   // $stmt->bindParam(':id', $_SESSION['id']);
+   // $stmt->execute();
+
+
+
+}
 
 function GetUserIDAfterLogin()
 {
