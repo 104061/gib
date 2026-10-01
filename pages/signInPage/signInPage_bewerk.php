@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['display_name'] = $display_name;
         $_SESSION['id'] = GetUserIDAfterLogin();
         $_SESSION['loggedIn'] = true;
-        header("Location: ../profile page/profilePage.php");
+        header("Location: ../Settings/Settings.php");
         exit;
     } else {
         $error = "Invalid username or password";
