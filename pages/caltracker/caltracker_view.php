@@ -6,6 +6,7 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Caltracker | GIB</title>
+    <link rel="stylesheet" href="../../src/output.css">
 </head>
 <body>
 <nav class="bg-yellow-400 fixed w-full z-20 top-0 start-0 border-b border-amber-200">
