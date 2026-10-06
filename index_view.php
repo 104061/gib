@@ -48,16 +48,16 @@
                     <a href="#" class="block py-2 px-3 text-heading rounded bg-amber-400 rounded md:bg-amber-100 md:pl-3 md:pr-3" aria-current="page">Membership</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Zenmode</a>
+                    <a href="./pages/zenmode/zenmode.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Zenmode</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">FiTrack</a>
+                    <a href="./pages/fitagenda/fitagenda.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">FiTrack</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">TracKcal</a>
+                    <a href="./pages/caltracker/caltracker.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">TracKcal</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Contact</a>
+                    <a href="./pages/contact/contact.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Contact</a>
                 </li>
             </ul>
         </div>
