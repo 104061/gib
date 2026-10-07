@@ -11,7 +11,7 @@
 <body>
 <nav class="bg-yellow-400 fixed w-full z-20 top-0 start-0 border-b border-amber-200">
     <div class="max-w-screen-xl flex flex-wrap items-center justify-between  mx-auto p-4">
-        <a href="./index.php" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <a href="../../index.php" class="flex items-center space-x-3 rtl:space-x-reverse">
             <img src="media/gibLogo.png" class="h-18" alt="Flowbite Logo" />
             <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">GIB</span>
         </a>
@@ -28,10 +28,10 @@
                 </div>
                 <ul class="p-2 text-sm text-body font-medium" aria-labelledby="user-menu-button">
                     <li>
-                        <a href="#" class="inline-flex items-center w-full p-2 hover:bg-amber-100 hover:text-heading rounded">Settings</a>
+                        <a href="../Settings/Settings.php" class="inline-flex items-center w-full p-2 hover:bg-amber-100 hover:text-heading rounded">Settings</a>
                     </li>
                     <li>
-                        <a href="#" class="inline-flex items-center w-full p-2 hover:bg-amber-100 hover:text-heading rounded">Sign out</a>
+                        <a href="" class="inline-flex items-center w-full p-2 hover:bg-amber-100 hover:text-heading rounded">Sign out</a>
                     </li>
                 </ul>
             </div>
@@ -43,19 +43,19 @@
         <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-user">
             <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border  rounded-base bg-amber-100 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent ">
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded bg-amber-400 rounded md:bg-amber-100 md:pl-3 md:pr-3" aria-current="page">Membership</a>
+                    <a href="../../index.php#membership-holder" class="block py-2 px-3 text-heading rounded bg-amber-400 rounded md:bg-amber-100 md:pl-3 md:pr-3" aria-current="page">Membership</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Zenmode</a>
+                    <a href="../zenmode/zenmode.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Zenmode</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">FiTrack</a>
+                    <a href="../fitagenda/fitagenda.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">FiTrack</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">TracKcal</a>
+                    <a href="../caltracker/caltracker.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">TracKcal</a>
                 </li>
                 <li>
-                    <a href="#" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Contact</a>
+                    <a href="../contact/contact.php" class="block py-2 px-3 text-heading rounded md:hover:bg-amber-100 md:pl-3 md:pr-3">Contact</a>
                 </li>
             </ul>
         </div>
