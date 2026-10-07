@@ -63,8 +63,25 @@
         </div>
     </div>
 </nav>
-<section class="bg-amber-100 h-screen flex">
-
+<section class="bg-amber-100">
+<hero>
+    <div
+            class="hero min-h-screen"
+            style="background-image: url(https://img.daisyui.com/images/stock/photo-1507358522600-9f71e620c44e.webp);"
+    >
+        <div class="hero-overlay"></div>
+        <div class="hero-content text-neutral-content text-center">
+            <div class="max-w-md">
+                <h1 class="mb-5 text-8xl text-green-200 font-bold">GIB-FIT</h1>
+                <p class="mb-5">
+                    De ruimte voor jouw gezondheid
+                </p>
+                <button class="btn btn-primary">FiTrack</button>
+                <button class="btn text-white capitalize transition-colors duration-300 transform border-violet-950 bg-violet-950 hover:bg-violet-900 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50 ">TracKcal</button>
+            </div>
+        </div>
+    </div>
+</hero>
 </section>
 
 <script src="node_modules/flowbite/dist/flowbite.min.js" defer></script>
