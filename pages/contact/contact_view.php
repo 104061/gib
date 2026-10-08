@@ -6,8 +6,9 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Contact | GIB</title>
+    <link rel="stylesheet" href="../../src/output.css">
 </head>
 <body>
-
+<?php include dirname(__DIR__, 2) . '/navigation.php'; ?>
 </body>
 </html>

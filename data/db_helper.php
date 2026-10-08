@@ -110,7 +110,7 @@ function GetUserIDAfterLogin()
 }
 function GetUser($id){
   global $conn;
-  $query = "SELECT * FROM user WHERE id = :id";
+  $query = "SELECT * FROM users WHERE id = :id";
   $stmt = $conn->prepare($query);
   $stmt->bindParam(':id', $id);
   $stmt->execute();

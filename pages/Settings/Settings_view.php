@@ -1,4 +1,5 @@
 <?php
+
 //
 //session_start();
 //
@@ -25,6 +26,7 @@
     <link rel="stylesheet" href="../../src/output.css">
 </head>
 <body>
+<?php include dirname(__DIR__, 2) . '/navigation.php'; ?>
 <section class="bg-amber-100 h-screen flex flex-col">
     <main class="flex-8">
 
