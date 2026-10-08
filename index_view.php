@@ -76,7 +76,7 @@
                 <p class="mb-5">
                     De ruimte voor jouw gezondheid!
                 </p>
-                <button class="btn btn-primary">FiTrack</button>
+                <button class="btn text-black capitalize transition-colors duration-300 transform border-amber-100 bg-amber-100 hover:bg-amber-300 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50 ">FiTrack</button>
                 <button class="btn text-white capitalize transition-colors duration-300 transform border-violet-950 bg-violet-950 hover:bg-violet-900 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50 ">TracKcal</button>
             </div>
         </div>
