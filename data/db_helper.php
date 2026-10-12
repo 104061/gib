@@ -18,7 +18,8 @@ $stmt->bindParam(':created_at', $date);
 $stmt->bindParam(':updated_at', $date);
 
 
-return $stmt->execute();
+echo $stmt->execute();
+return false;
 
 
 
