@@ -24,7 +24,7 @@ $navItems = [
 ];
 ?>
 <nav class="bg-yellow-400 fixed w-full z-20 top-0 start-0 border-b border-amber-200">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto ">
         <a href="<?php echo htmlspecialchars($baseUrl . '/index.php', ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center space-x-3 rtl:space-x-reverse">
             <img src="<?php echo htmlspecialchars($logoImg, ENT_QUOTES, 'UTF-8'); ?>" class="h-18" alt="GIB logo" />
             <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">GIB</span>

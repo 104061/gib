@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="../../src/output.css">
 </head>
 <body>
-<?php include dirname(__DIR__, 2) . '/navigation.php'; ?>
+<?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
 <form action="loginPage_bewerk.php" method="post">
 <label>email</label><input type="email" name="email">
@@ -17,7 +17,7 @@
 
     <button type="submit">Login</button>
 </form>
-
+<?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
 <script src="../../node_modules/flowbite/dist/flowbite.min.js" defer></script>
 </body>
 </html>
