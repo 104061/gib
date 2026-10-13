@@ -8,7 +8,9 @@
     <title>FitAgenda | GIB</title>
     <link rel="stylesheet" href="../../src/output.css">
 </head>
-<body>
+<body class="bg-amber-100 w-screen h-screen">
 <?php include dirname(__DIR__, 2) . '/navigation.php'; ?>
+
+<section class="justify-self-center bg-amber-300 w-32 h-32" id=""></section>
 </body>
 </html>
