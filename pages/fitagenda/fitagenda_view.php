@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../../src/output.css">
 </head>
 <body>
-<?php include dirname(__DIR__, 2) . '/navigation.php'; ?>
+<?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
+    <section class="bg-red-400 w-full h-64 justify-center justify-self-center" id="stats-holder"></section>
+<?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
 </body>
 </html>
