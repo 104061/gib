@@ -16,7 +16,7 @@ $logoImg = $baseUrl . '/media/gibLogo.png';
 
 
 $navItems = [
-    ['label' => 'Membership', 'href' => $baseUrl . '/index.php', 'match' => stripos($scriptName, '/index.php') !== false],
+    ['label' => 'Membership', 'href' => $baseUrl . '/index.php#membership', 'match' => stripos($scriptName, '/index.php') !== false],
     ['label' => 'Zenmode', 'href' => $baseUrl . '/pages/zenmode/zenmode.php', 'match' => stripos($scriptName, '/pages/zenmode/zenmode.php') !== false],
     ['label' => 'FiTrack', 'href' => $baseUrl . '/pages/fitagenda/fitagenda.php', 'match' => stripos($scriptName, '/pages/fitagenda/fitagenda.php') !== false],
     ['label' => 'TracKcal', 'href' => $baseUrl . '/pages/caltracker/caltracker.php', 'match' => stripos($scriptName, '/pages/caltracker/caltracker.php') !== false],
@@ -25,7 +25,7 @@ $navItems = [
 ?>
 <nav class="bg-yellow-400 sticky w-full z-20 top-0 border-b border-amber-200">
     <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto ">
-        <a href="<?php echo htmlspecialchars($baseUrl . '/index.php', ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <a href="<?php echo htmlspecialchars($baseUrl . '/index.php#hero', ENT_QUOTES, 'UTF-8'); ?>" class="flex items-center space-x-3 rtl:space-x-reverse">
             <img src="<?php echo htmlspecialchars($logoImg, ENT_QUOTES, 'UTF-8'); ?>" class="h-18" alt="GIB logo" />
             <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">GIB</span>
         </a>
