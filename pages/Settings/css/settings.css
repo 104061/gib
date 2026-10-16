@@ -1,0 +1,62 @@
+[hidden] {
+    display: none !important;
+}
+
+.avatar-placeholder {
+    background-color: #fff;
+    background-image:
+            linear-gradient(45deg, #ececec 25%, transparent 25%),
+            linear-gradient(-45deg, #ececec 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #ececec 75%),
+            linear-gradient(-45deg, transparent 75%, #ececec 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.account-tab[aria-selected="true"] {
+    border-color: #78716c;
+}
+
+.profile-pic {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 9rem;
+    height: 9rem;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Preserve the checkerboard until an image is selected. */
+.profile-pic.has-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.profile-pic span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.profile-pic:hover span,
+.profile-pic:focus-visible span {
+    opacity: 1;
+}
+
+.profile-pic:focus-visible {
+    outline: 3px solid #4b0076;
+    outline-offset: 4px;
+}
+
