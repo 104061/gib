@@ -12,7 +12,7 @@
 
 </head>
 
-<body class="m-0 flex min-h-screen flex-col bg-[#fffbe7] font-sans text-stone-900">
+<body class="m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900">
 
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
@@ -31,7 +31,7 @@
                             role="tab"
                             aria-selected="false"
                             aria-controls="settings-panel"
-                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91]">
+                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad] text-xs font-normal  text-black shadow-sm hover:bg-[#ffed91] dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950">
                         Settings
                     </button>
 
@@ -42,7 +42,7 @@
                             aria-selected="false"
                             aria-controls="preferences-panel"
                             tabindex="-1"
-                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91]">
+                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad]  text-xs font-normal text-black shadow-sm hover:bg-[#ffed91] dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950">
                         Preferences
                     </button>
                 </div>
@@ -50,7 +50,7 @@
                 <button
                         id="logout-button"
                         type="button"
-                        class="btn mt-6 h-10 min-h-0 w-full rounded-2xl border-0 bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91]">
+                        class="btn mt-6 h-10 min-h-0 w-full rounded-2xl border-0 bg-[#fff3ad] text-xs font-normal  text-black shadow-sm dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950 hover:bg-[#ffed91]">
                     Log out
                 </button>
             </aside>
@@ -59,7 +59,7 @@
                     role="tabpanel"
                     aria-labelledby="settings-tab"
                     tabindex="0"
-                    class="card w-full rounded-lg bg-[#fff3ad] shadow-md">
+                    class="card w-full rounded-lg bg-[#fff3ad] dark:bg-gray-900 shadow-md dark:text-white">
 
                 <div class="card-body block p-5 sm:p-6">
                     <form
@@ -99,7 +99,7 @@
                                         type="text"
                                         autocomplete="nickname"
                                         placeholder="Value"
-                                        class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
+                                        class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 dark:text-white dark:placeholder:text-stone-900 dark:border-stone-900 px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
                             </div>
 
                             <div>
@@ -109,7 +109,7 @@
                                 <select
                                         id="timezone"
                                         name="timezone"
-                                        class="select select-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs font-normal text-stone-900 focus:outline-purple-900">
+                                        class="select select-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 px-3 text-xs font-normal text-stone-900 focus:outline-purple-900">
                                     <option value="">Select time zone</option>
                                     <option value="UTC14">UTC+14</option>
                                     <option value="UTC13">UTC+13</option>
@@ -160,7 +160,7 @@
                                         autocomplete="new-password"
                                         placeholder="Value"
                                         minlength="8"
-                                        class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
+                                        class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 dark:text-white dark:placeholder:text-stone-900 dark:border-stone-900 px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
                             </div>
 
                             <div>
@@ -173,7 +173,7 @@
                                         type="password"
                                         autocomplete="new-password"
                                         placeholder="Value"
-                                        class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
+                                        class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 px-3 text-xs dark:text-white dark:placeholder:text-stone-900 dark:border-stone-900 placeholder:text-stone-400 text-stone-900 focus:outline-purple-900">
                             </div>
 
                             <button
@@ -192,7 +192,7 @@
                     aria-labelledby="preferences-tab"
                     tabindex="0"
                     hidden
-                    class="card w-full max-w-72 rounded-lg bg-[#fff3ad] shadow-md">
+                    class="card w-full max-w-72 rounded-lg bg-[#fff3ad] shadow-md dark:text-white dark:bg-gray-900">
 
                 <form id="preferences-form" class="card-body block space-y-4 p-5">
                     <div>
@@ -204,7 +204,7 @@
                                 min="1"
                                 step="0.1"
                                 placeholder="Value"
-                                class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
+                                class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 dark:text-white dark:placeholder:text-stone-900 dark:border-stone-900 px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
                     </div>
 
                     <div>
@@ -218,7 +218,7 @@
                                 min="1"
                                 step="1"
                                 placeholder="Value"
-                                class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
+                                class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 dark:text-white dark:placeholder:text-stone-900 dark:border-stone-900 px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
                     </div>
 
                     <div>
@@ -232,7 +232,7 @@
                                 min="0"
                                 step="1"
                                 placeholder="Value"
-                                class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
+                                class="input input-bordered h-9 min-h-0 w-full rounded-md border-stone-200 bg-white dark:bg-gray-400 dark:text-white dark:placeholder:text-stone-900 dark:border-stone-900 px-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-purple-900">
                     </div>
 
                     <label for="dark-mode" class="flex cursor-pointer flex-col items-start gap-2 text-xs">
@@ -241,7 +241,7 @@
                                 id="dark-mode"
                                 name="dark_mode"
                                 type="checkbox"
-                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white text-purple-900">
+                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 dark:text-pink text-purple-900">
                     </label>
 
                     <label for="animations" class="flex cursor-pointer flex-col items-start gap-2 text-xs">
@@ -250,7 +250,7 @@
                                 id="animations"
                                 name="animations"
                                 type="checkbox"
-                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white text-purple-900">
+                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 dark:text-pink text-purple-900">
                     </label>
 
                     <button
