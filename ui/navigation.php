@@ -57,7 +57,7 @@ $navItems = [
             <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border dark:border-heading rounded-base bg-amber-100 dark:bg-blue-950 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent ">
                 <?php foreach ($navItems as $item): ?>
                     <li>
-                        <a href="<?php echo htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8'); ?>" class="block py-2 px-3 text-heading dark:text-white rounded <?php echo $item['match'] ? 'bg-amber-400 md:bg-amber-100 dark:bg-heading md:dark:bg-heading' : 'md:hover:bg-amber-100 dark:hover:bg-heading'; ?> md:pl-3 md:pr-3" <?php echo $item['match'] ? 'aria-current="page"' : ''; ?>><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+                        <a href="<?php echo htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8'); ?>" class=" transition-colors duration-300 transform block py-2 px-3 text-heading dark:text-white rounded <?php echo $item['match'] ? ' bg-amber-400 md:bg-amber-100 dark:bg-heading md:dark:bg-heading' : 'md:hover:bg-amber-100 dark:hover:bg-heading'; ?> md:pl-3 md:pr-3" <?php echo $item['match'] ? 'aria-current="page"' : ''; ?>><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
                     </li>
                 <?php endforeach; ?>
             </ul>
