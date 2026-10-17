@@ -8,6 +8,7 @@ $baseUrl = $scriptDir;
 if ($pagesPosition !== false) {
     $baseUrl = substr($scriptDir, 0, $pagesPosition);
 }
+$baseUrl = rtrim($baseUrl, '/');
 
 $flowbiteSrc = $baseUrl . '/node_modules/flowbite/dist/flowbite.min.js';
 $profileImg = $baseUrl . '/media/gibLogo.png';
@@ -54,14 +55,71 @@ $navItems = [
             </button>
         </div>
         <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-user">
-            <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border dark:border-heading rounded-base bg-amber-100 dark:bg-blue-950 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent ">
+            <ul id="primary-navigation-links" class="relative font-medium flex flex-col p-4 md:p-0 mt-4 border dark:border-heading rounded-base bg-amber-100 dark:bg-blue-950 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent">
+                <li id="navigation-highlight" aria-hidden="true" class="pointer-events-none absolute left-0 top-0 z-0 hidden list-none rounded-lg bg-amber-100 opacity-0 dark:bg-heading md:block"></li>
                 <?php foreach ($navItems as $item): ?>
                     <li>
-                        <a href="<?php echo htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8'); ?>" class=" transition-colors duration-300 transform block py-2 px-3 text-heading dark:text-white rounded <?php echo $item['match'] ? ' bg-amber-400 md:bg-amber-100 dark:bg-heading md:dark:bg-heading' : 'md:hover:bg-amber-100 dark:hover:bg-heading'; ?> md:pl-3 md:pr-3" <?php echo $item['match'] ? 'aria-current="page"' : ''; ?>><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+                        <a data-nav-link href="<?php echo htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8'); ?>" class="relative z-10 block rounded px-3 py-2 text-heading dark:text-white hover:bg-amber-100 dark:hover:bg-heading md:bg-transparent md:hover:bg-transparent md:dark:bg-transparent md:dark:hover:bg-transparent md:pl-3 md:pr-3 <?php echo $item['match'] ? 'bg-amber-400 dark:bg-heading md:bg-transparent md:dark:bg-transparent' : ''; ?>" <?php echo $item['match'] ? 'aria-current="page"' : ''; ?>><?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?></a>
                     </li>
                 <?php endforeach; ?>
             </ul>
         </div>
     </div>
 </nav>
+<script>
+    (() => {
+        const navigation = document.getElementById('primary-navigation-links');
+        const highlight = document.getElementById('navigation-highlight');
+        if (!navigation || !highlight) {
+            return;
+        }
+
+        const activeLink = navigation.querySelector('[data-nav-link][aria-current="page"]');
+        const desktopLayout = window.matchMedia('(min-width: 768px)');
+
+        function moveHighlight(link) {
+            if (!link || !desktopLayout.matches) {
+                highlight.style.opacity = '0';
+                return;
+            }
+
+            const linkBounds = link.getBoundingClientRect();
+            const navigationBounds = navigation.getBoundingClientRect();
+            highlight.style.width = `${linkBounds.width}px`;
+            highlight.style.height = `${linkBounds.height}px`;
+            highlight.style.transform = `translate(${linkBounds.left - navigationBounds.left}px, ${linkBounds.top - navigationBounds.top}px)`;
+            highlight.style.opacity = '1';
+        }
+
+        highlight.style.transition = 'none';
+        moveHighlight(activeLink);
+        highlight.getBoundingClientRect();
+        window.requestAnimationFrame(() => {
+            highlight.style.transition = 'transform 300ms ease-in-out, width 300ms ease-in-out, height 300ms ease-in-out';
+        });
+
+        navigation.addEventListener('pointerover', (event) => {
+            if (event.pointerType === 'mouse') {
+                const link = event.target.closest('[data-nav-link]');
+                if (link && navigation.contains(link)) {
+                    moveHighlight(link);
+                }
+            }
+        });
+        navigation.addEventListener('pointerleave', () => moveHighlight(activeLink));
+        navigation.addEventListener('focusin', (event) => {
+            const link = event.target.closest('[data-nav-link]');
+            if (link && navigation.contains(link)) {
+                moveHighlight(link);
+            }
+        });
+        navigation.addEventListener('focusout', (event) => {
+            if (!navigation.contains(event.relatedTarget)) {
+                moveHighlight(activeLink);
+            }
+        });
+        desktopLayout.addEventListener('change', () => moveHighlight(activeLink));
+        window.addEventListener('resize', () => moveHighlight(activeLink));
+    })();
+</script>
 <script src="<?php echo htmlspecialchars($flowbiteSrc, ENT_QUOTES, 'UTF-8'); ?>" defer></script>

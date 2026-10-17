@@ -10,3 +10,8 @@
     --input-bg-primary: #D9D9D9;
     scroll-behavior: smooth;
 }
+
+#hero,
+#membership {
+    scroll-margin-top: 5rem;
+}
