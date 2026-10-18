@@ -17,7 +17,7 @@ $logoImg = $baseUrl . '/media/gibLogo.png';
 
 
 $navItems = [
-    ['label' => 'Membership', 'href' => $baseUrl . '/index.php#membership', 'match' => stripos($scriptName, '/index.php') !== false],
+    ['label' => 'Lidmaatschap', 'href' => $baseUrl . '/index.php#membership', 'match' => stripos($scriptName, '/index.php') !== false],
     ['label' => 'Zenmode', 'href' => $baseUrl . '/pages/zenmode/zenmode.php', 'match' => stripos($scriptName, '/pages/zenmode/zenmode.php') !== false],
     ['label' => 'FiTrack', 'href' => $baseUrl . '/pages/fitagenda/fitagenda.php', 'match' => stripos($scriptName, '/pages/fitagenda/fitagenda.php') !== false],
     ['label' => 'TracKcal', 'href' => $baseUrl . '/pages/caltracker/caltracker.php', 'match' => stripos($scriptName, '/pages/caltracker/caltracker.php') !== false],
@@ -32,7 +32,7 @@ $navItems = [
         </a>
         <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
             <button type="button" class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-neutral-tertiary" id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown" data-dropdown-placement="bottom">
-                <span class="sr-only">Open user menu</span>
+                <span class="sr-only">Gebruikersmenu openen</span>
                 <img class="w-8 h-8 rounded-full" src="<?php echo htmlspecialchars($profileImg, ENT_QUOTES, 'UTF-8'); ?>" alt="user photo">
             </button>
             <div class="z-50 hidden bg-amber-200 dark:bg-gray-700 border dark:border-gray-400 border-black rounded-base shadow-lg w-44" id="user-dropdown">
@@ -42,15 +42,15 @@ $navItems = [
                 </div>
                 <ul class="p-2 text-sm text-body dark:text-gray-300 font-medium" aria-labelledby="user-menu-button">
                     <li>
-                        <a href="<?php echo htmlspecialchars($baseUrl . '/pages/Settings/Settings.php', ENT_QUOTES, 'UTF-8'); ?>" class="inline-flex items-center w-full p-2 hover:bg-amber-100 hover:text-heading rounded">Settings</a>
+                        <a href="<?php echo htmlspecialchars($baseUrl . '/pages/Settings/Settings.php', ENT_QUOTES, 'UTF-8'); ?>" class="inline-flex items-center w-full p-2 hover:bg-amber-100 hover:text-heading rounded">Instellingen</a>
                     </li>
                     <li>
-                        <a href="#" class="inline-flex items-center w-full p-2 hover:bg-amber-100 dark:hover:bg-violet-900 hover:text-heading rounded">Sign out</a>
+                        <a href="#" class="inline-flex items-center w-full p-2 hover:bg-amber-100 dark:hover:bg-violet-900 hover:text-heading rounded">Uitloggen</a>
                     </li>
                 </ul>
             </div>
             <button data-collapse-toggle="navbar-user" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body dark:text-white rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-user" aria-expanded="false">
-                <span class="sr-only">Open main menu</span>
+                <span class="sr-only">Hoofdmenu openen</span>
                 <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" /></svg>
             </button>
         </div>
