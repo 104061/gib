@@ -1,9 +1,6 @@
 
 <?php
-// Start session before any HTML output.
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+
 
 $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 $scriptDir = str_replace('\\', '/', dirname($scriptName));
@@ -94,11 +91,11 @@ $navItems = [
                 >
                     <div class="px-4 py-3 text-sm border-b border-black dark:border-gray-400">
                         <span class="block text-heading dark:text-white font-medium">
-                            Joseph McFall
+                           <?php  if(!empty($_SESSION['username'])) echo $_SESSION['username']; ?>
                         </span>
 
                         <span class="block text-body dark:text-gray-300 truncate">
-                            name@flowbite.com
+                             <?php  if(!empty($_SESSION['email'])) echo $_SESSION['email']; ?>
                         </span>
                     </div>
 
