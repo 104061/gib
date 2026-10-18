@@ -7,12 +7,87 @@
     <title>FitAgenda | GIB</title>
     <link rel="stylesheet" href="../../src/output.css">
 </head>
+    <style>
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    body > main {
+        flex: 1;
+    }
+
+    body > .footer {
+        flex-shrink: 0;
+        width: 100%;
+        margin-top: auto;
+    }
+
+    footer {
+        position: static;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .rainbow-bg{
+        animation: rainbow-bg 2.5s linear;
+        animation-iteration-count: infinite;
+    }
+
+    @keyframes rainbow-bg{
+        100%,0%{
+            background-color: rgb(255,0,0);
+        }
+        8%{
+            background-color: rgb(255,127,0);
+        }
+        16%{
+            background-color: rgb(255,255,0);
+        }
+        25%{
+            background-color: rgb(127,255,0);
+        }
+        33%{
+            background-color: rgb(0,255,0);
+        }
+        41%{
+            background-color: rgb(0,255,127);
+        }
+        50%{
+            background-color: rgb(0,255,255);
+        }
+        58%{
+            background-color: rgb(0,127,255);
+        }
+        66%{
+            background-color: rgb(0,0,255);
+        }
+        75%{
+            background-color: rgb(127,0,255);
+        }
+        83%{
+            background-color: rgb(255,0,255);
+        }
+        91%{
+            background-color: rgb(255,0,127);
+        }
+    }
+</style>
 <body class="min-h-screen bg-white text-neutral-800 dark:bg-gray-900 dark:text-gray-100">
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
-<main>
-    <section class="bg-amber-50 px-4 py-8 sm:px-6 lg:px-8 dark:bg-violet-950" aria-labelledby="plan-heading">
-        <div class="mx-auto max-w-6xl rounded-lg border border-neutral-200 bg-white p-5 sm:p-6 dark:border-gray-600 dark:bg-gray-800">
+<main class="bg-linear-to-b from-amber-200 via-white to-white dark:from-violet-950 dark:via-gray-900 dark:to-gray-600">
+    <section
+            class="px-4 py-8 sm:px-6 lg:px-8"
+            aria-labelledby="plan-heading"
+    >
+    <div class="mx-auto max-w-6xl rounded-lg border border-neutral-200 bg-white p-5 sm:p-6 dark:border-gray-600 dark:bg-gray-800">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="text-sm text-neutral-600 dark:text-gray-300">Locked view</p>
@@ -43,7 +118,7 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8" aria-label="FitAgenda">
+    <section class=" mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8" aria-label="FitAgenda">
         <div class="mb-6 flex flex-wrap gap-1" role="tablist" aria-label="FitAgenda sections">
             <button id="calendar-tab" type="button" role="tab" aria-selected="true" aria-controls="calendar-panel" tabindex="0" class="rounded-lg bg-neutral-100 px-3 py-2 text-sm font-medium dark:bg-gray-700">Calendar</button>
             <button id="exercises-tab" type="button" role="tab" aria-selected="false" aria-controls="exercises-panel" tabindex="-1" class="rounded-lg px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-gray-700">Exercise library</button>
@@ -91,15 +166,15 @@
                 <section id="upcoming" class="rounded-lg border border-neutral-200 bg-white p-5 dark:border-gray-600 dark:bg-gray-800" aria-labelledby="upcoming-heading">
                     <h2 id="upcoming-heading" class="mb-3 font-semibold">Upcoming</h2>
                     <ul class="space-y-3">
-                        <li class="rounded-lg bg-neutral-100 p-3 dark:bg-gray-700">
+                        <li class="rounded-xs bg-neutral-100 p-3 dark:bg-gray-700">
                             <p class="font-semibold">Tuesday</p>
                             <p class="text-sm text-neutral-700 dark:text-gray-300">Push-ups · 3 sets · 12 reps</p>
                         </li>
-                        <li class="rounded-lg bg-neutral-100 p-3 dark:bg-gray-700">
+                        <li class="rounded-xs bg-neutral-100 p-3 dark:bg-gray-700">
                             <p class="font-semibold">Wednesday</p>
                             <p class="text-sm text-neutral-700 dark:text-gray-300">Lunges · 3 sets · 12 reps</p>
                         </li>
-                        <li class="rounded-lg bg-neutral-100 p-3 dark:bg-gray-700">
+                        <li class="rounded-xs bg-neutral-100 p-3 dark:bg-gray-700">
                             <p class="font-semibold">Thursday</p>
                             <p class="text-sm text-neutral-700 dark:text-gray-300">Plank · 3 sets · 45 sec</p>
                         </li>
@@ -295,8 +370,9 @@
     </section>
 </main>
 
-<?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
-
+<div class="footer w-full shrink-0">
+    <?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
+</div>
 <script>
     (() => {
         const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -449,14 +525,14 @@
                 dayButton.textContent = String(date.getDate());
                 dayButton.setAttribute('aria-label', formatDate(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
                 dayButton.setAttribute('aria-pressed', String(isSelected));
-                dayButton.className = 'flex aspect-square items-center justify-center rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400 dark:focus:ring-amber-300 ';
+                dayButton.className = 'flex aspect-square items-center justify-center shadow-xs shadow-purple-100 text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400 dark:focus:ring-amber-300 ';
                 dayButton.className += isSelected
                     ? 'bg-amber-200 font-semibold text-neutral-900 dark:bg-violet-800 dark:text-white'
                     : isCurrentMonth
-                        ? 'bg-neutral-100 hover:bg-neutral-200 dark:bg-gray-700 dark:hover:bg-gray-600'
-                        : 'bg-neutral-50 text-neutral-400 hover:bg-neutral-100 dark:bg-gray-800 dark:text-gray-500 dark:hover:bg-gray-700';
+                        ? 'bg-neutral-200 hover:bg-neutral-300 dark:bg-gray-700 dark:hover:bg-gray-600'
+                        : 'bg-neutral-50 text-neutral-400 hover:bg-neutral-200 dark:bg-gray-800 dark:text-gray-500 dark:hover:bg-gray-700';
                 if (isToday && !isSelected) {
-                    dayButton.className += ' ring-1 ring-amber-400';
+                    dayButton.className += ' ring-1 ring-purple-400 rainbow-bg';
                 }
                 dayButton.addEventListener('click', () => {
                     selectedDate.setTime(date.getTime());
