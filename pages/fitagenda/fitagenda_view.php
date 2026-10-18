@@ -74,7 +74,7 @@
         }
 
         .agenda-content {
-            width: min(100%, 80rem);
+            width: min(100%, 88rem);
             padding-top: 2rem;
             padding-bottom: 4rem;
         }
@@ -117,24 +117,48 @@
             letter-spacing: -.025em;
         }
 
+        .fitagenda-page .calendar-weekdays,
         .fitagenda-page #calendar-days {
-            gap: .35rem;
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: .5rem;
         }
 
         .fitagenda-page #calendar-days button {
-            max-width: 3.5rem;
-            border-radius: 50% !important;
-            background: transparent !important;
+            width: 100%;
+            max-width: none;
+            justify-self: stretch;
+            aspect-ratio: 1;
+            border: 1px solid #e4dfd4 !important;
+            border-radius: 0 !important;
+            background: #efede7 !important;
+            color: #38332b;
+            font-size: clamp(.95rem, 1.15vw, 1.1rem);
+            font-weight: 500;
+        }
+
+        @media (min-width: 1024px) {
+            .fitagenda-page #calendar-panel > div {
+                grid-template-columns: minmax(0, 2.2fr) minmax(18rem, 1fr);
+                gap: 2.5rem;
+            }
+
+            .fitagenda-page #calendar {
+                grid-column: span 1;
+            }
         }
 
         .fitagenda-page #calendar-days button:hover {
-            background: #eee8dc !important;
+            border-color: #c69a37 !important;
+            background: #e8d7a7 !important;
         }
 
         .fitagenda-page #calendar-days button[aria-pressed="true"] {
             color: #fff !important;
+            border-color: #312b24 !important;
             background: #312b24 !important;
-            box-shadow: 0 4px 12px rgb(49 43 36 / 20%);
+            box-shadow: inset 0 -3px 0 #d8aa43;
         }
 
         .fitagenda-page #summary {
@@ -259,7 +283,8 @@
             }
 
             .fitagenda-page #calendar-days button:hover {
-                background: #302b32 !important;
+                border-color: #927442 !important;
+                background: #39323d !important;
             }
 
             .fitagenda-page #calendar-days button {
@@ -267,16 +292,18 @@
             }
 
             .fitagenda-page #calendar-days button:not([aria-pressed="true"]):not(.bg-neutral-50) {
-                background: transparent !important;
+                background: #29252e !important;
             }
 
             .fitagenda-page #calendar-days button.bg-neutral-50 {
                 color: #827a87 !important;
-                background: transparent !important;
+                border-color: #38323d !important;
+                background: #211e26 !important;
             }
 
             .fitagenda-page #calendar-days button[aria-pressed="true"] {
                 color: #211b12 !important;
+                border-color: #f0c75e !important;
                 background: #f0c75e !important;
             }
 
@@ -345,6 +372,15 @@
             .agenda-hero-content > div:last-child article {
                 padding-inline: .6rem;
             }
+
+            .fitagenda-page .calendar-weekdays,
+            .fitagenda-page #calendar-days {
+                gap: .25rem;
+            }
+
+            .fitagenda-page #calendar-days button {
+                font-size: .95rem;
+            }
         }
     </style>
 </head>
@@ -387,7 +423,7 @@
         </div>
     </section>
 
-    <section class="agenda-content mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-6 lg:px-8" aria-label="FitAgenda">
+    <section class="agenda-content mx-auto w-full max-w-7xl flex-1 px-4 py-7 sm:px-6 lg:px-8" aria-label="FitAgenda">
         <div class="mb-6 flex flex-wrap gap-1" role="tablist" aria-label="Onderdelen van FitAgenda">
             <button id="calendar-tab" type="button" role="tab" aria-selected="true" aria-controls="calendar-panel" tabindex="0" class="rounded-lg bg-neutral-100 px-3 py-2 text-sm font-medium dark:bg-gray-700">Agenda</button>
             <button id="exercises-tab" type="button" role="tab" aria-selected="false" aria-controls="exercises-panel" tabindex="-1" class="rounded-lg px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-gray-700">Oefeningen</button>
@@ -409,7 +445,7 @@
                         <button id="next-month" type="button" class="rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-1.5 text-sm hover:bg-neutral-200 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600">Volgende</button>
                     </div>
                 </div>
-                <div class="grid grid-cols-7 gap-2 text-center text-sm text-neutral-600 dark:text-gray-300" aria-hidden="true">
+                <div class="calendar-weekdays grid grid-cols-7 gap-2 text-center text-sm text-neutral-600 dark:text-gray-300" aria-hidden="true">
                     <span class="py-1">Ma</span>
                     <span class="py-1">Di</span>
                     <span class="py-1">Wo</span>
