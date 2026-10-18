@@ -13,7 +13,6 @@ if ($pagesPosition !== false) {
 
 $baseUrl = rtrim($baseUrl, '/');
 
-$flowbiteSrc = $baseUrl . '/node_modules/flowbite/dist/flowbite.min.js';
 $profileImg = $baseUrl . '/media/gibLogo.png';
 $logoImg = $baseUrl . '/media/gibLogo.png';
 
@@ -76,7 +75,7 @@ $navItems = [
                         aria-expanded="false"
                         aria-controls="user-dropdown"
                 >
-                    <span class="sr-only">Open user menu</span>
+                    <span class="sr-only">Gebruikersmenu openen</span>
 
                     <img
                             class="w-8 h-8 rounded-full"
@@ -144,7 +143,7 @@ $navItems = [
                     aria-controls="navbar-user"
                     aria-expanded="false"
             >
-                <span class="sr-only">Open main menu</span>
+                <span class="sr-only">Hoofdmenu openen</span>
 
                 <svg
                         class="w-6 h-6"
@@ -198,51 +197,55 @@ $navItems = [
     </div>
 </nav>
 
-<!-- Dropdown JavaScript: works independently of Flowbite -->
 <script>
     (() => {
         const button = document.getElementById('user-menu-button');
         const dropdown = document.getElementById('user-dropdown');
+        const mobileMenuButton = document.querySelector('[data-collapse-toggle="navbar-user"]');
+        const mobileMenu = document.getElementById('navbar-user');
+        const desktopLayout = window.matchMedia('(min-width: 768px)');
 
-        if (!button || !dropdown) {
+        if (button && dropdown) {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const isOpen = !dropdown.classList.contains('hidden');
+
+                dropdown.classList.toggle('hidden', isOpen);
+                button.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!dropdown.contains(event.target) && !button.contains(event.target)) {
+                    dropdown.classList.add('hidden');
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    dropdown.classList.add('hidden');
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        if (!mobileMenuButton || !mobileMenu) {
             return;
         }
 
-        // Toggle dropdown when clicking the profile image.
-        button.addEventListener('click', (event) => {
-            event.preventDefault();
-            event.stopPropagation();
+        function setMobileMenuOpen(isOpen) {
+            mobileMenu.classList.toggle('hidden', !isOpen);
+            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
+        }
 
-            const isOpen = !dropdown.classList.contains('hidden');
-
-            dropdown.classList.toggle('hidden', isOpen);
-            button.setAttribute('aria-expanded', String(!isOpen));
-        });
-
-        // Close dropdown when clicking elsewhere.
-        document.addEventListener('click', (event) => {
-            if (
-                !dropdown.contains(event.target) &&
-                !button.contains(event.target)
-            ) {
-                dropdown.classList.add('hidden');
-                button.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // Close dropdown with Escape.
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                dropdown.classList.add('hidden');
-                button.setAttribute('aria-expanded', 'false');
-            }
+        mobileMenuButton.addEventListener('click', () => {
+            const isOpen = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+            setMobileMenuOpen(!isOpen);
         });
     })();
 </script>
-
-<!-- Original Flowbite script, retained for the mobile menu -->
-<script src="<?php echo htmlspecialchars($flowbiteSrc, ENT_QUOTES, 'UTF-8'); ?>" defer></script>
-
 <script>
     (() => {
         const navigation = document.getElementById('primary-navigation-links');
@@ -320,6 +323,30 @@ $navItems = [
 
         window.addEventListener('resize', () => {
             moveHighlight(activeLink);
+        });
+
+        mobileMenu.addEventListener('click', (event) => {
+            if (event.target.closest('a')) {
+                setMobileMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                setMobileMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                setMobileMenuOpen(false);
+            }
+        });
+
+        desktopLayout.addEventListener('change', (event) => {
+            if (event.matches) {
+                setMobileMenuOpen(false);
+            }
         });
     })();
 </script>
