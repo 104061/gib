@@ -6,23 +6,364 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>FitAgenda | GIB</title>
     <link rel="stylesheet" href="../../src/output.css">
+    <style>
+        .fitagenda-page {
+            background: #f7f5f0;
+            color: #24211d;
+        }
+
+        .agenda-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(2rem, 5vw, 4rem) 1rem;
+            background: linear-gradient(115deg, #f4c84b 0%, #f6dc91 52%, #f7f5f0 100%) !important;
+        }
+
+        .agenda-hero::after {
+            position: absolute;
+            z-index: -1;
+            content: "";
+            width: 34rem;
+            height: 34rem;
+            right: max(-8rem, calc((100vw - 80rem) / 2));
+            top: -25rem;
+            border: 1px solid rgb(94 65 14 / 16%);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3rem rgb(94 65 14 / 5%), 0 0 0 7rem rgb(94 65 14 / 4%);
+        }
+
+        .agenda-hero-content {
+            position: relative;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none;
+            padding: 0 !important;
+        }
+
+        .agenda-hero-content #plan-heading {
+            margin-top: .35rem;
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            line-height: 1.05;
+            letter-spacing: -.04em;
+        }
+
+        .agenda-hero-content > div:first-child > p:first-child {
+            text-transform: uppercase;
+            letter-spacing: .2em;
+            font-size: .72rem;
+            font-weight: 700;
+        }
+
+        .agenda-hero-content > div:last-child {
+            gap: 0 !important;
+            border-top: 1px solid rgb(94 65 14 / 24%);
+        }
+
+        .agenda-hero-content > div:last-child article {
+            min-height: 6.5rem;
+            padding: 1rem 1.25rem;
+            border-radius: 0 !important;
+            border-right: 1px solid rgb(94 65 14 / 20%);
+            background: transparent !important;
+        }
+
+        .agenda-hero-content > div:last-child article:last-child {
+            border-right: 0;
+        }
+
+        .agenda-content {
+            width: min(100%, 80rem);
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        .fitagenda-page [role="tablist"] {
+            gap: 1.5rem;
+            border-bottom: 1px solid #d8d2c5;
+        }
+
+        .fitagenda-page [role="tab"] {
+            position: relative;
+            border-radius: 0 !important;
+            padding: .75rem .1rem !important;
+        }
+
+        .fitagenda-page [role="tab"][aria-selected="true"] {
+            color: #8b5e06;
+            background: transparent !important;
+        }
+
+        .fitagenda-page [role="tab"][aria-selected="true"]::after {
+            position: absolute;
+            right: 0;
+            bottom: -1px;
+            left: 0;
+            height: 3px;
+            content: "";
+            background: #c68c14;
+        }
+
+        .fitagenda-page #calendar {
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: .75rem 0 !important;
+        }
+
+        .fitagenda-page #calendar-heading {
+            font-size: 1.4rem;
+            letter-spacing: -.025em;
+        }
+
+        .fitagenda-page #calendar-days {
+            gap: .35rem;
+        }
+
+        .fitagenda-page #calendar-days button {
+            max-width: 3.5rem;
+            border-radius: 50% !important;
+            background: transparent !important;
+        }
+
+        .fitagenda-page #calendar-days button:hover {
+            background: #eee8dc !important;
+        }
+
+        .fitagenda-page #calendar-days button[aria-pressed="true"] {
+            color: #fff !important;
+            background: #312b24 !important;
+            box-shadow: 0 4px 12px rgb(49 43 36 / 20%);
+        }
+
+        .fitagenda-page #summary {
+            border: 0 !important;
+            border-radius: .25rem !important;
+            background: #2a252f !important;
+            padding: 1.4rem !important;
+            color: #fff !important;
+        }
+
+        .fitagenda-page #summary dt {
+            color: #c9c1ce !important;
+        }
+
+        .fitagenda-page #summary button {
+            background: #f0c75e !important;
+            color: #28211b !important;
+        }
+
+        .fitagenda-page #upcoming,
+        .fitagenda-page [aria-labelledby="quick-actions-heading"] {
+            border: 0 !important;
+            border-top: 1px solid #d8d2c5 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 1.25rem 0 !important;
+        }
+
+        .fitagenda-page #upcoming li {
+            border-left: 2px solid #d4a12d;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: .25rem 0 .25rem .9rem !important;
+        }
+
+        .fitagenda-page [data-open-tab] {
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding-inline: 0 !important;
+            text-align: left !important;
+            text-decoration: underline;
+            text-decoration-color: #c8b98d;
+            text-underline-offset: .25rem;
+        }
+
+        .fitagenda-page #exercises-panel > div,
+        .fitagenda-page #schedule-panel > div,
+        .fitagenda-page #reminders-panel > div {
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 1rem 0 !important;
+        }
+
+        .fitagenda-page #exercise-library-list article {
+            border: 0 !important;
+            border-top: 2px solid #d7a631;
+            border-radius: 0 !important;
+            background: #efede7 !important;
+            padding: 1.25rem !important;
+        }
+
+        .fitagenda-page #exercise-library-list article h3 {
+            font-size: 1.15rem;
+            letter-spacing: -.02em;
+        }
+
+        .fitagenda-page #reminders-panel article {
+            border-radius: 0 !important;
+            border-bottom: 1px solid #d8d2c5;
+            background: transparent !important;
+            padding: 1rem 0 !important;
+        }
+
+        .fitagenda-page #create-exercise-form {
+            border-left: 3px solid #d7a631 !important;
+            border-radius: 0 !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .fitagenda-page {
+                background: #17151a;
+                color: #f4f0e8;
+            }
+
+            .fitagenda-page main {
+                background: #17151a !important;
+            }
+
+            .agenda-hero {
+                background: linear-gradient(115deg, #30251a 0%, #28212a 58%, #17151a 100%) !important;
+                color: #f7f0e5;
+            }
+
+            .agenda-hero-content > div:last-child {
+                border-color: rgb(255 255 255 / 18%);
+            }
+
+            .agenda-hero-content > div:last-child article {
+                border-color: rgb(255 255 255 / 15%);
+            }
+
+            .fitagenda-page [role="tablist"],
+            .fitagenda-page #upcoming,
+            .fitagenda-page [aria-labelledby="quick-actions-heading"],
+            .fitagenda-page #reminders-panel article {
+                border-color: #403a40 !important;
+            }
+
+            .fitagenda-page [role="tab"][aria-selected="true"] {
+                color: #f4cd70;
+            }
+
+            .fitagenda-page [role="tablist"] {
+                border-color: #403a40;
+            }
+
+            .fitagenda-page #calendar-heading,
+            .fitagenda-page #calendar-month {
+                color: #f4f0e8;
+            }
+
+            .fitagenda-page #calendar-days button:hover {
+                background: #302b32 !important;
+            }
+
+            .fitagenda-page #calendar-days button {
+                color: #e7e0e9;
+            }
+
+            .fitagenda-page #calendar-days button:not([aria-pressed="true"]):not(.bg-neutral-50) {
+                background: transparent !important;
+            }
+
+            .fitagenda-page #calendar-days button.bg-neutral-50 {
+                color: #827a87 !important;
+                background: transparent !important;
+            }
+
+            .fitagenda-page #calendar-days button[aria-pressed="true"] {
+                color: #211b12 !important;
+                background: #f0c75e !important;
+            }
+
+            .fitagenda-page #upcoming li {
+                color: #f4f0e8;
+            }
+
+            .fitagenda-page #upcoming li p:last-child,
+            .fitagenda-page #upcoming li p.text-sm {
+                color: #c9c1ce !important;
+            }
+
+            .fitagenda-page #exercises-panel,
+            .fitagenda-page #schedule-panel,
+            .fitagenda-page #reminders-panel {
+                color: #f4f0e8;
+            }
+
+            .fitagenda-page #exercises-panel p.text-sm,
+            .fitagenda-page #schedule-panel p.text-sm,
+            .fitagenda-page #reminders-panel p.text-sm {
+                color: #c9c1ce !important;
+            }
+
+            .fitagenda-page #exercise-library-list article {
+                background: #242128 !important;
+                color: #f4f0e8;
+            }
+
+            .fitagenda-page #reminders-panel article {
+                color: #f4f0e8;
+            }
+
+            .fitagenda-page input,
+            .fitagenda-page select,
+            .fitagenda-page textarea {
+                border-color: #514958 !important;
+                background: #24202a !important;
+                color: #f4f0e8 !important;
+            }
+
+            .fitagenda-page #create-exercise-form {
+                border-color: #514958 !important;
+                border-left-color: #d7a631 !important;
+                background: #211e25 !important;
+            }
+
+            .fitagenda-page #create-exercise-message {
+                color: #fca5a5;
+            }
+
+            .fitagenda-page [data-open-tab] {
+                color: #e9c66d;
+                text-decoration-color: #8e7541;
+            }
+
+            .fitagenda-page #schedule-panel button.bg-neutral-800,
+            .fitagenda-page #exercises-panel button.bg-neutral-800,
+            .fitagenda-page #reminders-panel button.bg-neutral-800 {
+                background: #e5bc57 !important;
+                color: #241d14 !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .agenda-hero-content > div:last-child article {
+                padding-inline: .6rem;
+            }
+        }
+    </style>
 </head>
-<body class="flex min-h-screen flex-col bg-white text-neutral-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
+<body class="fitagenda-page flex min-h-screen flex-col bg-white text-neutral-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
 <main class="flex flex-1 flex-col bg-white dark:bg-gray-900">
     <section
-            class="bg-amber-50 px-4 py-8 sm:px-6 lg:px-8 dark:bg-violet-950"
+            class="agenda-hero bg-amber-50 px-4 py-8 sm:px-6 lg:px-8 dark:bg-violet-950"
             aria-labelledby="plan-heading"
     >
-    <div class="mx-auto max-w-6xl rounded-lg border border-neutral-200 bg-white p-5 sm:p-6 dark:border-gray-600 dark:bg-gray-800">
+    <div class="agenda-hero-content mx-auto max-w-6xl rounded-lg border border-neutral-200 bg-white p-5 sm:p-6 dark:border-gray-600 dark:bg-gray-800">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="text-sm text-neutral-600 dark:text-gray-300">Overzicht</p>
                     <h1 id="plan-heading" class="font-semibold">Het plan van vandaag</h1>
                 </div>
                 <a href="#calendar" class="inline-flex items-center gap-2 text-sm hover:underline">
-                    <span aria-hidden="true">&times;</span>
+                    <span aria-hidden="true">&darr;</span>
                     Bekijk volledige agenda
                 </a>
             </div>
@@ -46,7 +387,7 @@
         </div>
     </section>
 
-    <section class="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-6 lg:px-8" aria-label="FitAgenda">
+    <section class="agenda-content mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-6 lg:px-8" aria-label="FitAgenda">
         <div class="mb-6 flex flex-wrap gap-1" role="tablist" aria-label="Onderdelen van FitAgenda">
             <button id="calendar-tab" type="button" role="tab" aria-selected="true" aria-controls="calendar-panel" tabindex="0" class="rounded-lg bg-neutral-100 px-3 py-2 text-sm font-medium dark:bg-gray-700">Agenda</button>
             <button id="exercises-tab" type="button" role="tab" aria-selected="false" aria-controls="exercises-panel" tabindex="-1" class="rounded-lg px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-gray-700">Oefeningen</button>
