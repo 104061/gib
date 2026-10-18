@@ -17,6 +17,10 @@
 * `Remove-Item -Force .\data\db.sqlite`
 * `Get-Content data\db_dump.sql | sqlite3 data\db.sqlite`
 
+## install sqlite3 onto windows:
+* `winget install --id SQLite.SQLite --exact`
+* add to path: `$env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\SQLite.SQLite_Microsoft.Winget.Source_8wekyb3d8bbwe;$env:PATH"`
+
 ## how to rebuild the tailwind 
 * `npm ci`
 * `npm run build:css`
