@@ -521,7 +521,7 @@
                             aria-controls="preferences-panel"
                             tabindex="-1"
                             class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91] dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950">
-                        Preferences
+                        Other
                     </button>
                 </div>
 
