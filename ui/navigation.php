@@ -123,7 +123,7 @@ $navItems = [
                             <?php else: ?>
 
                                 <a
-                                        href="<?php echo htmlspecialchars($baseUrl . '/pages/signInPage/signUpPage.php', ENT_QUOTES, 'UTF-8'); ?>"
+                                        href="<?php echo htmlspecialchars($baseUrl . '/pages/signInPage/signInPage.php', ENT_QUOTES, 'UTF-8'); ?>"
                                         class="block w-full p-2 hover:bg-amber-100 dark:hover:bg-violet-900 hover:text-heading rounded"
                                 >
                                     Sign in
