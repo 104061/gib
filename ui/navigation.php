@@ -1,6 +1,6 @@
 
 <?php
-
+require_once __DIR__ . "../../data/db_helper.php";
 
 $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 $scriptDir = str_replace('\\', '/', dirname($scriptName));
@@ -90,7 +90,7 @@ $navItems = [
                 >
                     <div class="px-4 py-3 text-sm border-b border-black dark:border-gray-400">
                         <span class="block text-heading dark:text-white font-medium">
-                           <?php  if(!empty($_SESSION['username'])) echo $_SESSION['username']; ?>
+                           <?php  if(!empty($_SESSION['displayName'])) echo $_SESSION['displayName']; ?>
                         </span>
 
                         <span class="block text-body dark:text-gray-300 truncate">
@@ -113,10 +113,14 @@ $navItems = [
                             <?php if (!empty($_SESSION['loggedIn'])): ?>
 
                                 <a
-                                        href="<?php echo htmlspecialchars($baseUrl . '/logout.php', ENT_QUOTES, 'UTF-8'); ?>"
+                                        href="<?php echo htmlspecialchars($baseUrl . '/pages/LogOut/LogOut.php', ENT_QUOTES, 'UTF-8'); ?>"
                                         class="block w-full p-2 hover:bg-amber-100 dark:hover:bg-violet-900 hover:text-heading rounded"
                                 >
-                                    Sign out
+                                    <button onclick="LogOut();">
+
+                                        Sign out
+                                    </button>
+
                                 </a>
 
                             <?php else: ?>

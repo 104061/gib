@@ -2,7 +2,7 @@
 <?php
 
 
-function SignUp($email, $password)
+function SignUp($email, $password, $displayName, $voorNaam, $achternaam)
 {
     global $conn;
 
@@ -19,7 +19,7 @@ function SignUp($email, $password)
 
 
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
-        $display_name = $email;
+
         $date = date('Y-m-d H:i:s');
 
         $query = "INSERT INTO users
@@ -31,7 +31,7 @@ function SignUp($email, $password)
 
         $result = $stmt->execute([
             'email' => $email,
-            'display_name' => $display_name,
+            'display_name' => $displayName,
             'password_hash' => $password_hash,
             'created_at' => $date,
             'updated_at' => $date
@@ -69,6 +69,14 @@ function Login($email, $password)
         error_log($e->getMessage());
         return false;
     }
+}
+
+
+function LogOut(){
+
+    session_destroy();
+    header("Location: ../Settings/Settings.php?error=");
+
 }
 
 
