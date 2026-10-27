@@ -244,7 +244,7 @@
     </header>
 
     <div class="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
-    <p id="tracker-message" class="mb-5 text-sm text-violet-800 dark:text-violet-200" role="status" aria-live="polite"></p>
+    <p id="tracker-message" class="mb-5 text-sm text-violet-800 dark:text-violet-200" role="status" aria-live="polite"><?php echo htmlspecialchars($message ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
 
     <div class="grid items-start gap-5 lg:grid-cols-3">
         <div class="space-y-5 lg:col-span-2">
@@ -291,11 +291,13 @@
                     </button>
                 </div>
 
-                <form id="food-form" class="mb-4 space-y-4 rounded-2xl border border-violet-200 bg-violet-50 p-4 sm:p-5 dark:border-violet-900 dark:bg-gray-800" hidden>
+                <form id="food-form" method="post" action="caltracker.php" class="mb-4 space-y-4 rounded-2xl border border-violet-200 bg-violet-50 p-4 sm:p-5 dark:border-violet-900 dark:bg-gray-800" hidden>
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="date" value="<?php echo htmlspecialchars($selectedDate, ENT_QUOTES, 'UTF-8'); ?>">
                     <div class="flex items-start justify-between gap-3">
                         <div>
                             <h3 class="font-semibold">Voeding toevoegen</h3>
-                            <p class="text-sm text-stone-600 dark:text-gray-300">De voedingswaarden zijn voorbeeldgegevens totdat de database is gekoppeld.</p>
+                            <p class="text-sm text-stone-600 dark:text-gray-300">Vul de gegevens van je maaltijd in.</p>
                         </div>
                         <button id="cancel-food-form" type="button" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-white dark:text-gray-300 dark:hover:bg-gray-700" aria-label="Formulier sluiten">&times;</button>
                     </div>
@@ -360,10 +362,12 @@
                     <h2 id="goal-heading" class="font-semibold">Dagelijks doel</h2>
                     <p class="mt-1 text-sm text-stone-500 dark:text-gray-400">Stel je persoonlijke caloriedoel in.</p>
                 </div>
-                <form id="goal-form" class="flex items-end gap-2">
+                <form id="goal-form" method="post" action="caltracker.php" class="flex items-end gap-2">
+                    <input type="hidden" name="action" value="goal">
+                    <input type="hidden" name="date" value="<?php echo htmlspecialchars($selectedDate, ENT_QUOTES, 'UTF-8'); ?>">
                     <div class="min-w-0 flex-1">
                         <label for="goal-input" class="mb-1 block text-xs font-medium text-stone-600 dark:text-gray-300">Calorieën per dag</label>
-                        <input id="goal-input" type="number" min="500" max="10000" step="50" required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                        <input id="goal-input" name="goal" type="number" min="500" max="10000" step="50" required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     </div>
                     <button type="submit" class="rounded-lg border border-stone-300 px-3 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-gray-600 dark:hover:bg-gray-700">Opslaan</button>
                 </form>
@@ -375,13 +379,13 @@
                         <h2 id="week-heading" class="font-semibold">Deze week</h2>
                         <p class="mt-1 text-sm text-stone-500 dark:text-gray-400">Overzicht van calorieën per dag</p>
                     </div>
-                    <span class="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600 dark:bg-gray-700 dark:text-gray-300">Voorbeeld</span>
+                    <span class="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600 dark:bg-gray-700 dark:text-gray-300">Uit database</span>
                 </div>
                 <div id="weekly-chart" class="grid h-36 grid-cols-7 items-end gap-2" aria-label="Calorieën per dag deze week"></div>
                 <div class="mt-3 flex items-center justify-between text-xs text-stone-500 dark:text-gray-400">
                     <span>Ma</span><span>Di</span><span>Wo</span><span>Do</span><span>Vr</span><span>Za</span><span>Zo</span>
                 </div>
-                <p class="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500 dark:border-gray-700 dark:text-gray-400">De weekwaarden zijn voorbeelden. Je opgeslagen invoer werkt de balk van vandaag bij.</p>
+                <p class="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500 dark:border-gray-700 dark:text-gray-400">De balken tonen je opgeslagen invoer per dag.</p>
             </section>
 
             <section class="trackcal-reminder">
@@ -396,88 +400,20 @@
 <?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
 
 <script>
+    window.trackcalData = <?php echo json_encode($trackcalData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+</script>
+<script>
     (() => {
-        const storageKey = 'gib-trackcal-demo-v1';
-        const today = new Date();
-        const todayKey = toDateKey(today);
-        let selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        let storageAvailable = true;
-
-        const sampleEntries = [
-            { id: 'sample-oatmeal', meal: 'breakfast', name: 'Havermout met bessen', serving: '1 kom', calories: 320, protein: 12, carbs: 54, fat: 7 },
-            { id: 'sample-yogurt', meal: 'breakfast', name: 'Griekse yoghurt', serving: '150 g', calories: 130, protein: 17, carbs: 8, fat: 3 },
-            { id: 'sample-salad', meal: 'lunch', name: 'Kipsalade', serving: '1 portie', calories: 420, protein: 36, carbs: 28, fat: 18 },
-            { id: 'sample-apple', meal: 'snack', name: 'Appel', serving: '1 middelgrote', calories: 95, protein: 0.5, carbs: 25, fat: 0.3 }
-        ];
-        const defaultState = { goal: 2000, entriesByDate: { [todayKey]: sampleEntries } };
-        const validMeals = ['breakfast', 'lunch', 'dinner', 'snack'];
-
-        function toDateKey(date) {
-            const year = date.getFullYear();
-            const month = String(date.getMonth() + 1).padStart(2, '0');
-            const day = String(date.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
-
-        function isValidEntry(entry) {
-            return entry
-                && typeof entry === 'object'
-                && typeof entry.id === 'string'
-                && typeof entry.name === 'string'
-                && typeof entry.serving === 'string'
-                && validMeals.includes(entry.meal)
-                && Number.isFinite(entry.calories)
-                && entry.calories >= 0
-                && ['protein', 'carbs', 'fat'].every((macro) => (
-                    Number.isFinite(entry[macro]) && entry[macro] >= 0
-                ));
-        }
-
-        function loadState() {
-            try {
-                const saved = localStorage.getItem(storageKey);
-                if (!saved) {
-                    return defaultState;
-                }
-                const parsed = JSON.parse(saved);
-                const hasValidEntries = parsed
-                    && parsed.entriesByDate
-                    && typeof parsed.entriesByDate === 'object'
-                    && !Array.isArray(parsed.entriesByDate)
-                    && Object.values(parsed.entriesByDate).every((entries) => (
-                        Array.isArray(entries) && entries.every(isValidEntry)
-                    ));
-                if (!parsed
-                    || typeof parsed !== 'object'
-                    || !Number.isFinite(parsed.goal)
-                    || parsed.goal < 500
-                    || parsed.goal > 10000
-                    || !hasValidEntries) {
-                    throw new Error('De opgeslagen TrackCal-gegevens hebben een ongeldig formaat.');
-                }
-                return parsed;
-            } catch (error) {
-                storageAvailable = false;
-                console.error('TrackCal-gegevens konden niet worden geladen:', error);
-                document.getElementById('tracker-message').textContent = 'Lokale opslag is niet beschikbaar of bevat ongeldige gegevens. Wijzigingen worden niet bewaard nadat je deze pagina verlaat.';
-                return defaultState;
-            }
-        }
-
-        const state = loadState();
-
-        function saveState() {
-            if (!storageAvailable) {
-                return;
-            }
-            try {
-                localStorage.setItem(storageKey, JSON.stringify(state));
-            } catch (error) {
-                storageAvailable = false;
-                console.error('TrackCal-gegevens konden niet worden opgeslagen:', error);
-                document.getElementById('tracker-message').textContent = 'De gegevens konden niet worden opgeslagen. Wijzigingen worden niet bewaard nadat je deze pagina verlaat.';
-            }
-        }
+        const data = window.trackcalData || {};
+        const state = {
+            selectedDate: data.selectedDate || '',
+            today: data.today || '',
+            goal: Number(data.goal) || 2000,
+            entries: Array.isArray(data.entries) ? data.entries : [],
+            weeklyTotals: data.weeklyTotals && typeof data.weeklyTotals === 'object'
+                ? data.weeklyTotals
+                : {}
+        };
 
         const elements = {
             dateButton: document.getElementById('date-button'),
@@ -507,16 +443,56 @@
         const numberFormat = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 0 });
         const macroFormat = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 });
 
-        function currentEntries() {
-            return state.entriesByDate[toDateKey(selectedDate)] || [];
+        function parseDateKey(key) {
+            const [year, month, day] = key.split('-').map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        function toDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function goToDate(date) {
+            window.location.href = `caltracker.php?date=${toDateKey(date)}`;
+        }
+
+        function createHiddenInput(name, value) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = name;
+            input.value = value;
+            return input;
+        }
+
+        function createDeleteForm(entry) {
+            const form = document.createElement('form');
+            form.method = 'post';
+            form.action = 'caltracker.php';
+            form.className = 'shrink-0';
+            form.append(
+                createHiddenInput('action', 'delete'),
+                createHiddenInput('entry_id', entry.id),
+                createHiddenInput('date', state.selectedDate)
+            );
+
+            const button = document.createElement('button');
+            button.type = 'submit';
+            button.className = 'rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950 dark:hover:text-red-300';
+            button.setAttribute('aria-label', `${entry.name} verwijderen`);
+            button.textContent = 'Verwijderen';
+            form.append(button);
+
+            return form;
         }
 
         function renderMeals() {
-            const entries = currentEntries();
             elements.mealList.replaceChildren();
 
             mealOrder.forEach((meal) => {
-                const mealEntries = entries.filter((entry) => entry.meal === meal);
+                const mealEntries = state.entries.filter((entry) => entry.meal === meal);
                 const section = document.createElement('section');
                 section.className = 'trackcal-meal overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800';
 
@@ -562,13 +538,7 @@
                         const calories = document.createElement('span');
                         calories.className = 'text-sm font-semibold';
                         calories.textContent = `${numberFormat.format(entry.calories)} kcal`;
-                        const remove = document.createElement('button');
-                        remove.type = 'button';
-                        remove.className = 'rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950 dark:hover:text-red-300';
-                        remove.setAttribute('aria-label', `${entry.name} verwijderen`);
-                        remove.textContent = 'Verwijderen';
-                        remove.addEventListener('click', () => removeEntry(entry.id));
-                        values.append(calories, remove);
+                        values.append(calories, createDeleteForm(entry));
                         row.append(details, values);
                         list.append(row);
                     });
@@ -577,10 +547,8 @@
                 elements.mealList.append(section);
             });
         }
-
         function renderSummary() {
-            const entries = currentEntries();
-            const totals = entries.reduce((sum, entry) => ({
+            const totals = state.entries.reduce((sum, entry) => ({
                 calories: sum.calories + entry.calories,
                 protein: sum.protein + (entry.protein || 0),
                 carbs: sum.carbs + (entry.carbs || 0),
@@ -603,41 +571,40 @@
         }
 
         function renderDate() {
-            const isToday = toDateKey(selectedDate) === todayKey;
+            const selected = parseDateKey(state.selectedDate || state.today);
+            const isToday = state.selectedDate === state.today;
             const formatted = new Intl.DateTimeFormat('nl-NL', {
                 weekday: 'short',
                 month: 'short',
                 day: 'numeric'
-            }).format(selectedDate);
+            }).format(selected);
             elements.dateButton.textContent = isToday ? `Vandaag · ${formatted}` : formatted;
             elements.foodLogDate.textContent = new Intl.DateTimeFormat('nl-NL', {
                 month: 'long',
                 day: 'numeric',
                 year: 'numeric'
-            }).format(selectedDate);
+            }).format(selected);
         }
 
         function renderWeeklyChart() {
             elements.chart.replaceChildren();
+            const today = parseDateKey(state.today);
             const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
             monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-            const demoValues = [1680, 1920, 1540, 2100, 1760, 2250, 0];
             const days = ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'];
-            const todayIndex = (today.getDay() + 6) % 7;
 
             days.forEach((day, index) => {
                 const date = new Date(monday);
                 date.setDate(monday.getDate() + index);
-                const isSelectedDay = toDateKey(date) === toDateKey(selectedDate);
-                const value = toDateKey(date) === todayKey
-                    ? currentEntries().reduce((sum, entry) => sum + entry.calories, 0)
-                    : index < todayIndex ? demoValues[index] : 0;
+                const key = toDateKey(date);
+                const value = Number(state.weeklyTotals[key] || 0);
+                const isSelectedDay = key === state.selectedDate;
                 const column = document.createElement('div');
                 column.className = 'trackcal-chart-column flex h-full flex-col items-center justify-end gap-1';
                 const bar = document.createElement('div');
                 bar.className = `trackcal-chart-bar w-full max-w-8 rounded-t-md transition-all ${isSelectedDay ? 'bg-violet-600 dark:bg-violet-400' : 'bg-violet-200 dark:bg-violet-900'}`;
                 bar.style.height = `${Math.max(4, Math.min(100, (value / 2500) * 100))}%`;
-                bar.title = `${day}: ${numberFormat.format(value)} kcal${index < todayIndex ? ' · voorbeeld' : ''}`;
+                bar.title = `${day}: ${numberFormat.format(value)} kcal`;
                 bar.setAttribute('aria-label', bar.title);
                 column.append(bar);
                 elements.chart.append(column);
@@ -651,44 +618,34 @@
             renderWeeklyChart();
         }
 
-        function removeEntry(id) {
-            const key = toDateKey(selectedDate);
-            state.entriesByDate[key] = currentEntries().filter((entry) => entry.id !== id);
-            saveState();
-            render();
-            elements.message.textContent = 'Voedingsinvoer verwijderd.';
-        }
-
         function closeFoodForm() {
             elements.foodForm.hidden = true;
             elements.foodForm.reset();
         }
 
         document.getElementById('previous-day').addEventListener('click', () => {
-            selectedDate.setDate(selectedDate.getDate() - 1);
-            render();
+            const date = parseDateKey(state.selectedDate || state.today);
+            date.setDate(date.getDate() - 1);
+            goToDate(date);
         });
         document.getElementById('next-day').addEventListener('click', () => {
-            selectedDate.setDate(selectedDate.getDate() + 1);
-            render();
+            const date = parseDateKey(state.selectedDate || state.today);
+            date.setDate(date.getDate() + 1);
+            goToDate(date);
         });
         document.getElementById('today-button').addEventListener('click', () => {
-            selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-            render();
+            goToDate(parseDateKey(state.today));
         });
         elements.dateButton.addEventListener('click', () => {
             const picker = document.createElement('input');
             picker.type = 'date';
-            picker.value = toDateKey(selectedDate);
+            picker.value = state.selectedDate || state.today;
             picker.setAttribute('aria-label', 'Kies een datum voor je dagboek');
             picker.className = 'fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-lg border border-stone-300 bg-white p-3 shadow-xl dark:border-gray-600 dark:bg-gray-800 dark:text-white';
             picker.addEventListener('change', () => {
                 if (picker.value) {
-                    const [year, month, day] = picker.value.split('-').map(Number);
-                    selectedDate = new Date(year, month - 1, day);
-                    render();
+                    goToDate(parseDateKey(picker.value));
                 }
-                picker.remove();
             }, { once: true });
             picker.addEventListener('blur', () => picker.remove(), { once: true });
             document.body.append(picker);
@@ -705,49 +662,6 @@
         });
         document.getElementById('cancel-food-form').addEventListener('click', closeFoodForm);
         document.getElementById('cancel-food-entry').addEventListener('click', closeFoodForm);
-
-        elements.foodForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            if (!elements.foodForm.reportValidity()) {
-                return;
-            }
-
-            const form = new FormData(elements.foodForm);
-            const entry = {
-                id: `food-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-                meal: form.get('meal_type'),
-                name: form.get('food_name').trim(),
-                serving: form.get('serving_description').trim(),
-                calories: Number(form.get('calories')),
-                protein: Number(form.get('protein_g')) || 0,
-                carbs: Number(form.get('carbs_g')) || 0,
-                fat: Number(form.get('fat_g')) || 0
-            };
-            const key = toDateKey(selectedDate);
-            if (!state.entriesByDate[key]) {
-                state.entriesByDate[key] = [];
-            }
-            state.entriesByDate[key].push(entry);
-            saveState();
-            closeFoodForm();
-            render();
-            elements.message.textContent = `${entry.name} toegevoegd aan je dagboek.`;
-        });
-
-        document.getElementById('goal-form').addEventListener('submit', (event) => {
-            event.preventDefault();
-            const goal = Number(elements.goalInput.value);
-            if (!Number.isFinite(goal) || goal < 500 || goal > 10000) {
-                elements.goalInput.setCustomValidity('Kies een dagelijks doel tussen 500 en 10.000 calorieën.');
-                elements.goalInput.reportValidity();
-                return;
-            }
-            elements.goalInput.setCustomValidity('');
-            state.goal = goal;
-            saveState();
-            render();
-            elements.message.textContent = 'Dagelijks caloriedoel bijgewerkt.';
-        });
         elements.goalInput.addEventListener('input', () => elements.goalInput.setCustomValidity(''));
 
         render();
