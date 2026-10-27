@@ -1,4 +1,9 @@
-<?php    session_start();   ?>
+<?php
+// Only open this page through Settings.php
+if (empty($_SESSION['loggedIn'])) {
+    exit;
+}
+?>
 
 <!doctype html>
 <html lang="en" data-theme="light">
@@ -6,10 +11,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account settings</title>
-
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../../src/output.css">
     <script src="script/settings.js" defer></script>
     <link rel="stylesheet" href="css/settings.css">
+
 </head>
 
 <body class="m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900">
@@ -234,7 +241,7 @@
                                     <option value="UTC3">UTC+3</option>
                                     <option value="UTC2">UTC+2</option>
                                     <option value="UTC1">UTC+1</option>
-                                    <option value="UTC0">UTC+0</option>
+                                    <option value="UTC">UTC+0</option>
                                     <option value="UTCmin1">UTC-1</option>
                                     <option value="UTCmin2">UTC-2</option>
                                     <option value="UTCmin3">UTC-3</option>
@@ -354,11 +361,12 @@
                                 name="dark_mode"
                                 type="dropdown"
                                 class="dropdown rounded border-stone-200 bg-white dark:bg-gray-400 text-purple-900 hover:bg-gray-600">
-                            <option value="Default">Default</option>
-                            <option value="Light">Light Mode</option>
-                            <option value="Dark">Dark Mode</option>
+                            <option value="system">Default</option>
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
 
-                                </select>
+
+                        </select>
                     </label>
 
                     <label for="animations"
@@ -371,6 +379,16 @@
                                 checked
                                 class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 text-purple-900">
                     </label>
+                    <label for="rainbow-buttons"
+                           class="flex cursor-pointer flex-col items-start gap-2 text-xs">
+                        Rainbow buttons
+                        <input
+                                id="rainbow-buttons"
+                                name="rainbow_buttons"
+                                type="checkbox"
+                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 text-purple-900">
+                    </label>
+
 
                     <button type="submit" class="btn settings-save">
                         Save

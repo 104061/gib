@@ -11,6 +11,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
     <link rel="stylesheet" href="../../src/output.css">
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
+
 </head>
 
 

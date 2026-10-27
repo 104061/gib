@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TrackCal | GIB</title>
     <link rel="stylesheet" href="../../src/output.css">
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
+
     <style>
         .trackcal-page {
             background: #f7f5f1;

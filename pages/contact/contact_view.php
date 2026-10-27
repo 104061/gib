@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="../../src/output.css">
     <link rel="stylesheet" href="css/contact.css">
     <script src="script/contact.js" defer></script>
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
+
 </head>
 <body class="contact-page m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900 dark:text-stone-100">
 

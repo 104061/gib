@@ -10,7 +10,6 @@ $baseUrl = $scriptDir;
 if ($pagesPosition !== false) {
     $baseUrl = substr($scriptDir, 0, $pagesPosition);
 }
-
 $baseUrl = rtrim($baseUrl, '/');
 
 $profileImg = $baseUrl . '/media/gibLogo.png';

@@ -2,15 +2,6 @@
 PRAGMA foreign_keys = ON;
 
 BEGIN TRANSACTION;
-create table sqlite_master
-(
-    type     TEXT,
-    name     TEXT,
-    tbl_name TEXT,
-    rootpage INT,
-    sql      TEXT
-);
-
 create table users
 (
     id                INTEGER
@@ -200,8 +191,10 @@ create table user_settings
     email_reminders_enabled INTEGER default 0        not null,
     weight                  REAL,
     animations_enabled      INTEGER default 1        not null,
+    rainbow_buttons_enabled INTEGER default 0        not null,
     check (daily_calorie_goal > 0),
     check (email_reminders_enabled IN (0, 1)),
+    check (rainbow_buttons_enabled IN (0, 1)),
     check (theme IN ('light', 'dark', 'system')),
     check (unit_system IN ('metric', 'imperial')),
     check (weekly_workout_goal BETWEEN 0 AND 100)
@@ -255,6 +248,8 @@ create table workouts
 
 create index idx_workouts_user_date
     on workouts (user_id, performed_at);
+
+
 
 
 COMMIT;

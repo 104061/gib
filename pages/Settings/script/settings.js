@@ -22,31 +22,33 @@ document.addEventListener("DOMContentLoaded", () => {
         formData.append("csrf", csrf);
         try {
             const res = await fetch(API, { method: "POST", body: formData, credentials: "same-origin" });
-            const json = await res.json();
-            if (res.status === 401) window.location.href = "../../index.php";
-            return json;
+            if (res.status === 401) {
+                window.location.href = "../signInPage/signInPage.php";
+                return { ok: false, message: "" };
+            }
+            return await res.json();
         } catch {
             return { ok: false, message: "Network error, try again." };
         }
     }
 
-    /* ---------- Theme ---------- */
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-    function applyTheme(value) {
-        const dark = value === "Dark" || (value === "Default" && systemDark.matches);
-        document.documentElement.classList.toggle("dark", dark);
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+    /* ---------- Theme + rainbow (applies on all pages via localStorage) ---------- */
+    function setTheme(value) {
         localStorage.setItem("theme", value);
+        window.applyTheme();
     }
-    systemDark.addEventListener("change", () => {
-        if ($("dark-mode").value === "Default") applyTheme("Default");
-    });
-    applyTheme(localStorage.getItem("theme") || "Default");
-    $("dark-mode").addEventListener("change", (e) => applyTheme(e.target.value));
+    function setRainbow(on) {
+        localStorage.setItem("rainbow", on ? "1" : "0");
+        window.applyTheme();
+    }
+
+    $("dark-mode").value = localStorage.getItem("theme") || "system";
+    $("dark-mode").addEventListener("change", (e) => setTheme(e.target.value));
+    $("rainbow-buttons").addEventListener("change", (e) => setRainbow(e.target.checked));
 
     /* ---------- Tabs ---------- */
     const tabs = [...document.querySelectorAll('[role="tab"]')];
-    function selectTab(tab) {
+    function selectTab(tab, focus = true) {
         tabs.forEach((t) => {
             const active = t === tab;
             t.setAttribute("aria-selected", active);
@@ -55,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
             t.classList.toggle("ring-purple-300", active);
             $(t.getAttribute("aria-controls")).hidden = !active;
         });
-        tab.focus();
+        if (focus) tab.focus();
     }
     tabs.forEach((tab, i) => {
         tab.addEventListener("click", () => selectTab(tab));
@@ -68,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
             else if (e.key === "End") selectTab(tabs[tabs.length - 1]);
         });
     });
-    selectTab(tabs[0]);
+    selectTab(tabs[0], false);
 
     /* ---------- Avatar ---------- */
     const avatarBtn = $("avatar-button");
@@ -97,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     async function load() {
         try {
             const res = await fetch(`${API}?action=load`, { credentials: "same-origin" });
-            if (res.status === 401) return (window.location.href = "../../index.php");
+            if (res.status === 401) return (window.location.href = "../signInPage/signInPage.php");
             const { ok, data, message } = await res.json();
             if (!ok) return notify(message, true);
 
@@ -109,7 +111,10 @@ document.addEventListener("DOMContentLoaded", () => {
             $("workout-goal").value = data.workout_goal ?? "";
             $("dark-mode").value = data.theme;
             $("animations").checked = data.animations;
-            applyTheme(data.theme);
+            $("rainbow-buttons").checked = data.rainbow;
+
+            setTheme(data.theme);
+            setRainbow(data.rainbow);
             showAvatar(data.avatar);
 
             document.dispatchEvent(new Event("settings:loaded"));
@@ -150,6 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const res = await post("logout", new FormData());
         if (res.ok) {
             localStorage.removeItem("theme");
+            localStorage.removeItem("rainbow");
             window.location.href = res.data.redirect;
         } else notify(res.message, true);
     });

@@ -9,6 +9,9 @@
     <title>Document</title>
     <link rel="stylesheet" href="./src/output.css">
     <link rel="stylesheet" href="./pages/css/global.css">
+    <script src="pages/javascript/theme.js"></script>
+    <link rel="stylesheet" href="pages/css/theme.css">
+
 </head>
 <body>
 <?php include __DIR__ . '/ui/navigation.php'; ?>

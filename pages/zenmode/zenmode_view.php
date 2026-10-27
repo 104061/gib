@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Breathe & Focus | GIB</title>
     <link rel="stylesheet" href="../../src/output.css">
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
+
 </head>
 
 <body class="m-0 flex min-h-screen flex-col bg-[#f7f5f1] font-sans text-[#211b2c] dark:bg-[#17141b] dark:text-[#f4eff8]">

@@ -1,0 +1,20 @@
+
+html.rainbow button:not(.profile-pic),
+html.rainbow .btn {
+    background-image: linear-gradient(90deg,
+    #ff0040, #ff8a00, #ffe600, #2bd94a, #00b3ff, #7a3cff, #ff0040) !important;
+    background-size: 200% 100% !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    animation: rainbow-move 3s linear infinite;
+}
+
+@keyframes rainbow-move {
+    from { background-position: 0% 50%; }
+    to   { background-position: 200% 50%; }
+}
+
+html.settings-motion-off.rainbow button,
+html.settings-motion-off.rainbow .btn {
+    animation: none;
+}
