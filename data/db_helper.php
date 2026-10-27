@@ -175,3 +175,130 @@ function GetUser($id)
 
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
+
+
+function GetFoodEntries($userId, $entryDate)
+{
+    global $conn;
+
+    $query = "SELECT id, meal_type, food_name, serving_description,
+                     calories, protein_g, carbs_g, fat_g
+              FROM food_entries
+              WHERE user_id = :user_id AND entry_date = :entry_date
+              ORDER BY id";
+
+    $stmt = $conn->prepare($query);
+    $stmt->execute([
+        'user_id' => $userId,
+        'entry_date' => $entryDate
+    ]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+
+function AddFoodEntry($userId, $entryDate, $mealType, $foodName, $servingDescription,
+                      $calories, $proteinG, $carbsG, $fatG)
+{
+    global $conn;
+
+    $query = "INSERT INTO food_entries
+              (user_id, entry_date, meal_type, food_name, serving_description,
+               calories, protein_g, carbs_g, fat_g)
+              VALUES
+              (:user_id, :entry_date, :meal_type, :food_name, :serving_description,
+               :calories, :protein_g, :carbs_g, :fat_g)";
+
+    $stmt = $conn->prepare($query);
+
+    $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+    $stmt->bindValue(':entry_date', $entryDate, PDO::PARAM_STR);
+    $stmt->bindValue(':meal_type', $mealType, PDO::PARAM_STR);
+    $stmt->bindValue(':food_name', $foodName, PDO::PARAM_STR);
+    $stmt->bindValue(
+        ':serving_description',
+        $servingDescription === '' ? null : $servingDescription,
+        $servingDescription === '' ? PDO::PARAM_NULL : PDO::PARAM_STR
+    );
+    $stmt->bindValue(':calories', $calories, PDO::PARAM_STR);
+
+    foreach ([':protein_g' => $proteinG, ':carbs_g' => $carbsG, ':fat_g' => $fatG] as $param => $value) {
+        $stmt->bindValue($param, $value, $value === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+    }
+
+    return $stmt->execute();
+}
+
+
+function DeleteFoodEntry($userId, $entryId)
+{
+    global $conn;
+
+    $query = "DELETE FROM food_entries WHERE id = :id AND user_id = :user_id";
+    $stmt = $conn->prepare($query);
+    $stmt->execute([
+        'id' => $entryId,
+        'user_id' => $userId
+    ]);
+
+    return $stmt->rowCount() > 0;
+}
+
+
+function GetDailyCalorieGoal($userId)
+{
+    global $conn;
+
+    $query = "SELECT daily_calorie_goal FROM user_settings WHERE user_id = :user_id";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['user_id' => $userId]);
+
+    $goal = $stmt->fetchColumn();
+
+    return $goal === false || $goal === null ? 2000 : (int)$goal;
+}
+
+
+function SetDailyCalorieGoal($userId, $goal)
+{
+    global $conn;
+
+    $query = "INSERT INTO user_settings (user_id, daily_calorie_goal)
+              VALUES (:user_id, :goal)
+              ON CONFLICT(user_id) DO UPDATE
+              SET daily_calorie_goal = excluded.daily_calorie_goal";
+
+    $stmt = $conn->prepare($query);
+
+    return $stmt->execute([
+        'user_id' => $userId,
+        'goal' => $goal
+    ]);
+}
+
+
+function GetWeeklyCalorieTotals($userId, $startDate, $endDate)
+{
+    global $conn;
+
+    $query = "SELECT entry_date, SUM(calories) AS total_calories
+              FROM food_entries
+              WHERE user_id = :user_id
+                AND entry_date BETWEEN :start_date AND :end_date
+              GROUP BY entry_date";
+
+    $stmt = $conn->prepare($query);
+    $stmt->execute([
+        'user_id' => $userId,
+        'start_date' => $startDate,
+        'end_date' => $endDate
+    ]);
+
+    $totals = [];
+
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $totals[$row['entry_date']] = (float)$row['total_calories'];
+    }
+
+    return $totals;
+}
