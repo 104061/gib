@@ -73,9 +73,9 @@ function Login($email, $password)
 
 
 function LogOut(){
-
+    session_start();
     session_destroy();
-    header("Location: ../Settings/Settings.php?error=");
+
 
 }
 
@@ -143,6 +143,25 @@ function AcceptFriendRequest() {}
 function RemoveFriend() {}
 function SetMaxDailyCaloriesAmount() {}
 function GetMaxDailyCaloriesAmount() {}
+function SendEmail($userID){
+    global $conn;
+    $query = "SELECT email FROM users WHERE id = :userID";
+  $stmt = $conn->prepare($query);
+  $stmt->execute(['userID' => $userID]);
+  $email = $stmt->fetch(PDO::FETCH_ASSOC);
+
+
+    $subject = "Test Email";
+    $message = "Hello! This is a test email.";
+    $headers = "From: sender@example.com\r\n";
+    $headers .= "Reply-To: sender@example.com\r\n";
+
+    if (mail($email, $subject, $message, $headers)) {
+
+    } else {
+
+    }
+}
 
 
 function GetTodayCaloriesAmount()

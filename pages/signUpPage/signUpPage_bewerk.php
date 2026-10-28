@@ -22,11 +22,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['id'] = GetUserIDAfterLogin();
         $_SESSION['loggedIn'] = true;
         header("Location: ../Settings/Settings.php?error=");
+        SendEmail($_SESSION['id']);
         exit;
 
     }
     else {
-        header("Location: signUpPage.php?error=email already taken");
+        header(__DIR__ . "pages/emailVerificationView/emailVerification_bewerk.php");
         exit;
 
     }
