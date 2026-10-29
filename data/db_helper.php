@@ -272,18 +272,18 @@ function DeleteFoodEntry($userId, $entryId)
 }
 
 
-function GetDailyCalorieGoal($userId)
-{
-    global $conn;
-
-    $query = "SELECT daily_calorie_goal FROM user_settings WHERE user_id = :user_id";
-    $stmt = $conn->prepare($query);
-    $stmt->execute(['user_id' => $userId]);
-
-    $goal = $stmt->fetchColumn();
-
-    return $goal === false || $goal === null ? 2000 : (int)$goal;
-}
+//function GetDailyCalorieGoal($userId)
+//{
+//    global $conn;
+//
+//    $query = "SELECT daily_calorie_goal FROM user_settings WHERE user_id = :user_id";
+//    $stmt = $conn->prepare($query);
+//    $stmt->execute(['user_id' => $userId]);
+//
+//    $goal = $stmt->fetchColumn();
+//
+//    return $goal === false || $goal === null ? 2000 : (int)$goal;
+//}
 
 
 function SetDailyCalorieGoal($userId, $goal)
