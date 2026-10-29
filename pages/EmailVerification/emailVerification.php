@@ -1,3 +1,3 @@
 <?php
-require_once __DIR__ . "data/db.helpers.php";
+require_once  "../../data/db_helper.php";
 include_once "emailVerification_view.php";

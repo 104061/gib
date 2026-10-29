@@ -143,25 +143,42 @@ function AcceptFriendRequest() {}
 function RemoveFriend() {}
 function SetMaxDailyCaloriesAmount() {}
 function GetMaxDailyCaloriesAmount() {}
-function SendEmail($userID){
+
+function SendEmail($userID)
+{
     global $conn;
+
     $query = "SELECT email FROM users WHERE id = :userID";
-  $stmt = $conn->prepare($query);
-  $stmt->execute(['userID' => $userID]);
-  $email = $stmt->fetch(PDO::FETCH_ASSOC);
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['userID' => $userID]);
 
 
-    $subject = "Test Email";
-    $message = "Hello! This is a test email.";
-    $headers = "From: sender@example.com\r\n";
-    $headers .= "Reply-To: sender@example.com\r\n";
+    $email = $stmt->fetchColumn();
 
-    if (mail($email, $subject, $message, $headers)) {
-
-    } else {
-
+    if (!$email) {
+        error_log("SendEmail: No email found for user ID " . $userID);
+        return false;
     }
+
+    $subject = "one time verification mail";
+    $message = "Hello! This is a one time verification email." . CreateOneTimeVerificationCode($_SESSION['id']) . " please be sure to tye it in corectly. if not we will be happy to send you a new verification mail.     has there been some kind of mistake? contact us via our contact page on our website! no login needed.";
+
+    $headers = [
+        'From' => 'Your App <no-reply@yourdomain.com>',
+        'Reply-To' => 'adamIsCool@coolguys.com',
+        'Content-Type' => 'text/plain; charset=UTF-8'
+    ];
+
+    $sent = mail($email, $subject, $message, $headers);
+
+    if (!$sent) {
+        error_log("SendEmail: PHP mail() failed for " . $email);
+        return false;
+    }
+
+    return true;
 }
+
 
 
 function GetTodayCaloriesAmount()
@@ -272,18 +289,18 @@ function DeleteFoodEntry($userId, $entryId)
 }
 
 
-//function GetDailyCalorieGoal($userId)
-//{
-//    global $conn;
-//
-//    $query = "SELECT daily_calorie_goal FROM user_settings WHERE user_id = :user_id";
-//    $stmt = $conn->prepare($query);
-//    $stmt->execute(['user_id' => $userId]);
-//
-//    $goal = $stmt->fetchColumn();
-//
-//    return $goal === false || $goal === null ? 2000 : (int)$goal;
-//}
+function GetDailyCalorieGoal($userId)
+{
+    global $conn;
+
+    $query = "SELECT daily_calorie_goal FROM user_settings WHERE user_id = :user_id";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['user_id' => $userId]);
+
+    $goal = $stmt->fetchColumn();
+
+    return $goal === false || $goal === null ? 2000 : (int)$goal;
+}
 
 
 function SetDailyCalorieGoal($userId, $goal)
@@ -301,6 +318,41 @@ function SetDailyCalorieGoal($userId, $goal)
         'user_id' => $userId,
         'goal' => $goal
     ]);
+}
+
+function CheckOneTimeVerificationCode($userId, $verificationCode): bool   {
+
+    global $conn;
+    $query = "SELECT * FROM user_settings WHERE user_id = :user_id AND verification_code = :verification_code";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['user_id' => $userId, 'verification_code' => $verificationCode]);
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+   return $result !== false;
+}
+
+
+
+function CreateOneTimeVerificationCode($userId)
+{
+    global $conn;
+
+    $verificationCode = (string) random_int(1000, 9999);
+    $verificationCodeHash = password_hash(
+        $verificationCode,
+        PASSWORD_DEFAULT
+    );
+
+    $query = "INSERT INTO email_verification_tokens
+              (user_id, token_hash)
+              VALUES (:user_id, :token_hash)";
+
+    $stmt = $conn->prepare($query);
+    $stmt->execute([
+        'user_id' => $userId,
+        'token_hash' => $verificationCodeHash
+    ]);
+
+    return $verificationCode;
 }
 
 

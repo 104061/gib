@@ -29,10 +29,10 @@
         </p>
 
         <div class="flex items-center mt-4 gap-x-4">
-            <input type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
-            <input type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
-            <input type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
-            <input type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" >
+            <input name="verificationCode1" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
+            <input name="verificationCode2" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
+            <input name="verificationCode3" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
+            <input name="verificationCode4" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" >
         </div>
 
         <p class="mt-4 leading-loose text-gray-600 dark:text-gray-300">

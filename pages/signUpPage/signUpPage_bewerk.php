@@ -21,8 +21,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['displayName'] = $display_name;
         $_SESSION['id'] = GetUserIDAfterLogin();
         $_SESSION['loggedIn'] = true;
-        header("Location: ../Settings/Settings.php?error=");
+
         SendEmail($_SESSION['id']);
+
+
+        header("Location: ../EmailVerification/emailVerification.php");
         exit;
 
     }
