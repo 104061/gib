@@ -15,7 +15,6 @@
 </head>
 <body class="contact-page m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900 dark:text-stone-100">
 
-<!-- Decorative background only. Hidden from assistive technology. -->
 <div class="contact-background" aria-hidden="true">
     <svg width="0" height="0" style="position:absolute" focusable="false">
         <defs>
@@ -52,13 +51,22 @@
                 </g>
             </symbol>
             <symbol id="contact-pigeon-symbol" viewBox="0 0 64 64">
-                <g fill="currentColor">
-                    <path d="M16 34 3 27l4 8-3 7 12-3z"/>
-                    <path d="M18 44c-3-6-2-13 3-18 4-4 9-6 14-6 4 0 8 2 10 5l-3 5c-2-2-4-3-7-3-5 0-9 3-11 7l-1 3c-1 4-3 6-5 7z"/>
-                    <circle cx="45" cy="21" r="7"/>
-                    <path d="M51 18h8l-8 5z"/>
+                <path d="M21 33 4 24l4 7-3 8z" fill="var(--contact-pigeon-wing)"/>
+                <path d="M21 33 4 24m17 9L5 39" stroke="var(--contact-pigeon-wing-line)" stroke-width="1" opacity=".5" fill="none"/>
+                <ellipse cx="31" cy="35" rx="15" ry="11" transform="rotate(-8 31 35)" fill="currentColor"/>
+                <ellipse cx="33" cy="39" rx="9" ry="6" transform="rotate(-8 33 39)" fill="var(--contact-pigeon-belly)" opacity=".5"/>
+                <circle cx="43" cy="22" r="8" fill="currentColor"/>
+                <path d="M38 27c1-4 4-6 8-7" stroke="var(--contact-pigeon-belly)" stroke-width="2" opacity=".45" stroke-linecap="round" fill="none"/>
+                <path d="M49.5 21 57 23.5 49.5 26z" fill="var(--contact-pigeon-beak)"/>
+                <circle cx="46" cy="20" r="1.8" fill="var(--contact-pigeon-eye)"/>
+                <g transform="rotate(-16 55 25)">
+                    <rect x="49" y="24.5" width="12" height="8.5" rx="1.2" fill="var(--contact-pigeon-mail)" stroke="var(--contact-pigeon-mail-line)" stroke-width=".9"/>
+                    <path d="M49.8 25.6 55 29.6l5.2-4" stroke="var(--contact-pigeon-mail-line)" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 </g>
-                <circle cx="47" cy="19" r="1.3" fill="var(--contact-pigeon-eye)"/>
+                <path d="M29 45l-1.5 4M35 46l.5 4" stroke="var(--contact-pigeon-foot)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M26.2 49.8l1.3-.8m0 .8 1.2-.8m6 .8 1.2-.8m0 .8 1.2-.8" stroke="var(--contact-pigeon-foot)" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M38 29C32 22 23 20 15 24c4 8 12 13 20 11z" fill="var(--contact-pigeon-wing)"/>
+                <path d="M35 33c-6-2-11-5-15-8" stroke="var(--contact-pigeon-wing-line)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".65"/>
             </symbol>
         </defs>
     </svg>
@@ -181,7 +189,24 @@
                     </div>
 
                     <button id="contact-submit" type="submit" class="contact-submit">
+                        <span class="contact-submit__morph" aria-hidden="true"></span>
+                        <span class="contact-submit__wipe" aria-hidden="true"></span>
+                        <span class="contact-submit__burst" aria-hidden="true">
+                            <span class="contact-submit__ring"></span>
+                            <span class="contact-submit__ring"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                            <span class="contact-submit__spark"></span>
+                        </span>
                         <span class="contact-submit__label">Verstuur bericht</span>
+                        <span class="contact-submit__dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </span>
                     </button>
 
                     <p id="contact-status" role="status" aria-live="polite" class="sr-only"></p>
@@ -193,26 +218,29 @@
 <?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
 
 <div class="contact-flight-layer" id="contact-flight-layer" aria-hidden="true">
-    <span class="contact-ghost contact-ghost--2">
-        <svg viewBox="0 0 64 64" focusable="false"><use href="#contact-pigeon-symbol"/></svg>
-    </span>
-    <span class="contact-ghost contact-ghost--3">
-        <svg viewBox="0 0 64 64" focusable="false"><use href="#contact-pigeon-symbol"/></svg>
-    </span>
-    <span class="contact-trail-dot contact-trail-dot--2"></span>
-    <span class="contact-trail-dot contact-trail-dot--3"></span>
     <span class="contact-pigeon">
-        <span class="contact-pigeon__streak"></span>
-        <svg viewBox="0 0 64 64" focusable="false">
-            <g fill="currentColor">
-                <path d="M16 34 3 27l4 8-3 7 12-3z"/>
-                <path d="M18 44c-3-6-2-13 3-18 4-4 9-6 14-6 4 0 8 2 10 5l-3 5c-2-2-4-3-7-3-5 0-9 3-11 7l-1 3c-1 4-3 6-5 7z"/>
-                <circle cx="45" cy="21" r="7"/>
-                <path d="M51 18h8l-8 5z"/>
-            </g>
-            <circle cx="47" cy="19" r="1.3" fill="var(--contact-pigeon-eye)"/>
-            <path class="contact-pigeon__wing" fill="currentColor" d="M24 26c4-4 9-6 14-5-1 5-4 9-9 11-4 1-7-1-5-6z"/>
-        </svg>
+        <span class="contact-pigeon__lift">
+            <span class="contact-pigeon__tilt">
+                <svg viewBox="0 0 64 64" focusable="false">
+                    <path d="M21 33 4 24l4 7-3 8z" fill="var(--contact-pigeon-wing)"/>
+                    <path d="M21 33 4 24m17 9L5 39" stroke="var(--contact-pigeon-wing-line)" stroke-width="1" opacity=".5" fill="none"/>
+                    <ellipse cx="31" cy="35" rx="15" ry="11" transform="rotate(-8 31 35)" fill="currentColor"/>
+                    <ellipse cx="33" cy="39" rx="9" ry="6" transform="rotate(-8 33 39)" fill="var(--contact-pigeon-belly)" opacity=".5"/>
+                    <circle cx="43" cy="22" r="8" fill="currentColor"/>
+                    <path d="M38 27c1-4 4-6 8-7" stroke="var(--contact-pigeon-belly)" stroke-width="2" opacity=".45" stroke-linecap="round" fill="none"/>
+                    <path d="M49.5 21 57 23.5 49.5 26z" fill="var(--contact-pigeon-beak)"/>
+                    <circle cx="46" cy="20" r="1.8" fill="var(--contact-pigeon-eye)"/>
+                    <g transform="rotate(-16 55 25)">
+                        <rect x="49" y="24.5" width="12" height="8.5" rx="1.2" fill="var(--contact-pigeon-mail)" stroke="var(--contact-pigeon-mail-line)" stroke-width=".9"/>
+                        <path d="M49.8 25.6 55 29.6l5.2-4" stroke="var(--contact-pigeon-mail-line)" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <path d="M29 45l-1.5 4M35 46l.5 4" stroke="var(--contact-pigeon-foot)" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M26.2 49.8l1.3-.8m0 .8 1.2-.8m6 .8 1.2-.8m0 .8 1.2-.8" stroke="var(--contact-pigeon-foot)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path class="contact-pigeon__wing" d="M38 29C32 22 23 20 15 24c4 8 12 13 20 11z" fill="var(--contact-pigeon-wing)"/>
+                    <path d="M35 33c-6-2-11-5-15-8" stroke="var(--contact-pigeon-wing-line)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".65"/>
+                </svg>
+            </span>
+        </span>
     </span>
 </div>
 </body>
