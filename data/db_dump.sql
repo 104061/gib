@@ -1,4 +1,4 @@
--- keep this always on guys :)
+
 PRAGMA foreign_keys = ON;
 
 BEGIN TRANSACTION;
