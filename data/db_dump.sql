@@ -1,203 +1,178 @@
-
 PRAGMA foreign_keys = ON;
 
 BEGIN TRANSACTION;
-create table users
+
+CREATE TABLE users
 (
-    id                INTEGER
-        primary key,
-    email             TEXT collate NOCASE                                      not null
-        unique,
-    display_name      TEXT                                                     not null,
-    password_hash     TEXT                                                     not null,
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    email             TEXT COLLATE NOCASE NOT NULL UNIQUE,
+    display_name      TEXT NOT NULL,
+    password_hash     TEXT NOT NULL,
     email_verified_at INTEGER,
-    created_at        INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    updated_at        INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
+    created_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    updated_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
     avatar_path       TEXT,
-    check (email = trim(email) AND length(email) BETWEEN 3 AND 254),
-    check (length(trim(display_name)) BETWEEN 1 AND 100)
+    CHECK (email = trim(email) AND length(email) BETWEEN 3 AND 254),
+    CHECK (length(trim(display_name)) BETWEEN 1 AND 100)
 );
 
-create table agenda_events
+CREATE TABLE agenda_events
 (
-    id               INTEGER
-        primary key,
-    user_id          INTEGER                                                  not null
-        references users
-            on delete cascade,
-    title            TEXT                                                     not null,
-    description      TEXT,
-    location         TEXT,
-    event_type       TEXT    default 'other'                                  not null,
-    starts_at        INTEGER                                                  not null,
-    ends_at          INTEGER,
-    status           TEXT    default 'planned'                                not null,
-    reminder_at      INTEGER,
-    reminder_sent_at INTEGER,
-    created_at       INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    updated_at       INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    unique (user_id, id),
-    check (ends_at IS NULL OR ends_at >= starts_at),
-    check (event_type IN ('workout', 'meal', 'appointment', 'other')),
-    check (length(trim(title)) BETWEEN 1 AND 200),
-    check (reminder_at IS NULL OR reminder_at <= starts_at),
-    check (status IN ('planned', 'completed', 'cancelled'))
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id           INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    title             TEXT NOT NULL,
+    description       TEXT,
+    location          TEXT,
+    event_type        TEXT DEFAULT 'other' NOT NULL,
+    starts_at         INTEGER NOT NULL,
+    ends_at            INTEGER,
+    status            TEXT DEFAULT 'planned' NOT NULL,
+    reminder_at       INTEGER,
+    reminder_sent_at  INTEGER,
+    created_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    updated_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    UNIQUE (user_id, id),
+    CHECK (ends_at IS NULL OR ends_at >= starts_at),
+    CHECK (event_type IN ('workout', 'meal', 'appointment', 'other')),
+    CHECK (length(trim(title)) BETWEEN 1 AND 200),
+    CHECK (reminder_at IS NULL OR reminder_at <= starts_at),
+    CHECK (status IN ('planned', 'completed', 'cancelled'))
 );
 
-create index idx_agenda_pending_reminders
-    on agenda_events (reminder_at)
-    where reminder_at IS NOT NULL
+CREATE INDEX idx_agenda_pending_reminders
+    ON agenda_events (reminder_at)
+    WHERE reminder_at IS NOT NULL
         AND reminder_sent_at IS NULL
         AND status = 'planned';
 
-create index idx_agenda_user_start
-    on agenda_events (user_id, starts_at);
+CREATE INDEX idx_agenda_user_start
+    ON agenda_events (user_id, starts_at);
 
-create table email_verification_tokens
+CREATE TABLE email_verification_tokens
 (
-    id         INTEGER
-        primary key,
-    user_id    INTEGER                                                  not null
-        references users
-            on delete cascade,
-    email      TEXT collate NOCASE                                      not null,
-    token_hash TEXT                                                     not null
-        unique,
-    created_at INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    expires_at INTEGER                                                  not null,
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    email      TEXT COLLATE NOCASE NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    expires_at INTEGER NOT NULL,
     used_at    INTEGER,
-    check (expires_at > created_at),
-    check (used_at IS NULL OR used_at BETWEEN created_at AND expires_at)
+    CHECK (expires_at > created_at),
+    CHECK (used_at IS NULL OR used_at BETWEEN created_at AND expires_at)
 );
 
-create index idx_email_verification_expiry
-    on email_verification_tokens (expires_at);
+CREATE INDEX idx_email_verification_expiry
+    ON email_verification_tokens (expires_at);
 
-create index idx_email_verification_user
-    on email_verification_tokens (user_id);
+CREATE INDEX idx_email_verification_user
+    ON email_verification_tokens (user_id);
 
-create table food_entries
+CREATE TABLE food_entries
 (
-    id                  INTEGER
-        primary key,
-    user_id             INTEGER                                                  not null
-        references users
-            on delete cascade,
-    entry_date          TEXT                                                     not null,
-    meal_type           TEXT    default 'snack'                                  not null,
-    food_name           TEXT                                                     not null,
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id             INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    entry_date          TEXT NOT NULL,
+    meal_type           TEXT DEFAULT 'snack' NOT NULL,
+    food_name           TEXT NOT NULL,
     serving_description TEXT,
-    calories            REAL                                                     not null,
+    calories            REAL NOT NULL,
     protein_g           REAL,
     carbs_g             REAL,
     fat_g               REAL,
-    created_at          INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    check (calories >= 0),
-    check (carbs_g >= 0),
-    check (entry_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
-        AND date(entry_date) = entry_date),
-    check (fat_g >= 0),
-    check (length(trim(food_name)) BETWEEN 1 AND 200),
-    check (meal_type IN ('breakfast', 'lunch', 'dinner', 'snack')),
-    check (protein_g >= 0)
+    created_at          INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    CHECK (calories >= 0),
+    CHECK (carbs_g >= 0),
+    CHECK (
+        entry_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+            AND date(entry_date) = entry_date
+        ),
+    CHECK (fat_g >= 0),
+    CHECK (length(trim(food_name)) BETWEEN 1 AND 200),
+    CHECK (meal_type IN ('breakfast', 'lunch', 'dinner', 'snack')),
+    CHECK (protein_g >= 0)
 );
 
-create index idx_food_user_date
-    on food_entries (user_id, entry_date);
+CREATE INDEX idx_food_user_date
+    ON food_entries (user_id, entry_date);
 
-create table images
+CREATE TABLE images
 (
-    id                INTEGER
-        primary key,
-    user_id           INTEGER                                                  not null
-        references users
-            on delete cascade,
-    storage_key       TEXT                                                     not null
-        unique,
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id           INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    storage_key       TEXT NOT NULL UNIQUE,
     original_filename TEXT,
-    mime_type         TEXT                                                     not null,
-    size_bytes        INTEGER                                                  not null,
-    purpose           TEXT    default 'other'                                  not null,
+    mime_type         TEXT NOT NULL,
+    size_bytes        INTEGER NOT NULL,
+    purpose           TEXT DEFAULT 'other' NOT NULL,
     caption           TEXT,
     taken_at          INTEGER,
-    created_at        INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    check (mime_type IN ('image/jpeg', 'image/png', 'image/webp')),
-    check (purpose IN ('avatar', 'progress', 'other')),
-    check (size_bytes > 0)
+    created_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    CHECK (mime_type IN ('image/jpeg', 'image/png', 'image/webp')),
+    CHECK (purpose IN ('avatar', 'progress', 'other')),
+    CHECK (size_bytes > 0)
 );
 
-create index idx_images_user
-    on images (user_id);
+CREATE INDEX idx_images_user
+    ON images (user_id);
 
-create unique index idx_one_avatar_per_user
-    on images (user_id)
-    where purpose = 'avatar';
+CREATE UNIQUE INDEX idx_one_avatar_per_user
+    ON images (user_id)
+    WHERE purpose = 'avatar';
 
-create table password_reset_tokens
+CREATE TABLE password_reset_tokens
 (
-    id         INTEGER
-        primary key,
-    user_id    INTEGER                                                  not null
-        references users
-            on delete cascade,
-    token_hash TEXT                                                     not null
-        unique,
-    created_at INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    expires_at INTEGER                                                  not null,
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    expires_at INTEGER NOT NULL,
     used_at    INTEGER,
-    check (expires_at > created_at),
-    check (used_at IS NULL OR used_at BETWEEN created_at AND expires_at)
+    CHECK (expires_at > created_at),
+    CHECK (used_at IS NULL OR used_at BETWEEN created_at AND expires_at)
 );
 
-create index idx_password_reset_expiry
-    on password_reset_tokens (expires_at);
+CREATE INDEX idx_password_reset_expiry
+    ON password_reset_tokens (expires_at);
 
-create index idx_password_reset_user
-    on password_reset_tokens (user_id);
+CREATE INDEX idx_password_reset_user
+    ON password_reset_tokens (user_id);
 
-create table sessions
+CREATE TABLE sessions
 (
-    id         INTEGER
-        primary key,
-    user_id    INTEGER                                                  not null
-        references users
-            on delete cascade,
-    token_hash TEXT                                                     not null
-        unique,
-    created_at INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    expires_at INTEGER                                                  not null,
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    expires_at INTEGER NOT NULL,
     revoked_at INTEGER,
-    check (expires_at > created_at),
-    check (revoked_at IS NULL OR revoked_at >= created_at)
+    CHECK (expires_at > created_at),
+    CHECK (revoked_at IS NULL OR revoked_at >= created_at)
 );
 
-create index idx_sessions_expiry
-    on sessions (expires_at);
+CREATE INDEX idx_sessions_expiry
+    ON sessions (expires_at);
 
-create index idx_sessions_user
-    on sessions (user_id);
+CREATE INDEX idx_sessions_user
+    ON sessions (user_id);
 
-create table user_settings
+CREATE TABLE user_settings
 (
-    user_id                 INTEGER
-        primary key
-        references users
-            on delete cascade,
-    timezone                TEXT    default 'UTC'    not null,
-    unit_system             TEXT    default 'metric' not null,
-    theme                   TEXT    default 'system' not null,
+    user_id                 INTEGER PRIMARY KEY REFERENCES users ON DELETE CASCADE,
+    timezone                TEXT DEFAULT 'UTC' NOT NULL,
+    unit_system             TEXT DEFAULT 'metric' NOT NULL,
+    theme                   TEXT DEFAULT 'system' NOT NULL,
     daily_calorie_goal      INTEGER,
     weekly_workout_goal     INTEGER,
-    email_reminders_enabled INTEGER default 0        not null,
+    email_reminders_enabled INTEGER DEFAULT 0 NOT NULL,
     weight                  REAL,
-    animations_enabled      INTEGER default 1        not null,
-    rainbow_buttons_enabled INTEGER default 0        not null,
-    check (daily_calorie_goal > 0),
-    check (email_reminders_enabled IN (0, 1)),
-    check (rainbow_buttons_enabled IN (0, 1)),
-    check (theme IN ('light', 'dark', 'system')),
-    check (unit_system IN ('metric', 'imperial')),
-    check (weekly_workout_goal BETWEEN 0 AND 100)
+    animations_enabled      INTEGER DEFAULT 1 NOT NULL,
+    rainbow_buttons_enabled INTEGER DEFAULT 0 NOT NULL,
+    CHECK (daily_calorie_goal > 0),
+    CHECK (email_reminders_enabled IN (0, 1)),
+    CHECK (rainbow_buttons_enabled IN (0, 1)),
+    CHECK (theme IN ('light', 'dark', 'system')),
+    CHECK (unit_system IN ('metric', 'imperial')),
+    CHECK (weekly_workout_goal BETWEEN 0 AND 100)
 );
 
 CREATE TRIGGER create_default_user_settings
@@ -206,50 +181,43 @@ BEGIN
     INSERT INTO user_settings (user_id) VALUES (NEW.id);
 END;
 
-create table weight_entries
+CREATE TABLE weight_entries
 (
-    id         INTEGER
-        primary key,
-    user_id    INTEGER                                                  not null
-        references users
-            on delete cascade,
-    entry_date TEXT                                                     not null,
-    weight_kg  REAL                                                     not null,
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    entry_date TEXT NOT NULL,
+    weight_kg  REAL NOT NULL,
     notes      TEXT,
-    created_at INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    unique (user_id, entry_date),
-    check (entry_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
-        AND date(entry_date) = entry_date),
-    check (weight_kg > 0)
+    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    UNIQUE (user_id, entry_date),
+    CHECK (
+        entry_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+            AND date(entry_date) = entry_date
+        ),
+    CHECK (weight_kg > 0)
 );
 
-create table workouts
+CREATE TABLE workouts
 (
-    id               INTEGER
-        primary key,
-    user_id          INTEGER                                                  not null
-        references users
-            on delete cascade,
-    agenda_event_id  INTEGER
-        unique,
-    activity         TEXT                                                     not null,
-    performed_at     INTEGER                                                  not null,
-    duration_seconds INTEGER                                                  not null,
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id          INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    agenda_event_id  INTEGER UNIQUE,
+    activity         TEXT NOT NULL,
+    performed_at     INTEGER NOT NULL,
+    duration_seconds INTEGER NOT NULL,
     distance_meters  REAL,
     calories_burned  INTEGER,
     notes            TEXT,
-    created_at       INTEGER default (CAST(strftime('%s', 'now') AS INTEGER)) not null,
-    foreign key (user_id, agenda_event_id) references agenda_events (user_id, id),
-    check (calories_burned >= 0),
-    check (distance_meters >= 0),
-    check (duration_seconds > 0),
-    check (length(trim(activity)) BETWEEN 1 AND 100)
+    created_at       INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    FOREIGN KEY (user_id, agenda_event_id)
+        REFERENCES agenda_events (user_id, id),
+    CHECK (calories_burned >= 0),
+    CHECK (distance_meters >= 0),
+    CHECK (duration_seconds > 0),
+    CHECK (length(trim(activity)) BETWEEN 1 AND 100)
 );
 
-create index idx_workouts_user_date
-    on workouts (user_id, performed_at);
-
-
-
+CREATE INDEX idx_workouts_user_date
+    ON workouts (user_id, performed_at);
 
 COMMIT;
