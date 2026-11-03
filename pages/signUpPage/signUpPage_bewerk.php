@@ -18,8 +18,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (SignUp($email, $password, $display_name, $voornaam, $achternaam) == true) {
         $_SESSION['email'] = $email;
         $_SESSION['password'] = $password;
-        $_SESSION['displayName'] = $display_name;
-        $_SESSION['id'] = GetUserIDAfterLogin();
+        $_SESSION['id'] = GetUserIDAfterLogin($email);
+        $_SESSION['displayName'] = GetValueFromUser('display_name', $_SESSION['id']);;
+
         $_SESSION['loggedIn'] = true;
 
         SendEmail($_SESSION['id']);

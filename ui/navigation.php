@@ -89,7 +89,7 @@ $navItems = [
                 >
                     <div class="px-4 py-3 text-sm border-b border-black dark:border-gray-400">
                         <span class="block text-heading dark:text-white font-medium">
-                           <?php  if(!empty($_SESSION['displayName'])) echo $_SESSION['displayName']; ?>
+                           <?php  if(!empty(GetValueFromUser('display_name', $_SESSION['id']))) echo GetValueFromUser('display_name', $_SESSION['id']); ?>
                         </span>
 
                         <span class="block text-body dark:text-gray-300 truncate">

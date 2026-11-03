@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['email'] = $email;
         $_SESSION['password'] = $password;
         $_SESSION['display_name'] = $display_name;
-        $_SESSION['id'] = GetUserIDAfterLogin();
+        $_SESSION['id'] = GetUserIDAfterLogin($email);
         $_SESSION['loggedIn'] = true;
         header("Location: ../Settings/Settings.php?error=");
         exit;

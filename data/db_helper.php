@@ -397,6 +397,16 @@ function CheckOneTimeVerificationCode($userId, $verificationCode): bool
 }
 
 
+function GetValueFromUser($ValueName, $userId){
+    global $conn;
+    $query = "SELECT {$ValueName} FROM users WHERE id = :user_id";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['user_id' => $userId]);
+    $value = $stmt->fetchColumn();
+    return $value;
+}
+
+
 function CreateOneTimeVerificationCode($userId)
 {
     global $conn;
