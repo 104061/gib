@@ -216,6 +216,27 @@ CREATE TABLE workouts
     CHECK (duration_seconds > 0),
     CHECK (length(trim(activity)) BETWEEN 1 AND 100)
 );
+INSERT INTO users (
+    id,
+    email,
+    display_name,
+    password_hash,
+    email_verified_at,
+    created_at,
+    updated_at,
+    avatar_path
+)
+VALUES (
+           1,
+           'admin@glr.nl',
+           'admin',
+           '$2y$12$v/BeSuF1cIJydIjqoddCXuNDuCN8S28Aw00DBnvbd1RFMJeNdRVmi',
+           NULL,
+           1793703784,
+           1793703784,
+           NULL
+       );
+
 
 CREATE INDEX idx_workouts_user_date
     ON workouts (user_id, performed_at);
