@@ -22,31 +22,43 @@
     </header>
 
     <main class="mt-8">
-        <h2 class="text-gray-700 dark:text-gray-200">Hi Olivia,</h2>
+        <h1 class="text-xl font-semibold text-gray-700 dark:text-gray-200">Verify your email address</h1>
 
         <p class="mt-2 leading-loose text-gray-600 dark:text-gray-300">
-            This is your verification code:
+            Enter the six-digit verification code sent to
+            <strong><?= htmlspecialchars($_SESSION['email'] ?? 'your email address', ENT_QUOTES, 'UTF-8') ?></strong>.
         </p>
 
-        <div class="flex items-center mt-4 gap-x-4">
-            <input name="verificationCode1" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
-            <input name="verificationCode2" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
-            <input name="verificationCode3" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" oninput="this.value.length===1 && this.nextElementSibling.focus()">
-            <input name="verificationCode4" type="number" class="flex items-center justify-center w-10 h-10 text-2xl font-medium text-blue-500 border border-blue-500 rounded-md dark:border-blue-400 dark:text-blue-400 text-center" maxlength="1" >
-        </div>
+        <?php if (($_GET['error'] ?? '') === 'invalid'): ?>
+            <p class="mt-4 text-sm text-red-600" role="alert">
+                That code is invalid or expired. Please check the code and try again.
+            </p>
+        <?php endif; ?>
 
-        <p class="mt-4 leading-loose text-gray-600 dark:text-gray-300">
-            This code will only be valid for the next 5 minutes. If the code does not work, you can use this login verification link:
-        </p>
+        <form action="emailVerification_bewerk.php" method="post">
+            <label for="verificationCode" class="block mt-4 text-sm font-medium text-gray-700 dark:text-gray-200">
+                Verification code
+            </label>
+            <input
+                id="verificationCode"
+                name="verificationCode"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                required
+                class="mt-2 block w-48 rounded-md border border-gray-300 bg-gray-50 p-3 text-center text-2xl tracking-widest text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+            >
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
+                This code is valid for 5 minutes.
+            </p>
+            <button type="submit" class="px-6 py-2 mt-6 text-sm font-medium tracking-wider text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-lg hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-80">
+                Verify email
+            </button>
+        </form>
 
-        <button class="px-6 py-2 mt-6 text-sm font-medium tracking-wider text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-lg hover:bg-blue-500 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-80">
-            Verify email
-        </button>
-
-        <p class="mt-8 text-gray-600 dark:text-gray-300">
-            Thanks, <br>
-            Meraki UI team
-        </p>
+        <p class="mt-8 text-gray-600 dark:text-gray-300">Thanks, <br>GIB-FIT team</p>
     </main>
 
 

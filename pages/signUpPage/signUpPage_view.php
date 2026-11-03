@@ -76,9 +76,9 @@
 
 
 
-                if (isset($_GET["error"])) {
+                if (($_GET["error"] ?? '') === 'signup_failed') {
     ?>
-                    <span class="text-sm text-red-600 dark:text-red-600"><?php echo $_GET["error"] ?> </span>
+                    <span class="text-sm text-red-600 dark:text-red-600">Could not create your account. The email may already be registered; please try again.</span>
 
    <?php }?>
 

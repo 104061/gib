@@ -30,10 +30,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     }
     else {
-        header(__DIR__ . "pages/emailVerificationView/emailVerification_bewerk.php");
+        header("Location: signUpPage.php?error=signup_failed");
         exit;
-
     }
 }
-
 

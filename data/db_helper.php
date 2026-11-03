@@ -12,8 +12,7 @@ function SignUp($email, $password, $displayName, $voorNaam, $achternaam)
         $stmt->execute(['email' => $email]);
 
         if ($stmt->fetch()) {
-         return false;
-            exit;
+            return false;
         }
 
 
@@ -37,12 +36,10 @@ function SignUp($email, $password, $displayName, $voorNaam, $achternaam)
             'updated_at' => $date
         ]);
 
-        echo "DEBUG: Insert result: " . ($result ? "success" : "failed");
-        return true;
-        exit;
+        return $result;
 
     } catch (PDOException $e) {
-        die("DATABASE ERROR: " . $e->getMessage());
+        error_log($e->getMessage());
         return false;
     }
 }
@@ -152,7 +149,6 @@ function SendEmail($userID)
     $stmt = $conn->prepare($query);
     $stmt->execute(['userID' => $userID]);
 
-
     $email = $stmt->fetchColumn();
 
     if (!$email) {
@@ -160,8 +156,14 @@ function SendEmail($userID)
         return false;
     }
 
+    $verificationCode = CreateOneTimeVerificationCode($userID);
+    if ($verificationCode === false) {
+        return false;
+    }
+
     $subject = "one time verification mail";
-    $message = "Hello! This is a one time verification email." . CreateOneTimeVerificationCode($_SESSION['id']) . " please be sure to tye it in corectly. if not we will be happy to send you a new verification mail.     has there been some kind of mistake? contact us via our contact page on our website! no login needed.";
+    $message = "Your email verification code is: " . $verificationCode . "\n\n"
+        . "This code expires in 5 minutes. If you did not request it, you can ignore this email.";
 
     $headers = [
         'From' => 'Your App <no-reply@yourdomain.com>',
@@ -320,36 +322,116 @@ function SetDailyCalorieGoal($userId, $goal)
     ]);
 }
 
-function CheckOneTimeVerificationCode($userId, $verificationCode): bool   {
-
+function CheckOneTimeVerificationCode($userId, $verificationCode): bool
+{
     global $conn;
-    $query = "SELECT * FROM user_settings WHERE user_id = :user_id AND verification_code = :verification_code";
-    $stmt = $conn->prepare($query);
-    $stmt->execute(['user_id' => $userId, 'verification_code' => $verificationCode]);
-    $result = $stmt->fetch(PDO::FETCH_ASSOC);
-   return $result !== false;
-}
 
+    if (!is_string($verificationCode) || !preg_match('/^\d{6}$/D', $verificationCode)) {
+        return false;
+    }
+
+    try {
+        $now = time();
+        $query = "SELECT id, token_hash
+                  FROM email_verification_tokens
+                  WHERE user_id = :user_id
+                    AND used_at IS NULL
+                    AND expires_at > :now
+                  ORDER BY created_at DESC";
+        $stmt = $conn->prepare($query);
+        $stmt->execute([
+            'user_id' => $userId,
+            'now' => $now
+        ]);
+
+        $matchingToken = null;
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $token) {
+            if (password_verify($verificationCode, $token['token_hash'])) {
+                $matchingToken = $token;
+                break;
+            }
+        }
+
+        if ($matchingToken === null) {
+            return false;
+        }
+
+        $conn->beginTransaction();
+
+        $query = "UPDATE email_verification_tokens
+                  SET used_at = :now
+                  WHERE id = :id
+                    AND user_id = :user_id
+                    AND used_at IS NULL
+                    AND expires_at > :now";
+        $stmt = $conn->prepare($query);
+        $stmt->execute([
+            'now' => $now,
+            'id' => $matchingToken['id'],
+            'user_id' => $userId
+        ]);
+
+        if ($stmt->rowCount() !== 1) {
+            $conn->rollBack();
+            return false;
+        }
+
+        $query = "UPDATE users
+                  SET email_verified_at = :now
+                  WHERE id = :user_id AND email_verified_at IS NULL";
+        $stmt = $conn->prepare($query);
+        $stmt->execute([
+            'now' => $now,
+            'user_id' => $userId
+        ]);
+
+        $conn->commit();
+        return true;
+    } catch (PDOException $e) {
+        if ($conn->inTransaction()) {
+            $conn->rollBack();
+        }
+        error_log($e->getMessage());
+        return false;
+    }
+}
 
 
 function CreateOneTimeVerificationCode($userId)
 {
     global $conn;
 
-    $verificationCode = (string) random_int(1000, 9999);
+    $query = "SELECT email FROM users WHERE id = :user_id";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['user_id' => $userId]);
+    $email = $stmt->fetchColumn();
+
+    if (!$email) {
+        error_log("CreateOneTimeVerificationCode: No user found for ID " . $userId);
+        return false;
+    }
+
+    $verificationCode = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     $verificationCodeHash = password_hash(
         $verificationCode,
         PASSWORD_DEFAULT
     );
 
+    $query = "DELETE FROM email_verification_tokens
+              WHERE user_id = :user_id AND used_at IS NULL";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['user_id' => $userId]);
+
     $query = "INSERT INTO email_verification_tokens
-              (user_id, token_hash)
-              VALUES (:user_id, :token_hash)";
+              (user_id, email, token_hash, expires_at)
+              VALUES (:user_id, :email, :token_hash, :expires_at)";
 
     $stmt = $conn->prepare($query);
     $stmt->execute([
         'user_id' => $userId,
-        'token_hash' => $verificationCodeHash
+        'email' => $email,
+        'token_hash' => $verificationCodeHash,
+        'expires_at' => time() + 300
     ]);
 
     return $verificationCode;

@@ -1,6 +1,6 @@
 
 <?php
-require_once __DIR__ . "../../data/db_helper.php";
+require_once dirname(__DIR__) . "/data/db_helper.php";
 
 $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 $scriptDir = str_replace('\\', '/', dirname($scriptName));
