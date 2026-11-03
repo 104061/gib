@@ -1,0 +1,952 @@
+/*
+ * Contact page styling.
+ * Layout, cards and form controls live in the view as Tailwind + daisyUI
+ * utilities. This file only owns the decorative background and the submit
+ * button / carrier-pigeon animation.
+ */
+
+body.contact-page {
+    position: relative;
+    isolation: isolate;
+}
+
+/* ---------- Theme tokens ---------- */
+:root {
+    --contact-accent: #4f46e5;
+    --contact-ring: rgba(99, 102, 241, 0.18);
+    --contact-btn-bg: #4f46e5;
+    --contact-btn-bg-hover: #4338ca;
+    --contact-btn-shadow: 0 14px 30px -14px rgba(79, 70, 229, 0.75);
+    --contact-burst: #4f46e5;
+    --contact-spark: #f97316;
+    --contact-pigeon: #4f46e5;
+    --contact-pigeon-eye: #ffffff;
+    --contact-pigeon-wing: #4338ca;
+    --contact-pigeon-wing-line: #3730a3;
+    --contact-pigeon-belly: #818cf8;
+    --contact-pigeon-beak: #f59e0b;
+    --contact-pigeon-foot: #f59e0b;
+    --contact-pigeon-mail: #fffdf7;
+    --contact-pigeon-mail-line: #b45309;
+}
+
+html.dark,
+html[data-theme="dark"] {
+    --contact-accent: #c4b5fd;
+    --contact-ring: rgba(167, 139, 250, 0.25);
+    --contact-btn-bg: #2e1065;
+    --contact-btn-bg-hover: #4c1d95;
+    --contact-btn-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+    --contact-burst: #c4b5fd;
+    --contact-spark: #fbbf24;
+    --contact-pigeon: #c4b5fd;
+    --contact-pigeon-eye: #1f2937;
+    --contact-pigeon-wing: #a78bfa;
+    --contact-pigeon-wing-line: #8b5cf6;
+    --contact-pigeon-belly: #ddd6fe;
+    --contact-pigeon-beak: #fbbf24;
+    --contact-pigeon-foot: #fbbf24;
+    --contact-pigeon-mail: #fffdf7;
+    --contact-pigeon-mail-line: #b45309;
+}
+
+/* ---------- Decorative background ---------- */
+.contact-background {
+    --bg-accent: #6d28a8;
+    --bg-secondary: #c18b27;
+    --bg-glow: rgba(139, 92, 246, 0.16);
+    --bg-warm-glow: rgba(251, 191, 36, 0.23);
+
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Supports both class-based dark mode and data-theme dark mode. */
+:where(.dark, [data-theme="dark"]) .contact-background {
+    --bg-accent: #c4a2ff;
+    --bg-secondary: #a78bfa;
+    --bg-glow: rgba(139, 92, 246, 0.20);
+    --bg-warm-glow: rgba(79, 70, 229, 0.16);
+}
+
+.contact-background__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+    background-image:
+            linear-gradient(var(--bg-accent) 1px, transparent 1px),
+            linear-gradient(90deg, var(--bg-accent) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(
+            ellipse at center,
+            transparent 15%,
+            #000 100%
+    );
+    mask-image: radial-gradient(
+            ellipse at center,
+            transparent 15%,
+            #000 100%
+    );
+}
+
+.contact-background__glow {
+    position: absolute;
+    width: min(70vw, 850px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+            circle,
+            var(--bg-glow),
+            transparent 68%
+    );
+    animation: contact-glow-drift 24s ease-in-out infinite alternate;
+}
+
+.contact-background__glow--one {
+    top: -35%;
+    left: -20%;
+}
+
+.contact-background__glow--two {
+    right: -20%;
+    bottom: -40%;
+    background: radial-gradient(
+            circle,
+            var(--bg-warm-glow),
+            transparent 68%
+    );
+    animation-delay: -12s;
+    animation-direction: alternate-reverse;
+}
+
+.contact-motif {
+    position: absolute;
+    width: var(--size, 100px);
+    height: var(--size, 100px);
+    color: var(--bg-accent);
+    opacity: var(--opacity, 0.12);
+    animation: contact-float var(--float-time, 18s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+.contact-motif svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.contact-motif--envelope-one {
+    --size: clamp(130px, 18vw, 250px);
+    --opacity: 0.10;
+    top: 9%;
+    left: -4%;
+    rotate: -8deg;
+}
+
+.contact-motif--envelope-two {
+    --size: clamp(150px, 21vw, 280px);
+    --opacity: 0.09;
+    --delay: -11s;
+    bottom: -7%;
+    right: -4%;
+    rotate: 10deg;
+}
+
+.contact-motif--plane {
+    --size: clamp(90px, 12vw, 165px);
+    --opacity: 0.14;
+    --delay: -6s;
+    top: 15%;
+    right: 3%;
+    rotate: 8deg;
+}
+
+.contact-motif--pin {
+    --size: 80px;
+    --opacity: 0.12;
+    --delay: -4s;
+    bottom: 20%;
+    left: 12%;
+    color: var(--bg-secondary);
+}
+
+.contact-motif--bubble {
+    --size: 110px;
+    --opacity: 0.10;
+    --delay: -9s;
+    top: 47%;
+    right: 6%;
+    rotate: -10deg;
+    color: var(--bg-secondary);
+}
+
+.contact-spark {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--bg-accent);
+    opacity: 0.15;
+    animation: contact-sparkle 6s ease-in-out infinite;
+}
+
+.contact-spark--one {
+    top: 22%;
+    left: 26%;
+}
+
+.contact-spark--two {
+    top: 68%;
+    right: 22%;
+    animation-delay: -2s;
+}
+
+.contact-spark--three {
+    bottom: 13%;
+    left: 46%;
+    animation-delay: -4s;
+}
+
+/* ---------- Page layout ---------- */
+.contact-details svg {
+    color: #4f46e5;
+    flex-shrink: 0;
+}
+
+html.dark .contact-details svg,
+html[data-theme="dark"] .contact-details svg {
+    color: #c4b5fd;
+}
+
+/* Radius and padding come from the utility classes on the element. */
+.contact-form-card {
+    background-color: #ffffff;
+    color: #1c1917;
+}
+
+html.dark .contact-form-card,
+html[data-theme="dark"] .contact-form-card {
+    background-color: #111827;
+    color: #f5f5f4;
+}
+
+.contact-intro {
+    margin-bottom: 1.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #78716c;
+}
+
+html.dark .contact-intro,
+html[data-theme="dark"] .contact-intro {
+    color: #a8a29e;
+}
+
+/* ---------- Form controls ---------- */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.contact-row--name {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.contact-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #78716c;
+}
+
+html.dark .contact-label,
+html[data-theme="dark"] .contact-label {
+    color: #a8a29e;
+}
+
+.contact-input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 0.9rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: inherit;
+    background-color: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.9rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-input::placeholder {
+    color: #a8a29e;
+}
+
+.contact-input:hover {
+    border-color: #d6d3d1;
+}
+
+.contact-input:focus {
+    outline: none;
+    border-color: #818cf8;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.contact-input--message {
+    height: auto;
+    min-height: 8.5rem;
+    padding: 0.75rem 0.9rem;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+html.dark .contact-input,
+html[data-theme="dark"] .contact-input {
+    background-color: #1f2937;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .contact-input::placeholder,
+html[data-theme="dark"] .contact-input::placeholder {
+    color: #78716c;
+}
+
+html.dark .contact-input:hover,
+html[data-theme="dark"] .contact-input:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.dark .contact-input:focus,
+html[data-theme="dark"] .contact-input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2);
+}
+
+/* Contact method radios */
+.contact-methods {
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+}
+
+.contact-legend {
+    padding: 0 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #78716c;
+}
+
+.contact-methods__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+}
+
+.contact-radio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #57534e;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.75rem;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.contact-radio input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.contact-radio__dot {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #d6d3d1;
+    border-radius: 50%;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-radio:hover {
+    border-color: #c7d2fe;
+}
+
+.contact-radio:has(input:checked) {
+    color: #3730a3;
+    background-color: #eef2ff;
+    border-color: #a5b4fc;
+}
+
+.contact-radio:has(input:checked) .contact-radio__dot {
+    border-color: #4f46e5;
+    box-shadow: inset 0 0 0 3px #ffffff;
+    background-color: #4f46e5;
+}
+
+.contact-radio:has(input:focus-visible) {
+    outline: 3px solid var(--contact-accent);
+    outline-offset: 2px;
+}
+
+html.dark .contact-methods,
+html[data-theme="dark"] .contact-methods {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .contact-legend,
+html[data-theme="dark"] .contact-legend {
+    color: #a8a29e;
+}
+
+html.dark .contact-radio,
+html[data-theme="dark"] .contact-radio {
+    color: #e7e5e4;
+    background-color: #1f2937;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .contact-radio__dot,
+html[data-theme="dark"] .contact-radio__dot {
+    border-color: #57534e;
+}
+
+html.dark .contact-radio:has(input:checked),
+html[data-theme="dark"] .contact-radio:has(input:checked) {
+    color: #ddd6fe;
+    background-color: rgba(139, 92, 246, 0.15);
+    border-color: #a78bfa;
+}
+
+html.dark .contact-radio:has(input:checked) .contact-radio__dot,
+html[data-theme="dark"] .contact-radio:has(input:checked) .contact-radio__dot {
+    background-color: #c4b5fd;
+    border-color: #c4b5fd;
+    box-shadow: inset 0 0 0 3px #1f2937;
+}
+
+/* ---------- Submit button ---------- */
+.contact-submit {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 3.25rem;
+    padding: 0 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: transparent;
+    border: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 200ms ease;
+}
+
+/* The pill sits on its own layer so it can dissolve independently. */
+.contact-submit__morph {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--contact-btn-bg);
+    border-radius: 9999px;
+    box-shadow: var(--contact-btn-shadow);
+    transition:
+            background-color 220ms ease,
+            box-shadow 200ms ease,
+            opacity 320ms ease;
+}
+
+/* Sheen that sweeps across the bar while the form is buffering. */
+.contact-submit__morph::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+    opacity: 0;
+    transform: translateX(-100%);
+}
+
+/* Bright wipe that races across the bar as it dissolves. The gradient lives on
+   a pseudo-element so the pill's radius can clip it while it slides. */
+.contact-submit__wipe {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.contact-submit__wipe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, 0.92) 50%, transparent 68%);
+    transform: translateX(-120%);
+}
+
+.contact-submit:hover .contact-submit__morph {
+    background: var(--contact-btn-bg-hover);
+    box-shadow: var(--contact-btn-shadow);
+}
+
+.contact-submit:hover {
+    transform: translateY(-1px);
+}
+
+.contact-submit:active {
+    transform: translateY(0);
+}
+
+.contact-submit:focus-visible {
+    outline: 3px solid var(--contact-accent);
+    outline-offset: 3px;
+}
+
+.contact-submit__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition:
+            opacity 200ms ease,
+            transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+            filter 320ms ease;
+}
+
+.contact-submit__dots {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+}
+
+.contact-submit__dots span {
+    width: 0.36rem;
+    height: 0.36rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Buffering: the bar breathes and sweeps while sending dots pulse. */
+.contact-submit.is-buffering {
+    cursor: progress;
+}
+
+.contact-submit.is-buffering .contact-submit__morph {
+    animation: contact-buffer-breathe var(--contact-buffer-time, 700ms) ease-in-out both;
+}
+
+.contact-submit.is-buffering .contact-submit__morph::after {
+    opacity: 1;
+    animation: contact-buffer-sweep var(--contact-buffer-time, 700ms) ease-in-out both;
+}
+
+.contact-submit.is-buffering .contact-submit__label {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92);
+}
+
+.contact-submit.is-buffering .contact-submit__dots {
+    opacity: 1;
+}
+
+.contact-submit.is-buffering .contact-submit__dots span {
+    animation: contact-buffer-dot var(--contact-buffer-time, 700ms) ease-in-out infinite;
+}
+
+.contact-submit.is-buffering .contact-submit__dots span:nth-child(2) {
+    animation-delay: 110ms;
+}
+
+.contact-submit.is-buffering .contact-submit__dots span:nth-child(3) {
+    animation-delay: 220ms;
+}
+
+/* ---------- Sending: the bar blooms, wipes, bursts and dissolves ---------- */
+.contact-submit.is-sending {
+    cursor: default;
+    pointer-events: none;
+}
+
+.contact-submit.is-sending .contact-submit__morph {
+    opacity: 0;
+    animation: contact-bar-dissolve 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.contact-submit.is-sending .contact-submit__wipe {
+    animation: contact-wipe-fade 420ms linear both;
+}
+
+.contact-submit.is-sending .contact-submit__wipe::after {
+    animation: contact-bar-wipe 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.contact-submit.is-sending .contact-submit__label {
+    opacity: 0;
+    transform: translateY(-0.85rem) scale(0.9);
+    filter: blur(3px);
+}
+
+.contact-submit.is-sending .contact-submit__dots {
+    opacity: 0;
+}
+
+/* Rings and sparks burst from the button centre. */
+.contact-submit__burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.contact-submit__ring,
+.contact-submit__spark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.contact-submit__ring {
+    width: 5rem;
+    height: 5rem;
+    margin: -2.5rem 0 0 -2.5rem;
+    border: 2px solid var(--contact-burst);
+    border-radius: 50%;
+}
+
+.contact-submit__spark {
+    width: 0.4rem;
+    height: 0.4rem;
+    margin: -0.2rem 0 0 -0.2rem;
+    border-radius: 9999px;
+    background: var(--contact-spark);
+    box-shadow: 0 0 10px var(--contact-spark);
+}
+
+.contact-submit__spark:nth-child(3) { --a: 0deg; }
+.contact-submit__spark:nth-child(4) { --a: 45deg; }
+.contact-submit__spark:nth-child(5) { --a: 90deg; }
+.contact-submit__spark:nth-child(6) { --a: 135deg; }
+.contact-submit__spark:nth-child(7) { --a: 180deg; }
+.contact-submit__spark:nth-child(8) { --a: 225deg; }
+.contact-submit__spark:nth-child(9) { --a: 270deg; }
+.contact-submit__spark:nth-child(10) { --a: 315deg; }
+
+.contact-submit.is-sending .contact-submit__ring {
+    animation: contact-burst-ring 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-submit.is-sending .contact-submit__ring:nth-child(2) {
+    animation-delay: 130ms;
+}
+
+.contact-submit.is-sending .contact-submit__spark {
+    animation: contact-burst-spark 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-submit.is-sending .contact-submit__spark:nth-child(2n) {
+    animation-delay: 70ms;
+}
+
+.contact-submit.is-sending .contact-submit__spark:nth-child(3n) {
+    animation-delay: 130ms;
+}
+
+/* Reset without replaying any of the send animation backwards. */
+.contact-submit.is-reset .contact-submit__morph,
+.contact-submit.is-reset .contact-submit__label,
+.contact-submit.is-reset .contact-submit__dots {
+    transition: none;
+}
+
+/* ---------- Pigeon flight layer ---------- */
+.contact-flight-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 0;
+    height: 0;
+    color: var(--contact-pigeon);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.contact-flight-layer.is-active {
+    visibility: visible;
+}
+
+.contact-pigeon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3rem;
+    height: 3rem;
+    margin: -1.5rem 0 0 -1.5rem;
+    opacity: 0;
+    filter: drop-shadow(0 10px 14px rgba(28, 25, 23, 0.28));
+    will-change: transform, opacity;
+}
+
+.contact-pigeon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.contact-pigeon__lift,
+.contact-pigeon__tilt {
+    display: block;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+.contact-pigeon__wing {
+    transform-origin: 38px 29px;
+    will-change: transform;
+}
+
+/* Horizontal and vertical movement sit on separate wrappers with different
+   easings, so the pigeon climbs first and then arcs away instead of shooting
+   off along a straight, rocket-like line. The short delay lets the bar fade
+   out before the bird leaves the button. */
+.contact-flight-layer.is-active .contact-pigeon {
+    animation:
+            contact-pigeon-glide-x 2400ms cubic-bezier(0.55, 0, 0.85, 1) 300ms both,
+            contact-pigeon-fade 2400ms linear 300ms both;
+}
+
+.contact-flight-layer.is-active .contact-pigeon__lift {
+    animation: contact-pigeon-glide-y 2400ms cubic-bezier(0.38, 0.06, 0.72, 1) 300ms both;
+}
+
+.contact-flight-layer.is-active .contact-pigeon__tilt {
+    animation:
+            contact-pigeon-bank 2400ms cubic-bezier(0.3, 0, 0.4, 1) 300ms both,
+            contact-pigeon-scale 2400ms linear 300ms both;
+}
+
+.contact-flight-layer.is-active .contact-pigeon svg {
+    animation: contact-pigeon-bob 240ms ease-in-out infinite alternate;
+}
+
+.contact-flight-layer.is-active .contact-pigeon__wing {
+    animation: contact-pigeon-flap 200ms ease-in-out infinite alternate;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes contact-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-22px); }
+}
+
+@keyframes contact-glow-drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(8%, 10%) scale(1.12); }
+}
+
+@keyframes contact-sparkle {
+    0%, 100% {
+        opacity: 0.12;
+        transform: translateY(0) scale(0.8);
+    }
+    50% {
+        opacity: 0.35;
+        transform: translateY(-14px) scale(1.2);
+    }
+}
+
+/* Buffer feedback on the button bar. */
+@keyframes contact-buffer-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+}
+
+@keyframes contact-buffer-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+@keyframes contact-buffer-dot {
+    0%, 100% { opacity: 0.35; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* Send: bloom, then dissolve with a soft blur. */
+@keyframes contact-bar-dissolve {
+    0% { opacity: 1; transform: scale(1); filter: blur(0); }
+    28% { opacity: 1; transform: scale(1.02); filter: blur(0); }
+    100% { opacity: 0; transform: scale(0.94); filter: blur(8px); }
+}
+
+@keyframes contact-bar-wipe {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+@keyframes contact-wipe-fade {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes contact-burst-ring {
+    0% { transform: scale(0.35); opacity: 0.55; }
+    60% { opacity: 0.18; }
+    100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes contact-burst-spark {
+    0% { transform: rotate(var(--a, 0deg)) translateY(0) scale(0.6); opacity: 0; }
+    12% { opacity: 1; }
+    100% { transform: rotate(var(--a, 0deg)) translateY(-5.5rem) scale(0.2); opacity: 0; }
+}
+
+/* Emerges from the button, climbs gently, then glides out of frame. */
+@keyframes contact-pigeon-glide-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(48vw); }
+}
+
+@keyframes contact-pigeon-glide-y {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
+}
+
+@keyframes contact-pigeon-bank {
+    from { transform: rotate(2deg); }
+    to { transform: rotate(-16deg); }
+}
+
+@keyframes contact-pigeon-scale {
+    from { scale: 0.94; }
+    to { scale: 0.82; }
+}
+
+@keyframes contact-pigeon-fade {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    65% { opacity: 1; }
+    90% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes contact-pigeon-bob {
+    from { transform: translateY(0.04rem); }
+    to { transform: translateY(-0.05rem); }
+}
+
+@keyframes contact-pigeon-flap {
+    from { transform: rotate(4deg); }
+    to { transform: rotate(42deg); }
+}
+
+@media (max-width: 640px) {
+    .contact-motif--bubble,
+    .contact-motif--pin {
+        display: none;
+    }
+
+    .contact-motif--envelope-one {
+        left: -35px;
+    }
+
+    .contact-background__grid {
+        background-size: 48px 48px;
+    }
+
+    .contact-row,
+    .contact-row--name {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-methods__options {
+        flex-direction: column;
+    }
+
+    .contact-radio {
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-background * {
+        animation: none !important;
+    }
+
+    .contact-submit,
+    .contact-submit__morph,
+    .contact-submit__label,
+    .contact-submit__dots,
+    .contact-submit__wipe,
+    .contact-submit__ring,
+    .contact-submit__spark {
+        transition: none !important;
+    }
+
+    .contact-submit.is-buffering .contact-submit__morph,
+    .contact-submit.is-buffering .contact-submit__morph::after,
+    .contact-submit.is-buffering .contact-submit__dots span,
+    .contact-submit.is-sending .contact-submit__morph,
+    .contact-submit.is-sending .contact-submit__wipe,
+    .contact-submit.is-sending .contact-submit__wipe::after,
+    .contact-submit.is-sending .contact-submit__ring,
+    .contact-submit.is-sending .contact-submit__spark {
+        animation: none;
+    }
+
+    .contact-flight-layer.is-active .contact-pigeon {
+        animation: contact-pigeon-fade 900ms ease both;
+    }
+
+    .contact-flight-layer.is-active .contact-pigeon__lift,
+    .contact-flight-layer.is-active .contact-pigeon__tilt,
+    .contact-flight-layer.is-active .contact-pigeon svg,
+    .contact-flight-layer.is-active .contact-pigeon__wing {
+        animation: none;
+    }
+}
