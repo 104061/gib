@@ -140,77 +140,194 @@
                 <h2 class="text-indigo-600 dark:text-violet-300 font-manrope text-4xl font-semibold leading-10 mb-3">Stuur ons een bericht</h2>
                 <p class="contact-intro">Vertel ons waar je tegenaan loopt. We reageren meestal binnen &eacute;&eacute;n werkdag.</p>
 
-                <form id="contact-form" class="contact-form" novalidate>
+
+                <form id="contact-form"
+                      class="contact-form"
+                      method="POST"
+                      action="contact_verwerk.php">
+
+                    <!-- Name fields -->
                     <div class="contact-row contact-row--name">
+
                         <div class="contact-field">
-                            <label class="contact-label" for="first-name">Voornaam</label>
-                            <input class="contact-input" id="first-name" name="first_name" type="text" autocomplete="given-name" placeholder="Sanne">
+                            <label class="contact-label" for="first-name">
+                                Voornaam
+                            </label>
+                            <input
+                                    class="contact-input"
+                                    id="first-name"
+                                    name="first_name"
+                                    type="text"
+                                    autocomplete="given-name"
+                                    placeholder="Sanne"
+                                    required
+                            >
                         </div>
+
                         <div class="contact-field">
-                            <label class="contact-label" for="name-prefix">Voorvoegsel</label>
-                            <input class="contact-input" id="name-prefix" name="name_prefix" type="text" autocomplete="additional-name" placeholder="van der">
+                            <label class="contact-label" for="name-prefix">
+                                Voorvoegsel
+                            </label>
+                            <input
+                                    class="contact-input"
+                                    id="name-prefix"
+                                    name="name_prefix"
+                                    type="text"
+                                    autocomplete="additional-name"
+                                    placeholder="van der"
+                            >
                         </div>
+
                         <div class="contact-field">
-                            <label class="contact-label" for="last-name">Achternaam</label>
-                            <input class="contact-input" id="last-name" name="last_name" type="text" autocomplete="family-name" placeholder="Jansen">
+                            <label class="contact-label" for="last-name">
+                                Achternaam
+                            </label>
+                            <input
+                                    class="contact-input"
+                                    id="last-name"
+                                    name="last_name"
+                                    type="text"
+                                    autocomplete="family-name"
+                                    placeholder="Jansen"
+                                    required
+                            >
                         </div>
+
                     </div>
 
+                    <!-- Contact details -->
                     <div class="contact-row">
+
                         <div class="contact-field">
-                            <label class="contact-label" for="email">E-mailadres</label>
-                            <input class="contact-input" id="email" name="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl">
+                            <label class="contact-label" for="email">
+                                E-mailadres
+                            </label>
+                            <input
+                                    class="contact-input"
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="email"
+                                    placeholder="naam@voorbeeld.nl"
+                                    required
+                            >
                         </div>
+
                         <div class="contact-field">
-                            <label class="contact-label" for="phone">Telefoonnummer</label>
-                            <input class="contact-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+                            <label class="contact-label" for="phone">
+                                Telefoonnummer
+                            </label>
+                            <input
+                                    class="contact-input"
+                                    id="phone"
+                                    name="phone"
+                                    type="tel"
+                                    autocomplete="tel"
+                                    placeholder="06 12 34 56 78"
+                            >
                         </div>
+
                     </div>
 
+                    <!-- Contact preference -->
                     <fieldset class="contact-methods">
-                        <legend class="contact-legend">Voorkeur voor contact</legend>
+
+                        <legend class="contact-legend">
+                            Voorkeur voor contact
+                        </legend>
+
                         <div class="contact-methods__options">
+
                             <label class="contact-radio">
-                                <input type="radio" name="contact_method" value="email" checked>
+                                <input
+                                        type="radio"
+                                        name="contact_method"
+                                        value="email"
+                                        checked
+                                >
                                 <span class="contact-radio__dot" aria-hidden="true"></span>
                                 E-mail
                             </label>
+
                             <label class="contact-radio">
-                                <input type="radio" name="contact_method" value="phone">
+                                <input
+                                        type="radio"
+                                        name="contact_method"
+                                        value="phone"
+                                >
                                 <span class="contact-radio__dot" aria-hidden="true"></span>
                                 Telefoon
                             </label>
+
                         </div>
+
                     </fieldset>
 
+                    <!-- Message -->
                     <div class="contact-field">
-                        <label class="contact-label" for="message">Bericht</label>
-                        <textarea class="contact-input contact-input--message" id="message" name="message" rows="6" placeholder="Waar kunnen we je mee helpen?"></textarea>
+
+                        <label class="contact-label" for="message">
+                            Bericht
+                        </label>
+
+                        <textarea
+                                class="contact-input contact-input--message"
+                                id="message"
+                                name="message"
+                                rows="6"
+                                placeholder="Waar kunnen we je mee helpen?"
+                                required
+                        ></textarea>
+
                     </div>
 
-                    <button id="contact-submit" type="submit" class="contact-submit">
+                    <!-- Submit button -->
+                    <button
+                            id="contact-submit"
+                            type="submit"
+                            class="contact-submit"
+                    >
+
                         <span class="contact-submit__morph" aria-hidden="true"></span>
                         <span class="contact-submit__wipe" aria-hidden="true"></span>
+
                         <span class="contact-submit__burst" aria-hidden="true">
-                            <span class="contact-submit__ring"></span>
-                            <span class="contact-submit__ring"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                            <span class="contact-submit__spark"></span>
-                        </span>
-                        <span class="contact-submit__label">Verstuur bericht</span>
+            <span class="contact-submit__ring"></span>
+            <span class="contact-submit__ring"></span>
+
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+            <span class="contact-submit__spark"></span>
+        </span>
+
+                        <span class="contact-submit__label">
+            Verstuur bericht
+        </span>
+
                         <span class="contact-submit__dots" aria-hidden="true">
-                            <span></span><span></span><span></span>
-                        </span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+
                     </button>
 
-                    <p id="contact-status" role="status" aria-live="polite" class="sr-only"></p>
+                    <!-- Status message -->
+                    <p
+                            id="contact-status"
+                            role="status"
+                            type="submit"
+                            aria-live="polite"
+                            class="sr-only"
+                    ></p>
+
                 </form>
+
             </div>
         </div>
 </section>

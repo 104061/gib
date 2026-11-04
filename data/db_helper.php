@@ -182,6 +182,36 @@ function SendEmail($userID)
 }
 
 
+function SendContactEmail($voornaam, $tussenVoegsel, $achternaam, $email, $telefoonNummer, $bericht)
+{
+    global $conn;
+
+
+
+    $subject = "contact mail";
+    $message = $voornaam . "\n\n" . $tussenVoegsel . $achternaam . "\n\n" . $email . "\n\n" . $telefoonNummer  . "\n\n". $bericht. "\n\n";
+
+    $headers = [
+        'From' => 'Your App <' . $email . '>",">',
+        'Reply-To' => 'adamIsCool@coolguys.com',
+        'Content-Type' => 'text/plain; charset=UTF-8'
+    ];
+
+    $emailToSendTo = '103989@glr.nl';
+
+    $sent = mail($emailToSendTo, $subject, $message, $headers);
+
+    if (!$sent) {
+        error_log("SendEmail: PHP mail() failed for " . $email);
+        return false;
+    }
+
+    return true;
+}
+
+
+
+
 
 function GetTodayCaloriesAmount()
 {
