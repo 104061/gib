@@ -1,6 +1,6 @@
 
 <?php
-require_once dirname(__DIR__) . "/data/db_helper.php";
+require_once __DIR__ . "/../data/db_helper.php";
 
 $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 $scriptDir = str_replace('\\', '/', dirname($scriptName));
@@ -89,7 +89,17 @@ $navItems = [
                 >
                     <div class="px-4 py-3 text-sm border-b border-black dark:border-gray-400">
                         <span class="block text-heading dark:text-white font-medium">
-                           <?php  if(!empty(GetValueFromUser('display_name', $_SESSION['id']))) echo GetValueFromUser('display_name', $_SESSION['id']); ?>
+                           <?php if(!empty($_SESSION['id'])) {
+                               if(!empty(GetValueFromUser('display_name', $_SESSION['id']))) {
+
+
+                                 echo GetValueFromUser('display_name', $_SESSION['id']);
+
+
+                           }
+
+                          }
+                             ?>
                         </span>
 
                         <span class="block text-body dark:text-gray-300 truncate">

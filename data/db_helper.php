@@ -223,6 +223,7 @@ function GetUser($id)
 }
 
 
+
 function GetFoodEntries($userId, $entryDate)
 {
     global $conn;
