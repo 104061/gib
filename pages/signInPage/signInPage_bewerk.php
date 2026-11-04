@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     }
     else {
-        header("Location: signUpPage.php?error=invalid username or password");
+        header("Location: signInPage.php?error=invalid username or password");
         exit;
 
     }
