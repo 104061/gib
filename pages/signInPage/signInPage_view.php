@@ -8,11 +8,101 @@
     <link rel="stylesheet" href="../../src/output.css">
     <script src="../javascript/theme.js"></script>
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="css/signIn.css">
 </head>
 <body class="antialiased">
 
 <div class="min-h-screen flex flex-col"><?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
-    <main class="flex-1 flex items-center justify-center bg-gradient-to-br from-amber-200 to-slate-100 dark:from-gray-900 dark:to-gray-800 px-4 py-12">
+
+
+    <div class="contact-background  bg-gradient-to-br from-amber-200 to-slate-100   dark:from-gray-900  dark:to-gray-700"  aria-hidden="true">
+        <svg width="0" height="0" style="position:absolute" focusable="false">
+            <defs>
+                <symbol id="contact-envelope-symbol" viewBox="0 0 100 100">
+                    <g fill="none" stroke="currentColor" stroke-width="5"
+                       stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="10" y="26" width="80" height="52" rx="8"/>
+                        <path d="M12 31l38 26 38-26"/>
+                    </g>
+                </symbol>
+                <symbol id="contact-plane-symbol" viewBox="0 0 100 100">
+                    <g fill="none" stroke="currentColor" stroke-width="5"
+                       stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 52L92 12 62 92 44 60 8 52Z"/>
+                        <path d="M44 60L92 12"/>
+                    </g>
+                </symbol>
+                <symbol id="contact-pin-symbol" viewBox="0 0 100 100">
+                    <g fill="none" stroke="currentColor" stroke-width="5"
+                       stroke-linejoin="round">
+                        <path d="M50 8c17 0 30 13 30 30 0 22-30 54-30 54S20 60 20 38C20 21 33 8 50 8Z"/>
+                        <circle cx="50" cy="38" r="11"/>
+                    </g>
+                </symbol>
+                <symbol id="contact-bubble-symbol" viewBox="0 0 100 100">
+                    <g fill="none" stroke="currentColor" stroke-width="5"
+                       stroke-linejoin="round">
+                        <path d="M14 26h72v40H44L26 82V66H14V26Z"/>
+                    </g>
+                    <g fill="currentColor">
+                        <circle cx="34" cy="46" r="5"/>
+                        <circle cx="50" cy="46" r="5"/>
+                        <circle cx="66" cy="46" r="5"/>
+                    </g>
+                </symbol>
+                <symbol id="contact-pigeon-symbol" viewBox="0 0 64 64">
+                    <path d="M21 33 4 24l4 7-3 8z" fill="var(--contact-pigeon-wing)"/>
+                    <path d="M21 33 4 24m17 9L5 39" stroke="var(--contact-pigeon-wing-line)" stroke-width="1" opacity=".5" fill="none"/>
+                    <ellipse cx="31" cy="35" rx="15" ry="11" transform="rotate(-8 31 35)" fill="currentColor"/>
+                    <ellipse cx="33" cy="39" rx="9" ry="6" transform="rotate(-8 33 39)" fill="var(--contact-pigeon-belly)" opacity=".5"/>
+                    <circle cx="43" cy="22" r="8" fill="currentColor"/>
+                    <path d="M38 27c1-4 4-6 8-7" stroke="var(--contact-pigeon-belly)" stroke-width="2" opacity=".45" stroke-linecap="round" fill="none"/>
+                    <path d="M49.5 21 57 23.5 49.5 26z" fill="var(--contact-pigeon-beak)"/>
+                    <circle cx="46" cy="20" r="1.8" fill="var(--contact-pigeon-eye)"/>
+                    <g transform="rotate(-16 55 25)">
+                        <rect x="49" y="24.5" width="12" height="8.5" rx="1.2" fill="var(--contact-pigeon-mail)" stroke="var(--contact-pigeon-mail-line)" stroke-width=".9"/>
+                        <path d="M49.8 25.6 55 29.6l5.2-4" stroke="var(--contact-pigeon-mail-line)" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <path d="M29 45l-1.5 4M35 46l.5 4" stroke="var(--contact-pigeon-foot)" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M26.2 49.8l1.3-.8m0 .8 1.2-.8m6 .8 1.2-.8m0 .8 1.2-.8" stroke="var(--contact-pigeon-foot)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M38 29C32 22 23 20 15 24c4 8 12 13 20 11z" fill="var(--contact-pigeon-wing)"/>
+                    <path d="M35 33c-6-2-11-5-15-8" stroke="var(--contact-pigeon-wing-line)" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".65"/>
+                </symbol>
+            </defs>
+        </svg>
+
+        <div class="contact-background__grid"></div>
+        <div class="contact-background__glow contact-background__glow--one"></div>
+        <div class="contact-background__glow contact-background__glow--two"></div>
+
+        <div class="contact-motif contact-motif--envelope-one">
+            <svg viewBox="0 0 100 100" focusable="false"><use href="#contact-envelope-symbol"/></svg>
+        </div>
+
+        <div class="contact-motif contact-motif--envelope-two">
+            <svg viewBox="0 0 100 100" focusable="false"><use href="#contact-envelope-symbol"/></svg>
+        </div>
+
+        <div class="contact-motif contact-motif--plane">
+            <svg viewBox="0 0 100 100" focusable="false"><use href="#contact-plane-symbol"/></svg>
+        </div>
+
+        <div class="contact-motif contact-motif--pin">
+            <svg viewBox="0 0 100 100" focusable="false"><use href="#contact-pin-symbol"/></svg>
+        </div>
+
+        <div class="contact-motif contact-motif--bubble">
+            <svg viewBox="0 0 100 100" focusable="false"><use href="#contact-bubble-symbol"/></svg>
+        </div>
+
+        <span class="contact-spark contact-spark--one"></span>
+        <span class="contact-spark contact-spark--two"></span>
+        <span class="contact-spark contact-spark--three"></span>
+    </div>
+
+
+
+    <main class="flex-1 flex items-center justify-center dark:from-gray-900 dark:to-gray-800 px-4 py-12">
 
     <div class="w-full max-w-md">
 

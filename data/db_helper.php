@@ -182,23 +182,30 @@ function SendEmail($userID)
 }
 
 
-function SendContactEmail($voornaam, $tussenVoegsel, $achternaam, $email, $telefoonNummer, $bericht)
-{
-    global $conn;
+function SendContactEmail($voornaam, $tussenVoegsel, $achternaam, $email, $telefoonNummer, $bericht) {
+    // global $conn; // Niet nodig als je geen database gebruikt in deze functie
 
+    $subject = "Contact mail";
 
+    // Voeg spaties toe tussen de naamdelen voor een nette opmaak
+    $volledigeNaam = trim($voornaam . ' ' . $tussenVoegsel . ' ' . $achternaam);
 
-    $subject = "contact mail";
-    $message = $voornaam . "\n\n" . $tussenVoegsel . $achternaam . "\n\n" . $email . "\n\n" . $telefoonNummer  . "\n\n". $bericht. "\n\n";
+    // Gebruik dubbele aanhalingstekens voor \n, anders worden het letters in plaats van regeleinden
+    $message = "Naam: " . $volledigeNaam . "\n" .
+        "Email: " . $email . "\n" .
+        "Telefoon: " . $telefoonNummer . "\n\n" .
+        "Bericht:\n" . $bericht . "\n";
 
+    // Zorg dat de array-syntax en aanhalingstekens kloppen
     $headers = [
-        'From' => 'Your App <' . $email . '>",">',
-        'Reply-To' => 'adamIsCool@coolguys.com',
-        'Content-Type' => 'text/plain; charset=UTF-8'
+        "From"         => "Your App <" . $email . ">",
+        "Reply-To"     => "adamIsCool@coolguys.com",
+        "Content-Type" => "text/plain; charset=UTF-8"
     ];
 
-    $emailToSendTo = '103989@glr.nl';
+    $emailToSendTo = "103989@glr.nl";
 
+    // De mail() functie accepteert headers als string of vanaf PHP 7.2 als array
     $sent = mail($emailToSendTo, $subject, $message, $headers);
 
     if (!$sent) {
@@ -208,7 +215,6 @@ function SendContactEmail($voornaam, $tussenVoegsel, $achternaam, $email, $telef
 
     return true;
 }
-
 
 
 

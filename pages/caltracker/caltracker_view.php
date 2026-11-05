@@ -6,21 +6,58 @@
     <title>TrackCal | GIB</title>
     <link rel="stylesheet" href="../../src/output.css">
     <script src="../javascript/theme.js"></script>
-    <link rel="stylesheet" href="../css/theme.css">
+
 
     <style>
+
         .trackcal-page {
-            background: #f7f5f1;
-            color: #211b2c;
+            --tc-bg: #f7f5f1;
+            --tc-text: #211b2c;
+            --tc-surface: #ffffff;
+            --tc-border: #ded9e3;
+            --tc-muted: #78717f;
+            --tc-subtle: #eee9f1;
+            --tc-accent: #49256d;
+            --tc-accent-light: #9d74d3;
+            --tc-shadow: 0 18px 45px rgb(43 30 64 / 8%);
+
+            background: var(--tc-bg);
+            color: var(--tc-text);
+            transition: background .2s ease, color .2s ease;
         }
+
+        /* Dark theme */
+
+        .dark .trackcal-page,
+        .trackcal-page.dark {
+            --tc-bg: #17141b;
+            --tc-text: #f4eff8;
+            --tc-surface: #24202a;
+            --tc-border: #403847;
+            --tc-muted: #aaa1b3;
+            --tc-subtle: #39323f;
+            --tc-accent: #d4b3f0;
+            --tc-accent-light: #b18bd5;
+            --tc-shadow: none;
+        }
+
+        /* ========================================
+           HERO
+        ======================================== */
 
         .trackcal-hero {
             position: relative;
             isolation: isolate;
             overflow: hidden;
-            padding: clamp(3rem, 7vw, 5rem) max(1rem, calc((100vw - 72rem) / 2));
+            padding: clamp(3rem, 7vw, 5rem)
+            max(1rem, calc((100vw - 72rem) / 2));
             color: #fff;
-            background: linear-gradient(112deg, #251c46 0%, #542b84 56%, #8048b9 100%);
+            background: linear-gradient(
+                    112deg,
+                    #251c46 0%,
+                    #542b84 56%,
+                    #8048b9 100%
+            );
         }
 
         .trackcal-hero::before,
@@ -37,7 +74,9 @@
             height: 34rem;
             top: -24rem;
             right: 12%;
-            box-shadow: 0 0 0 3rem rgb(255 255 255 / 4%), 0 0 0 7rem rgb(255 255 255 / 3%);
+            box-shadow:
+                    0 0 0 3rem rgb(255 255 255 / 4%),
+                    0 0 0 7rem rgb(255 255 255 / 3%);
         }
 
         .trackcal-hero::after {
@@ -74,6 +113,10 @@
             letter-spacing: .22em;
         }
 
+        /* ========================================
+           DATE NAVIGATION
+        ======================================== */
+
         .trackcal-date-nav {
             flex-shrink: 0;
             border: 1px solid rgb(255 255 255 / 24%) !important;
@@ -94,23 +137,27 @@
             background: #f4cb75 !important;
         }
 
+        /* ========================================
+           SUMMARY
+        ======================================== */
+
         .trackcal-summary {
             border: 0 !important;
-            border-left: 4px solid #9d74d3 !important;
+            border-left: 4px solid var(--tc-accent-light) !important;
             border-radius: 0 1.5rem 1.5rem 0 !important;
-            background: #fff !important;
-            box-shadow: 0 18px 45px rgb(43 30 64 / 8%) !important;
+            background: var(--tc-surface) !important;
+            box-shadow: var(--tc-shadow) !important;
         }
 
         .trackcal-summary #calorie-total {
-            color: #49256d;
+            color: var(--tc-accent);
             font-size: clamp(3.25rem, 7vw, 5rem);
             line-height: .95;
             letter-spacing: -.06em;
         }
 
         .trackcal-summary > div:last-child > div {
-            border-left: 2px solid #ded1ed;
+            border-left: 2px solid var(--tc-border);
             padding-left: .75rem;
         }
 
@@ -122,10 +169,14 @@
             border-color: #c8d9d6;
         }
 
+        /* ========================================
+           MEALS
+        ======================================== */
+
         .trackcal-meal {
             overflow: visible !important;
             border: 0 !important;
-            border-top: 1px solid #ded9e3 !important;
+            border-top: 1px solid var(--tc-border) !important;
             border-radius: 0 !important;
             background: transparent !important;
             box-shadow: none !important;
@@ -137,22 +188,26 @@
         }
 
         .trackcal-meal-list {
-            border-color: #e6e1e9 !important;
+            border-color: var(--tc-border) !important;
         }
 
         .trackcal-meal-row {
             padding-inline: 0 !important;
         }
 
+        /* ========================================
+           SIDEBAR
+        ======================================== */
+
         .trackcal-side-section {
-            border-top: 1px solid #ded9e3;
+            border-top: 1px solid var(--tc-border);
             padding-top: 1.25rem;
         }
 
         .trackcal-week {
             padding: 1.25rem 0;
-            border-top: 1px solid #ded9e3;
-            border-bottom: 1px solid #ded9e3;
+            border-top: 1px solid var(--tc-border);
+            border-bottom: 1px solid var(--tc-border);
         }
 
         .trackcal-reminder {
@@ -160,14 +215,26 @@
             padding: .25rem 0 .25rem 1rem;
         }
 
+        /* ========================================
+           PROGRESS
+        ======================================== */
+
         .trackcal-progress {
             height: .6rem !important;
-            background: #eee9f1 !important;
+            background: var(--tc-subtle) !important;
         }
 
         .trackcal-progress-fill {
-            background: linear-gradient(90deg, #7450a4, #d6a749) !important;
+            background: linear-gradient(
+                    90deg,
+                    #7450a4,
+                    #d6a749
+            ) !important;
         }
+
+        /* ========================================
+           CHART
+        ======================================== */
 
         .trackcal-chart-column {
             min-width: 0;
@@ -177,35 +244,9 @@
             min-height: .2rem;
         }
 
-        @media (prefers-color-scheme: dark) {
-            .trackcal-page {
-                background: #17141b;
-                color: #f4eff8;
-            }
-
-            .trackcal-summary {
-                background: #24202a !important;
-                box-shadow: none !important;
-            }
-
-            .trackcal-summary #calorie-total {
-                color: #d4b3f0;
-            }
-
-            .trackcal-meal,
-            .trackcal-side-section,
-            .trackcal-week {
-                border-color: #403847 !important;
-            }
-
-            .trackcal-meal-list {
-                border-color: #403847 !important;
-            }
-
-            .trackcal-progress {
-                background: #39323f !important;
-            }
-        }
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
 
         @media (max-width: 640px) {
             .trackcal-hero {
@@ -224,7 +265,7 @@
                 gap: 0 !important;
             }
         }
-    </style>
+    </style>   <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body class="trackcal-page flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-gray-900 dark:text-gray-100">
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
