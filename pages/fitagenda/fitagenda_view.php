@@ -88,6 +88,12 @@
                 <section id="summary" class="rounded-lg border border-neutral-200 bg-white p-5 dark:border-gray-600 dark:bg-gray-800" aria-labelledby="summary-heading">
                     <h2 id="summary-heading" class="mb-3 font-semibold">Samenvatting van vandaag</h2>
                     <dl class="space-y-2.5 text-sm">
+
+
+                        <?php
+
+                  //hier zo beginen met het forach loop van GetWeeklyCalorieTotals(); in db helper.
+                        ?>
                         <div class="flex justify-between gap-4"><dt class="text-neutral-600 dark:text-gray-300">Afgerond</dt><dd class="font-semibold">1 / 3</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-neutral-600 dark:text-gray-300">Volgende herinnering</dt><dd class="font-semibold">18:30</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-neutral-600 dark:text-gray-300">Calorieën</dt><dd class="font-semibold">420</dd></div>

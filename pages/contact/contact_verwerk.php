@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $bericht = $_POST["message"] ?? '';
 
     SendContactEmail($voornaam, $tussenVoegsel, $achternaam, $email, $telefoonNummer, $bericht);
-    header("location: ../../index.php");
+    header("location: contact.php");
 
 
 

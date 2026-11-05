@@ -16,7 +16,7 @@
 
 
 
-    <div class="contact-background bg-gradient-to-br from-amber-200 to-slate-100 " aria-hidden="true">
+    <div class="contact-background  bg-gradient-to-br from-amber-200 to-slate-100   dark:from-gray-900  dark:to-gray-700"  aria-hidden="true">
         <svg width="0" height="0" style="position:absolute" focusable="false">
             <defs>
                 <symbol id="contact-envelope-symbol" viewBox="0 0 100 100">

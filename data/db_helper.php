@@ -510,3 +510,24 @@ function GetWeeklyCalorieTotals($userId, $startDate, $endDate)
 
     return $totals;
 }
+
+
+
+function GetTodayWorkoutSqedual(){
+
+
+    global $conn;
+    $query = "SELECT title From agenda_events WHERE starts_at = :date";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['date' => date('Y-m-d')]);
+    $todayWorkouts = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $todayWorkouts[] = $row['title'];
+
+    }
+    return $todayWorkouts;
+}
+
+
+
+
