@@ -1,5 +1,6 @@
+<?php session_start(); ?>
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-logged-in="<?php echo !empty($_SESSION['loggedIn']) ? '1' : '0'; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"

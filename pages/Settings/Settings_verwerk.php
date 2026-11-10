@@ -85,7 +85,7 @@ switch ($action) {
         }
 
         $conn->prepare("UPDATE users SET display_name = ?, updated_at = ? WHERE id = ?")
-            ->execute([$name, gmdate('Y-m-d H:i:s'), $userId]);
+            ->execute([$name, date('Y-m-d H:i:s'), $userId]);
         $conn->prepare("UPDATE user_settings SET timezone = ? WHERE user_id = ?")
             ->execute([$timezone, $userId]);
 
@@ -104,7 +104,7 @@ switch ($action) {
         }
 
         $conn->prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?")
-            ->execute([password_hash($pw, PASSWORD_DEFAULT), gmdate('Y-m-d H:i:s'), $userId]);
+            ->execute([password_hash($pw, PASSWORD_DEFAULT), date('Y-m-d H:i:s'), $userId]);
 
         reply(true, 'Password changed.');
 

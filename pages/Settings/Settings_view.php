@@ -6,7 +6,7 @@ if (empty($_SESSION['loggedIn'])) {
 ?>
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-logged-in="<?php echo !empty($_SESSION['loggedIn']) ? '1' : '0'; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -147,7 +147,7 @@ if (empty($_SESSION['loggedIn'])) {
                             role="tab"
                             aria-selected="true"
                             aria-controls="settings-panel"
-                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91] dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950">
+                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-amber-200 bg-white text-xs font-normal text-stone-900 shadow-sm hover:bg-amber-50 dark:border-transparent dark:bg-violet-950 dark:text-white dark:hover:bg-violet-900">
                         Settings
                     </button>
 
@@ -158,7 +158,7 @@ if (empty($_SESSION['loggedIn'])) {
                             aria-selected="false"
                             aria-controls="preferences-panel"
                             tabindex="-1"
-                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-transparent bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91] dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950">
+                            class="account-tab btn h-10 min-h-0 w-full rounded-2xl border border-amber-200 bg-white text-xs font-normal text-stone-900 shadow-sm hover:bg-amber-50 dark:border-transparent dark:bg-violet-950 dark:text-white dark:hover:bg-violet-900">
                         Other
                     </button>
                 </div>
@@ -166,7 +166,7 @@ if (empty($_SESSION['loggedIn'])) {
                 <button
                         id="logout-button"
                         type="button"
-                        class="btn mt-6 h-10 min-h-0 w-full rounded-2xl border-0 bg-[#fff3ad] text-xs font-normal text-black shadow-sm hover:bg-[#ffed91] dark:text-white dark:hover:bg-violet-900 dark:bg-violet-950">
+                        class="btn mt-6 h-10 min-h-0 w-full rounded-2xl border border-amber-200 bg-white text-xs font-normal text-stone-900 shadow-sm hover:bg-amber-50 dark:border-transparent dark:bg-violet-950 dark:text-white dark:hover:bg-violet-900">
                     Log out
                 </button>
             </aside>

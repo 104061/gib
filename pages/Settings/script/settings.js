@@ -43,8 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     $("dark-mode").value = localStorage.getItem("theme") || "system";
-    $("dark-mode").addEventListener("change", (e) => setTheme(e.target.value));
-    $("rainbow-buttons").addEventListener("change", (e) => setRainbow(e.target.checked));
 
     /* ---------- Tabs ---------- */
     const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -140,7 +138,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     bindForm("account-form", "account");
-    bindForm("preferences-form", "preferences");
+    bindForm("preferences-form", "preferences", () => {
+        setTheme($("dark-mode").value);
+        setRainbow($("rainbow-buttons").checked);
+    });
     bindForm("profile-form", "password", (form) => form.reset());
 
     // Live password match check

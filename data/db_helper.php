@@ -19,23 +19,21 @@ function SignUp($email, $password, $displayName, $voorNaam, $achternaam)
 
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-        $now = gmdate('Y-m-d H:i:s');
+        $date = date('Y-m-d H:i:s');
 
         $query = "INSERT INTO users
-            (email, display_name, first_name, last_name, password_hash, created_at, updated_at)
+            (email, display_name, password_hash, created_at, updated_at)
             VALUES
-            (:email, :display_name, :first_name, :last_name, :password_hash, :created_at, :updated_at)";
+            (:email, :display_name, :password_hash, :created_at, :updated_at)";
 
         $stmt = $conn->prepare($query);
 
         $result = $stmt->execute([
             'email' => $email,
             'display_name' => $displayName,
-            'first_name' => $voorNaam,
-            'last_name' => $achternaam,
             'password_hash' => $password_hash,
-            'created_at' => $now,
-            'updated_at' => $now
+            'created_at' => $date,
+            'updated_at' => $date
         ]);
 
         return $result;
@@ -370,7 +368,7 @@ function CheckOneTimeVerificationCode($userId, $verificationCode): bool
     }
 
     try {
-        $now = gmdate('Y-m-d H:i:s');
+        $now = time();
         $query = "SELECT id, token_hash
                   FROM email_verification_tokens
                   WHERE user_id = :user_id
@@ -480,7 +478,7 @@ function CreateOneTimeVerificationCode($userId)
         'user_id' => $userId,
         'email' => $email,
         'token_hash' => $verificationCodeHash,
-        'expires_at' => gmdate('Y-m-d H:i:s', time() + 300)
+        'expires_at' => time() + 300
     ]);
 
     return $verificationCode;
@@ -515,48 +513,19 @@ function GetWeeklyCalorieTotals($userId, $startDate, $endDate)
 
 
 
-function GetTodayWorkoutSqedual($userId = null)
-{
+function GetTodayWorkoutSqedual(){
 
 
     global $conn;
-    $query = "SELECT id, title, starts_at, sets, target, status FROM agenda_events
-              WHERE event_type = 'workout'
-                AND starts_at >= :start AND starts_at < :end";
-    $params = [
-        'start' => date('Y-m-d 00:00:00'),
-        'end' => date('Y-m-d 00:00:00', strtotime('tomorrow'))
-    ];
+    $query = "SELECT title From agenda_events WHERE starts_at = :date";
+    $stmt = $conn->prepare($query);
+    $stmt->execute(['date' => date('Y-m-d')]);
+    $todayWorkouts = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $todayWorkouts[] = $row['title'];
 
-    if ($userId !== null) {
-        $query .= " AND user_id = :user";
-        $params['user'] = (int) $userId;
     }
-
-    $query .= " ORDER BY starts_at";
-
-    $stmt = $conn->prepare($query);
-    $stmt->execute($params);
-
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
-
-function CreateWorkoutSqedual($userId, $title, $startDate, $endDate = null, $sets = null, $target = null)
-{
-    global $conn;
-    $query = "INSERT INTO agenda_events (user_id, title, event_type, starts_at, ends_at, sets, target)
-              VALUES (:user, :title, 'workout', :start, :end, :sets, :target)";
-    $stmt = $conn->prepare($query);
-    $stmt->execute([
-        'user' => (int) $userId,
-        'title' => $title,
-        'start' => $startDate,
-        'end' => $endDate,
-        'sets' => $sets,
-        'target' => $target
-    ]);
-
-    return (int) $conn->lastInsertId();
+    return $todayWorkouts;
 }
 
 

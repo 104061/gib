@@ -1,6 +1,6 @@
 <?php    session_start();   ?>
 <!doctype html>
-<html lang="en">
+<html lang="en" data-logged-in="<?php echo !empty($_SESSION['loggedIn']) ? '1' : '0'; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
 
 </head>
 
-<body class="m-0 flex min-h-screen flex-col bg-[#f7f5f1] font-sans text-[#211b2c] dark:bg-[#17141b] dark:text-[#f4eff8]">
+<body class="m-0 flex min-h-screen flex-col bg-[#fffbeb] font-sans text-[#292524] dark:bg-[#17141b] dark:text-[#f4eff8]">
 
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
@@ -26,15 +26,15 @@
              [&_button:focus-visible]:outline
              [&_button:focus-visible]:outline-2
              [&_button:focus-visible]:outline-offset-4
-             [&_button:focus-visible]:outline-violet-500
+             [&_button:focus-visible]:outline-amber-500
              [&_input:focus-visible]:outline
              [&_input:focus-visible]:outline-2
              [&_input:focus-visible]:outline-offset-4
-             [&_input:focus-visible]:outline-violet-500
+             [&_input:focus-visible]:outline-amber-500
              [&_select:focus-visible]:outline
              [&_select:focus-visible]:outline-2
              [&_select:focus-visible]:outline-offset-4
-             [&_select:focus-visible]:outline-violet-500
+             [&_select:focus-visible]:outline-amber-500
              dark:[&_button:focus-visible]:outline-violet-300
              dark:[&_input:focus-visible]:outline-violet-300
              dark:[&_select:focus-visible]:outline-violet-300
@@ -42,37 +42,37 @@
              motion-reduce:[&_*]:scroll-auto
              [html.settings-motion-off_&_*]:transition-none">
 
-    <header class="relative isolate overflow-hidden bg-gradient-to-r from-[#251c46] via-[#542b84] to-[#8048b9] text-white">
+    <header class="relative isolate overflow-hidden bg-gradient-to-r from-[#fffbeb] via-[#fef3c7] to-[#fde68a] text-[#451a03] dark:from-[#251c46] dark:via-[#542b84] dark:to-[#8048b9] dark:text-white">
         <div aria-hidden="true"
-             class="pointer-events-none absolute -right-24 -top-80 h-[34rem] w-[34rem] rounded-full border border-white/15"></div>
+             class="pointer-events-none absolute -right-24 -top-80 h-[34rem] w-[34rem] rounded-full border border-[#451a03]/15 dark:border-white/15"></div>
         <div aria-hidden="true"
-             class="pointer-events-none absolute -right-36 -top-96 h-[42rem] w-[42rem] rounded-full border border-white/10"></div>
+             class="pointer-events-none absolute -right-36 -top-96 h-[42rem] w-[42rem] rounded-full border border-[#451a03]/10 dark:border-white/10"></div>
         <div aria-hidden="true"
-             class="pointer-events-none absolute -bottom-44 right-1/4 h-64 w-64 rounded-full border border-white/10 bg-white/5"></div>
+             class="pointer-events-none absolute -bottom-44 right-1/4 h-64 w-64 rounded-full border border-[#451a03]/10 dark:border-white/10 bg-[#451a03]/5 dark:bg-white/5"></div>
 
         <div class="relative mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:flex-row lg:items-end lg:px-8">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-[.22em] text-white/75">
+                <p class="text-xs font-semibold uppercase tracking-[.22em] text-[#78350f]/80 dark:text-white/75">
                     Breathe & Focus
                 </p>
                 <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
                     A little room to pause.
                 </h1>
-                <p class="mt-4 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">
+                <p class="mt-4 max-w-lg text-sm leading-relaxed text-[#78350f]/80 dark:text-white/75 sm:text-base">
                     Find your rhythm, quiet the noise, and give one moment your attention.
                 </p>
             </div>
 
-            <div class="flex items-center gap-3 self-start border-l border-white/25 pl-4 lg:mb-1 lg:self-auto">
+            <div class="flex items-center gap-3 self-start border-l border-[#451a03]/25 dark:border-white/25 pl-4 lg:mb-1 lg:self-auto">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.4" aria-hidden="true" class="h-7 w-7 shrink-0 text-[#f4cb75]">
+                     stroke-width="1.4" aria-hidden="true" class="h-7 w-7 shrink-0 text-amber-700 dark:text-[#f4cb75]">
                     <path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8M5.6 18.4l2.8-2.8m7.2-7.2 2.8-2.8"
                           stroke-linecap="round"/>
                     <circle cx="12" cy="12" r="3"/>
                 </svg>
-                <p class="text-xs leading-relaxed text-white/75">
+                <p class="text-xs leading-relaxed text-[#78350f]/80 dark:text-white/75">
                     Less rushing.<br>
-                    <span class="font-medium text-white">More being here.</span>
+                    <span class="font-medium text-[#451a03] dark:text-white">More being here.</span>
                 </p>
             </div>
         </div>
@@ -80,10 +80,10 @@
 
     <div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
 
-        <div class="mb-8 flex flex-col justify-between gap-4 border-b border-[#ded9e3] sm:flex-row sm:items-end dark:border-[#403847]">
+        <div class="mb-8 flex flex-col justify-between gap-4 border-b border-[#fde68a] sm:flex-row sm:items-end dark:border-[#403847]">
             <div role="group" aria-label="Session mode" class="flex gap-6 sm:gap-8">
                 <button type="button" data-mode="meditate" aria-pressed="true"
-                        class="zen-mode -mb-px flex items-center gap-2.5 border-b-2 border-transparent px-1 pb-4 pt-2 text-sm text-stone-500 transition-colors hover:text-violet-800 aria-pressed:border-[#7952a8] aria-pressed:font-semibold aria-pressed:text-[#542b84] dark:text-[#beb4c8] dark:hover:text-violet-200 dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:text-[#d4b3f0]">
+                        class="zen-mode -mb-px flex items-center gap-2.5 border-b-2 border-transparent px-1 pb-4 pt-2 text-sm text-stone-600 transition-colors hover:text-amber-800 aria-pressed:border-[#b45309] aria-pressed:font-semibold aria-pressed:text-[#b45309] dark:text-[#beb4c8] dark:hover:text-violet-200 dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:text-[#d4b3f0]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="1.5" aria-hidden="true" class="h-5 w-5">
                         <path d="M12 19c-4.8 0-8-3.2-8-8 3.8 0 6.5 1.6 8 4m0 4c4.8 0 8-3.2 8-8-3.8 0-6.5 1.6-8 4m0 4V15m0 0c-4-3-4-7 0-11 4 4 4 8 0 11Z"
@@ -93,7 +93,7 @@
                 </button>
 
                 <button type="button" data-mode="focus" aria-pressed="false"
-                        class="zen-mode -mb-px flex items-center gap-2.5 border-b-2 border-transparent px-1 pb-4 pt-2 text-sm text-stone-500 transition-colors hover:text-violet-800 aria-pressed:border-[#7952a8] aria-pressed:font-semibold aria-pressed:text-[#542b84] dark:text-[#beb4c8] dark:hover:text-violet-200 dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:text-[#d4b3f0]">
+                        class="zen-mode -mb-px flex items-center gap-2.5 border-b-2 border-transparent px-1 pb-4 pt-2 text-sm text-stone-600 transition-colors hover:text-amber-800 aria-pressed:border-[#b45309] aria-pressed:font-semibold aria-pressed:text-[#b45309] dark:text-[#beb4c8] dark:hover:text-violet-200 dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:text-[#d4b3f0]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="1.5" aria-hidden="true" class="h-5 w-5">
                         <circle cx="12" cy="12" r="8"/>
@@ -104,7 +104,7 @@
                 </button>
             </div>
 
-            <p class="hidden pb-4 text-xs text-[#736b7c] sm:block dark:text-[#beb4c8]">
+            <p class="hidden pb-4 text-xs text-[#78716c] sm:block dark:text-[#beb4c8]">
                 Your space. Your pace.
             </p>
         </div>
@@ -112,11 +112,11 @@
         <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
 
             <section aria-labelledby="session-heading"
-                     class="relative min-w-0 overflow-hidden rounded-r-3xl border-l-4 border-[#9d74d3] bg-white px-4 py-7 shadow-[0_18px_45px_rgb(43_30_64_/_6%)] sm:px-8 sm:py-8 dark:bg-[#24202a] dark:shadow-none">
+                     class="relative min-w-0 overflow-hidden rounded-r-3xl border-l-4 border-[#f59e0b] bg-white px-4 py-7 shadow-[0_18px_45px_rgb(146_64_14_/_8%)] sm:px-8 sm:py-8 dark:bg-[#24202a] dark:shadow-none">
 
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p id="session-eyebrow" class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#736b7c] dark:text-[#beb4c8]">
+                        <p id="session-eyebrow" class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#78716c] dark:text-[#beb4c8]">
                             A moment to reconnect
                         </p>
                         <h2 id="session-heading" class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
@@ -124,7 +124,7 @@
                         </h2>
                     </div>
                     <span id="session-badge"
-                          class="shrink-0 rounded-full bg-[#f3edf8] px-3 py-1.5 text-[10px] font-medium text-[#7952a8] sm:text-xs dark:bg-[#39323f] dark:text-[#d4b3f0]">
+                          class="shrink-0 rounded-full bg-[#fef3c7] px-3 py-1.5 text-[10px] font-medium text-[#b45309] sm:text-xs dark:bg-[#39323f] dark:text-[#d4b3f0]">
                         Breathe
                     </span>
                 </div>
@@ -133,26 +133,26 @@
                     <div id="breathing-panel" class="col-start-1 row-start-1 min-w-0">
                         <div class="relative mx-auto my-5 grid aspect-square w-full max-w-[340px] place-items-center">
                             <div aria-hidden="true"
-                                 class="absolute inset-0 rounded-full border border-[#eee9f1] dark:border-[#39323f]"></div>
+                                 class="absolute inset-0 rounded-full border border-[#fde68a] dark:border-[#39323f]"></div>
                             <div aria-hidden="true"
-                                 class="absolute inset-4 rounded-full border border-dashed border-[#ded9e3] dark:border-[#514559]"></div>
+                                 class="absolute inset-4 rounded-full border border-dashed border-[#fcd34d] dark:border-[#514559]"></div>
 
                             <span aria-hidden="true"
                                   class="absolute left-1/2 top-3 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#d9a94e] ring-4 ring-white dark:ring-[#24202a]"></span>
 
                             <div id="breathing-orb" aria-hidden="true"
-                                 class="absolute inset-7 rounded-full border border-[#b79acb] bg-gradient-to-br from-[#eee3f6] via-[#f6f0fa] to-[#fcf7ee] shadow-[inset_0_0_35px_rgb(121_82_168_/_6%)] will-change-transform motion-reduce:will-change-auto dark:border-[#8e6eaa] dark:from-[#4a365b] dark:via-[#352b40] dark:to-[#302a31] [html.settings-motion-off_&]:will-change-auto"></div>
+                                 class="absolute inset-7 rounded-full border border-[#fbbf24] bg-gradient-to-br from-[#fef3c7] via-[#fffbeb] to-[#fffbeb] shadow-[inset_0_0_35px_rgb(180_83_9_/_8%)] will-change-transform motion-reduce:will-change-auto dark:border-[#8e6eaa] dark:from-[#4a365b] dark:via-[#352b40] dark:to-[#302a31] [html.settings-motion-off_&]:will-change-auto"></div>
 
                             <div class="relative z-10 px-7">
                                 <p id="breath-status"
-                                   class="mb-3 text-[10px] uppercase tracking-[.16em] text-[#736b7c] dark:text-[#beb4c8]">
+                                   class="mb-3 text-[10px] uppercase tracking-[.16em] text-[#78716c] dark:text-[#beb4c8]">
                                     Ready when you are
                                 </p>
                                 <p id="breath-instruction" class="text-3xl font-medium tracking-tight sm:text-4xl">
                                     Settle in
                                 </p>
                                 <p id="breath-description"
-                                   class="mx-auto mt-3 max-w-44 text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                                   class="mx-auto mt-3 max-w-44 text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                                     Let your shoulders relax
                                 </p>
                             </div>
@@ -161,16 +161,16 @@
                         <div class="flex min-h-6 justify-center gap-6 text-xs">
                             <span class="flex items-center gap-2">
                                 <span id="inhale-dot" aria-hidden="true" data-active="false"
-                                      class="h-1.5 w-1.5 rounded-full bg-[#736b7c] opacity-40 data-[active=true]:bg-[#7952a8] data-[active=true]:opacity-100 dark:bg-[#beb4c8] dark:data-[active=true]:bg-[#c4a2ed]"></span>
+                                      class="h-1.5 w-1.5 rounded-full bg-[#78716c] opacity-40 data-[active=true]:bg-[#b45309] data-[active=true]:opacity-100 dark:bg-[#beb4c8] dark:data-[active=true]:bg-[#c4a2ed]"></span>
                                 <span id="inhale-label">Inhale 4s</span>
                             </span>
                             <span class="flex items-center gap-2">
                                 <span id="exhale-dot" aria-hidden="true" data-active="false"
-                                      class="h-1.5 w-1.5 rounded-full bg-[#736b7c] opacity-40 data-[active=true]:bg-[#7952a8] data-[active=true]:opacity-100 dark:bg-[#beb4c8] dark:data-[active=true]:bg-[#c4a2ed]"></span>
+                                      class="h-1.5 w-1.5 rounded-full bg-[#78716c] opacity-40 data-[active=true]:bg-[#b45309] data-[active=true]:opacity-100 dark:bg-[#beb4c8] dark:data-[active=true]:bg-[#c4a2ed]"></span>
                                 <span id="exhale-label">Exhale 6s</span>
                             </span>
                         </div>
-                        <p id="breath-count" class="mt-3 min-h-5 text-xs text-[#736b7c] dark:text-[#beb4c8]">
+                        <p id="breath-count" class="mt-3 min-h-5 text-xs text-[#78716c] dark:text-[#beb4c8]">
                             Go at your own pace
                         </p>
                     </div>
@@ -179,27 +179,27 @@
                          class="invisible pointer-events-none col-start-1 row-start-1 min-w-0">
                         <div class="relative mx-auto my-5 grid aspect-square w-full max-w-[340px] place-items-center">
                             <div aria-hidden="true"
-                                 class="absolute inset-7 rounded-full bg-gradient-to-br from-[#f5eff9] to-[#fcf7ee] dark:from-[#352b40] dark:to-[#302a31]"></div>
+                                 class="absolute inset-7 rounded-full bg-gradient-to-br from-[#fef3c7] to-[#fffbeb] dark:from-[#352b40] dark:to-[#302a31]"></div>
 
                             <svg viewBox="0 0 320 320" fill="none" aria-hidden="true"
                                  class="absolute inset-0 h-full w-full -rotate-90">
                                 <circle cx="160" cy="160" r="144" stroke-width="3"
-                                        class="stroke-[#eee9f1] dark:stroke-[#39323f]"/>
+                                        class="stroke-[#fde68a] dark:stroke-[#39323f]"/>
                                 <circle id="focus-ring" cx="160" cy="160" r="144"
                                         stroke-width="3" stroke-linecap="round"
-                                        class="stroke-[#7952a8] dark:stroke-[#c4a2ed]"/>
+                                        class="stroke-[#b45309] dark:stroke-[#c4a2ed]"/>
                             </svg>
 
                             <div class="relative px-6">
                                 <p id="focus-status"
-                                   class="mb-3 text-[10px] uppercase tracking-[.16em] text-[#736b7c] dark:text-[#beb4c8]">
+                                   class="mb-3 text-[10px] uppercase tracking-[.16em] text-[#78716c] dark:text-[#beb4c8]">
                                     Ready when you are
                                 </p>
                                 <p id="focus-time" role="timer" aria-label="Time remaining" aria-live="off"
                                    class="text-5xl font-light tracking-tight tabular-nums sm:text-6xl">
                                     25:00
                                 </p>
-                                <p class="mt-4 text-xs text-[#736b7c] dark:text-[#beb4c8]">
+                                <p class="mt-4 text-xs text-[#78716c] dark:text-[#beb4c8]">
                                     One moment. One task.
                                 </p>
                             </div>
@@ -209,7 +209,7 @@
                             <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-[#d9a94e]"></span>
                             A little space for focused work
                         </p>
-                        <p class="mt-3 min-h-5 text-xs text-[#736b7c] dark:text-[#beb4c8]">
+                        <p class="mt-3 min-h-5 text-xs text-[#78716c] dark:text-[#beb4c8]">
                             Take it one step at a time
                         </p>
                     </div>
@@ -217,16 +217,16 @@
 
                 <div class="mt-7 flex flex-wrap justify-center gap-3">
                     <button id="start-button" type="button"
-                            class="min-w-40 rounded-lg border border-transparent bg-[#542b84] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6b399f] active:bg-[#402065] dark:bg-[#c4a2ed] dark:text-[#251c46] dark:hover:bg-[#d4b3f0] dark:active:bg-[#b38bdc]">
+                            class="min-w-40 rounded-lg border border-transparent bg-[#b45309] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#92400e] active:bg-[#78350f] dark:bg-[#c4a2ed] dark:text-[#251c46] dark:hover:bg-[#d4b3f0] dark:active:bg-[#b38bdc]">
                         Start breathing
                     </button>
                     <button id="reset-button" type="button"
-                            class="rounded-lg border border-[#ded9e3] px-5 py-3 text-sm font-medium transition-colors hover:border-[#b79acb] hover:bg-[#f3edf8] dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:hover:bg-[#39323f]">
+                            class="rounded-lg border border-[#fde68a] px-5 py-3 text-sm font-medium transition-colors hover:border-[#fbbf24] hover:bg-[#fef3c7] dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:hover:bg-[#39323f]">
                         Reset
                     </button>
                 </div>
 
-                <div class="mt-8 grid border-t border-[#eee9f1] pt-5 text-center text-xs leading-relaxed text-[#736b7c] dark:border-[#403847] dark:text-[#beb4c8]">
+                <div class="mt-8 grid border-t border-[#fde68a] pt-5 text-center text-xs leading-relaxed text-[#78716c] dark:border-[#403847] dark:text-[#beb4c8]">
                     <p id="breathing-tip" class="col-start-1 row-start-1 mx-auto max-w-md">
                         Breathe gently, not deeply or forcefully. If the rhythm feels
                         uncomfortable or you feel dizzy, stop and breathe normally.
@@ -240,12 +240,12 @@
             </section>
 
             <aside aria-label="Session controls" class="min-w-0">
-                <div class="border-t border-[#ded9e3] pt-5 dark:border-[#403847]">
+                <div class="border-t border-[#fde68a] pt-5 dark:border-[#403847]">
                     <div class="mb-5 flex items-center justify-between">
                         <h2 class="text-sm font-semibold">Make it yours</h2>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="1.5" aria-hidden="true"
-                             class="h-5 w-5 text-[#736b7c] dark:text-[#beb4c8]">
+                             class="h-5 w-5 text-[#78716c] dark:text-[#beb4c8]">
                             <path d="M4 7h9m4 0h3M4 17h3m4 0h9" stroke-linecap="round"/>
                             <circle cx="15" cy="7" r="2"/>
                             <circle cx="9" cy="17" r="2"/>
@@ -258,12 +258,12 @@
                                 Breathing rhythm
                             </label>
                             <select id="breathing-pattern"
-                                    class="h-11 w-full rounded-lg border border-[#ded9e3] bg-white px-3 text-sm transition-colors hover:border-[#9d74d3] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
+                                    class="h-11 w-full rounded-lg border border-[#fde68a] bg-white px-3 text-sm transition-colors hover:border-[#f59e0b] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
                                 <option value="gentle">Gentle - 4s in, 6s out</option>
                                 <option value="balanced">Balanced - 4s in, 4s out</option>
                                 <option value="easy">Shorter - 3s in, 3s out</option>
                             </select>
-                            <p class="mt-3 text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                            <p class="mt-3 text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                                 Follow the circle as it grows and shrinks.
                                 There are no breath holds.
                             </p>
@@ -272,13 +272,13 @@
                                 Exercise length
                             </label>
                             <select id="breathing-rounds"
-                                    class="h-11 w-full rounded-lg border border-[#ded9e3] bg-white px-3 text-sm transition-colors hover:border-[#9d74d3] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
+                                    class="h-11 w-full rounded-lg border border-[#fde68a] bg-white px-3 text-sm transition-colors hover:border-[#f59e0b] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
                                 <option value="6">6 breaths</option>
                                 <option value="12" selected>12 breaths</option>
                                 <option value="18">18 breaths</option>
                                 <option value="0">Until I stop</option>
                             </select>
-                            <p class="mt-3 text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                            <p class="mt-3 text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                                 Reset the exercise to change its rhythm or length.
                             </p>
                         </div>
@@ -289,29 +289,29 @@
                                 Session duration (minutes)
                             </label>
                             <input id="focus-duration" type="number" min="1" max="180" step="1" required value="25"
-                                   class="h-11 w-full rounded-lg border border-[#ded9e3] bg-white px-3 text-sm transition-colors hover:border-[#9d74d3] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
+                                   class="h-11 w-full rounded-lg border border-[#fde68a] bg-white px-3 text-sm transition-colors hover:border-[#f59e0b] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
 
                             <div class="mt-3 grid grid-cols-3 gap-2">
                                 <button type="button" data-minutes="15" aria-pressed="false"
-                                        class="zen-preset rounded-lg border border-[#ded9e3] py-2 text-xs transition-colors hover:border-[#9d74d3] aria-pressed:border-[#542b84] aria-pressed:bg-[#542b84] aria-pressed:text-white dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:bg-[#c4a2ed] dark:aria-pressed:text-[#251c46]">
+                                        class="zen-preset rounded-lg border border-[#fde68a] py-2 text-xs transition-colors hover:border-[#f59e0b] aria-pressed:border-[#b45309] aria-pressed:bg-[#b45309] aria-pressed:text-white dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:bg-[#c4a2ed] dark:aria-pressed:text-[#251c46]">
                                     15 min
                                 </button>
                                 <button type="button" data-minutes="25" aria-pressed="true"
-                                        class="zen-preset rounded-lg border border-[#ded9e3] py-2 text-xs transition-colors hover:border-[#9d74d3] aria-pressed:border-[#542b84] aria-pressed:bg-[#542b84] aria-pressed:text-white dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:bg-[#c4a2ed] dark:aria-pressed:text-[#251c46]">
+                                        class="zen-preset rounded-lg border border-[#fde68a] py-2 text-xs transition-colors hover:border-[#f59e0b] aria-pressed:border-[#b45309] aria-pressed:bg-[#b45309] aria-pressed:text-white dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:bg-[#c4a2ed] dark:aria-pressed:text-[#251c46]">
                                     25 min
                                 </button>
                                 <button type="button" data-minutes="45" aria-pressed="false"
-                                        class="zen-preset rounded-lg border border-[#ded9e3] py-2 text-xs transition-colors hover:border-[#9d74d3] aria-pressed:border-[#542b84] aria-pressed:bg-[#542b84] aria-pressed:text-white dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:bg-[#c4a2ed] dark:aria-pressed:text-[#251c46]">
+                                        class="zen-preset rounded-lg border border-[#fde68a] py-2 text-xs transition-colors hover:border-[#f59e0b] aria-pressed:border-[#b45309] aria-pressed:bg-[#b45309] aria-pressed:text-white dark:border-[#514559] dark:hover:border-[#c4a2ed] dark:aria-pressed:border-[#c4a2ed] dark:aria-pressed:bg-[#c4a2ed] dark:aria-pressed:text-[#251c46]">
                                     45 min
                                 </button>
                             </div>
 
-                            <p class="mt-3 text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                            <p class="mt-3 text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                                 Choose 1-180 minutes. Reset to change an active session.
                             </p>
 
-                            <div class="mt-5 rounded-lg bg-[#eee9f1] px-4 py-3 dark:bg-[#302936]">
-                                <p class="text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                            <div class="mt-5 rounded-lg bg-[#fef3c7] px-4 py-3 dark:bg-[#302936]">
+                                <p class="text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                                     Start small. A little uninterrupted time can be enough.
                                 </p>
                             </div>
@@ -319,14 +319,14 @@
                     </div>
                 </div>
 
-                <div class="mt-6 border-t border-[#ded9e3] pt-5 dark:border-[#403847]">
+                <div class="mt-6 border-t border-[#fde68a] pt-5 dark:border-[#403847]">
                     <h2 class="mb-5 text-sm font-semibold">Set the atmosphere</h2>
 
                     <label for="ambient-sound" class="mb-2 block text-xs font-medium">
                         Background sound
                     </label>
                     <select id="ambient-sound"
-                            class="h-11 w-full rounded-lg border border-[#ded9e3] bg-white px-3 text-sm transition-colors hover:border-[#9d74d3] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
+                            class="h-11 w-full rounded-lg border border-[#fde68a] bg-white px-3 text-sm transition-colors hover:border-[#f59e0b] dark:border-[#514559] dark:bg-[#24202a] dark:text-[#f4eff8] dark:[color-scheme:dark] dark:hover:border-[#c4a2ed]">
                         <option value="none">Silence</option>
                         <option value="brown">Soft brown noise</option>
                         <option value="rain">Rain-like noise</option>
@@ -335,18 +335,18 @@
                     <div class="mb-3 mt-5 flex items-center justify-between text-xs">
                         <label for="volume" class="font-medium">Audio volume</label>
                         <output id="volume-value" for="volume"
-                                class="tabular-nums text-[#736b7c] dark:text-[#beb4c8]">35%</output>
+                                class="tabular-nums text-[#78716c] dark:text-[#beb4c8]">35%</output>
                     </div>
                     <input id="volume" type="range" min="0" max="100" value="35"
-                           class="w-full cursor-pointer accent-[#7952a8] dark:accent-[#c4a2ed]">
+                           class="w-full cursor-pointer accent-[#b45309] dark:accent-[#c4a2ed]">
 
                     <label class="mt-4 flex cursor-pointer items-center gap-3 text-xs">
                         <input id="completion-bell" type="checkbox" checked
-                               class="h-4 w-4 rounded accent-[#7952a8] dark:accent-[#c4a2ed]">
+                               class="h-4 w-4 rounded accent-[#b45309] dark:accent-[#c4a2ed]">
                         Gentle bell when finished
                     </label>
 
-                    <p class="mt-3 text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                    <p class="mt-3 text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                         Background sound plays only during a session.
                         Volume also controls the completion bell.
                     </p>
@@ -354,7 +354,7 @@
 
                 <div class="mt-7 border-l-2 border-[#d9a94e] py-1 pl-4">
                     <h2 class="text-xs font-semibold">Nothing to catch up on.</h2>
-                    <p class="mt-2 text-xs leading-relaxed text-[#736b7c] dark:text-[#beb4c8]">
+                    <p class="mt-2 text-xs leading-relaxed text-[#78716c] dark:text-[#beb4c8]">
                         You don't have to do everything right now.
                         Give this moment your attention.
                     </p>
@@ -363,7 +363,7 @@
         </div>
 
         <p id="feedback" role="status" aria-live="polite"
-           class="mt-6 min-h-12 text-center text-sm leading-relaxed text-[#736b7c] dark:text-[#beb4c8]"></p>
+           class="mt-6 min-h-12 text-center text-sm leading-relaxed text-[#78716c] dark:text-[#beb4c8]"></p>
 
         <p id="breath-announcement" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
     </div>

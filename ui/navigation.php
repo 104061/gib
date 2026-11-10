@@ -45,7 +45,7 @@ $navItems = [
 ];
 ?>
 
-<nav class="bg-yellow-400 dark:bg-blue-950 sticky w-full z-20 top-0 border-b border-amber-200 dark:border-b-heading">
+<nav class="bg-yellow-400 dark:bg-blue-950 sticky w-full z-20 top-0 border-amber-200 dark:border-heading">
     <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto">
 
         <!-- Original logo -->
@@ -70,7 +70,7 @@ $navItems = [
             <div class="relative">
                 <button
                         type="button"
-                        class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-neutral-tertiary"
+                        class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-purple-200"
                         id="user-menu-button"
                         aria-expanded="false"
                         aria-controls="user-dropdown"
@@ -113,7 +113,7 @@ $navItems = [
                         <li>
                             <a
                                     href="<?php echo htmlspecialchars($baseUrl . '/pages/Settings/Settings.php', ENT_QUOTES, 'UTF-8'); ?>"
-                                    class="block w-full p-2 hover:bg-amber-100 hover:text-heading rounded"
+                                    class="block w-full p-2 hover:bg-amber-100 hover:text-heading dark:hover:bg-violet-900 rounded"
                             >
                                 Settings
                             </a>
@@ -126,7 +126,7 @@ $navItems = [
                                         href="<?php echo htmlspecialchars($baseUrl . '/pages/LogOut/LogOut.php', ENT_QUOTES, 'UTF-8'); ?>"
                                         class="block w-full p-2 hover:bg-amber-100 dark:hover:bg-violet-900 hover:text-heading rounded"
                                 >
-                                    <button onclick="LogOut();">
+                                    <button onclick="localStorage.removeItem('theme'); localStorage.removeItem('rainbow');">
 
                                         Sign out
                                     </button>
@@ -190,7 +190,7 @@ $navItems = [
                 <li
                         id="navigation-highlight"
                         aria-hidden="true"
-                        class="pointer-events-none absolute left-0 top-0 z-0 hidden list-none rounded-lg bg-amber-100 opacity-0 dark:bg-heading md:block"
+                        class="pointer-events-none absolute left-0 top-0 z-0 hidden list-none rounded-lg bg-amber-100 opacity-0 dark:bg-purple-600 md:block"
                 ></li>
 
                 <?php foreach ($navItems as $item): ?>
@@ -198,7 +198,7 @@ $navItems = [
                         <a
                                 data-nav-link
                                 href="<?php echo htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8'); ?>"
-                                class="relative z-10 block rounded px-3 py-2 text-heading dark:text-white hover:bg-amber-100 dark:hover:bg-heading md:bg-transparent md:hover:bg-transparent md:dark:bg-transparent md:dark:hover:bg-transparent md:pl-3 md:pr-3 <?php echo $item['match'] ? 'bg-amber-400 dark:bg-heading md:bg-transparent md:dark:bg-transparent' : ''; ?>"
+                                class="relative z-10 block rounded px-3 py-2 text-heading dark:text-white hover:bg-amber-100 dark:hover:bg-purple-600 md:bg-transparent md:hover:bg-transparent md:dark:transparent md:dark:hover:bg-transparent md:pl-3 md:pr-3 <?php echo $item['match'] ? 'bg-amber-400 dark:bg-purple-600 md:bg-transparent md:dark:bg-transparent' : ''; ?>"
                                 <?php echo $item['match'] ? 'aria-current="page"' : ''; ?>
                         >
                             <?php echo htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8'); ?>

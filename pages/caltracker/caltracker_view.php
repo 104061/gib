@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-logged-in="<?php echo !empty($_SESSION['loggedIn']) ? '1' : '0'; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,15 +11,15 @@
     <style>
 
         .trackcal-page {
-            --tc-bg: #f7f5f1;
-            --tc-text: #211b2c;
+            --tc-bg: #fffbeb;
+            --tc-text: #292524;
             --tc-surface: #ffffff;
-            --tc-border: #ded9e3;
-            --tc-muted: #78717f;
-            --tc-subtle: #eee9f1;
-            --tc-accent: #49256d;
-            --tc-accent-light: #9d74d3;
-            --tc-shadow: 0 18px 45px rgb(43 30 64 / 8%);
+            --tc-border: #fde68a;
+            --tc-muted: #78716c;
+            --tc-subtle: #fef3c7;
+            --tc-accent: #b45309;
+            --tc-accent-light: #f59e0b;
+            --tc-shadow: 0 18px 45px rgb(146 64 14 / 8%);
 
             background: var(--tc-bg);
             color: var(--tc-text);
@@ -51,12 +51,12 @@
             overflow: hidden;
             padding: clamp(3rem, 7vw, 5rem)
             max(1rem, calc((100vw - 72rem) / 2));
-            color: #fff;
+            color: #451a03;
             background: linear-gradient(
                     112deg,
-                    #251c46 0%,
-                    #542b84 56%,
-                    #8048b9 100%
+                    #fffbeb 0%,
+                    #fef3c7 56%,
+                    #fde68a 100%
             );
         }
 
@@ -65,7 +65,7 @@
             position: absolute;
             z-index: -1;
             content: "";
-            border: 1px solid rgb(255 255 255 / 15%);
+            border: 1px solid rgb(69 26 3 / 15%);
             border-radius: 50%;
         }
 
@@ -75,8 +75,8 @@
             top: -24rem;
             right: 12%;
             box-shadow:
-                    0 0 0 3rem rgb(255 255 255 / 4%),
-                    0 0 0 7rem rgb(255 255 255 / 3%);
+                    0 0 0 3rem rgb(69 26 3 / 6%),
+                    0 0 0 7rem rgb(69 26 3 / 4%);
         }
 
         .trackcal-hero::after {
@@ -84,7 +84,7 @@
             height: 15rem;
             right: -3rem;
             bottom: -11rem;
-            background: rgb(255 255 255 / 7%);
+            background: rgb(69 26 3 / 7%);
         }
 
         .trackcal-hero-content {
@@ -106,6 +106,35 @@
         }
 
         .trackcal-hero p {
+            color: rgb(69 26 3 / 76%);
+        }
+
+        .dark .trackcal-hero {
+            color: #fff;
+            background: linear-gradient(
+                    112deg,
+                    #251c46 0%,
+                    #542b84 56%,
+                    #8048b9 100%
+            );
+        }
+
+        .dark .trackcal-hero::before,
+        .dark .trackcal-hero::after {
+            border-color: rgb(255 255 255 / 15%);
+        }
+
+        .dark .trackcal-hero::before {
+            box-shadow:
+                    0 0 0 3rem rgb(255 255 255 / 4%),
+                    0 0 0 7rem rgb(255 255 255 / 3%);
+        }
+
+        .dark .trackcal-hero::after {
+            background: rgb(255 255 255 / 7%);
+        }
+
+        .dark .trackcal-hero p {
             color: rgb(255 255 255 / 76%);
         }
 
@@ -119,20 +148,38 @@
 
         .trackcal-date-nav {
             flex-shrink: 0;
-            border: 1px solid rgb(255 255 255 / 24%) !important;
-            background: rgb(255 255 255 / 10%) !important;
+            border: 1px solid rgb(180 83 9 / 22%) !important;
+            background: rgb(255 255 255 / 70%) !important;
             backdrop-filter: blur(12px);
         }
 
         .trackcal-date-nav button {
-            color: #fff !important;
+            color: #78350f !important;
         }
 
         .trackcal-date-nav button:hover {
-            background: rgb(255 255 255 / 14%) !important;
+            background: rgb(255 255 255 / 90%) !important;
         }
 
         .trackcal-date-nav #today-button {
+            color: #fff !important;
+            background: #b45309 !important;
+        }
+
+        .dark .trackcal-date-nav {
+            border-color: rgb(255 255 255 / 24%) !important;
+            background: rgb(255 255 255 / 10%) !important;
+        }
+
+        .dark .trackcal-date-nav button {
+            color: #fff !important;
+        }
+
+        .dark .trackcal-date-nav button:hover {
+            background: rgb(255 255 255 / 14%) !important;
+        }
+
+        .dark .trackcal-date-nav #today-button {
             color: #2f1d47 !important;
             background: #f4cb75 !important;
         }
@@ -227,6 +274,14 @@
         .trackcal-progress-fill {
             background: linear-gradient(
                     90deg,
+                    #d97706,
+                    #92400e
+            ) !important;
+        }
+
+        .dark .trackcal-progress-fill {
+            background: linear-gradient(
+                    90deg,
                     #7450a4,
                     #d6a749
             ) !important;
@@ -267,7 +322,7 @@
         }
     </style>   <link rel="stylesheet" href="../css/theme.css">
 </head>
-<body class="trackcal-page flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-gray-900 dark:text-gray-100">
+<body class="trackcal-page flex min-h-screen flex-col bg-amber-50 text-stone-800 dark:bg-gray-900 dark:text-gray-100">
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
 <main class="w-full flex-1">
@@ -278,37 +333,37 @@
                 <h1 class="font-bold">Mijn eetdagboek</h1>
                 <p class="mt-3 text-sm sm:text-base">Een helder overzicht van je dagelijkse voeding.</p>
             </div>
-            <div class="trackcal-date-nav flex items-center gap-2 rounded-xl border border-stone-200 bg-white p-1.5 dark:border-gray-700 dark:bg-gray-800">
-                <button id="previous-day" type="button" aria-label="Vorige dag" class="rounded-lg px-3 py-2 text-stone-600 hover:bg-stone-100 dark:text-gray-200 dark:hover:bg-gray-700">&larr;</button>
-                <button id="date-button" type="button" class="min-w-36 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-stone-100 dark:hover:bg-gray-700" aria-live="polite"></button>
-                <button id="next-day" type="button" aria-label="Volgende dag" class="rounded-lg px-3 py-2 text-stone-600 hover:bg-stone-100 dark:text-gray-200 dark:hover:bg-gray-700">&rarr;</button>
-                <button id="today-button" type="button" class="rounded-lg bg-violet-100 px-3 py-2 text-sm font-semibold text-violet-900 hover:bg-violet-200 dark:bg-violet-900 dark:text-violet-100 dark:hover:bg-violet-800">Vandaag</button>
+            <div class="trackcal-date-nav flex items-center gap-2 rounded-xl border border-amber-200 bg-white p-1.5 dark:border-gray-700 dark:bg-gray-800">
+                <button id="previous-day" type="button" aria-label="Vorige dag" class="rounded-lg px-3 py-2 text-stone-600 hover:bg-amber-100 dark:text-gray-200 dark:hover:bg-gray-700">&larr;</button>
+                <button id="date-button" type="button" class="min-w-36 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-amber-100 dark:hover:bg-gray-700" aria-live="polite"></button>
+                <button id="next-day" type="button" aria-label="Volgende dag" class="rounded-lg px-3 py-2 text-stone-600 hover:bg-amber-100 dark:text-gray-200 dark:hover:bg-gray-700">&rarr;</button>
+                <button id="today-button" type="button" class="rounded-lg bg-amber-100 px-3 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-200 dark:bg-violet-900 dark:text-violet-100 dark:hover:bg-violet-800">Vandaag</button>
             </div>
         </div>
     </header>
 
     <div class="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
-    <p id="tracker-message" class="mb-5 text-sm text-violet-800 dark:text-violet-200" role="status" aria-live="polite"><?php echo htmlspecialchars($message ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+    <p id="tracker-message" class="mb-5 text-sm text-amber-800 dark:text-violet-200" role="status" aria-live="polite"><?php echo htmlspecialchars($message ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
 
     <div class="grid items-start gap-5 lg:grid-cols-3">
         <div class="space-y-5 lg:col-span-2">
-            <section class="trackcal-summary rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6 dark:border-gray-700 dark:bg-gray-800" aria-labelledby="calories-heading">
+            <section class="trackcal-summary rounded-2xl border border-amber-200 bg-white p-5 shadow-sm sm:p-6 dark:border-gray-700 dark:bg-gray-800" aria-labelledby="calories-heading">
                 <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h2 id="calories-heading" class="text-lg font-semibold">Calorieën</h2>
                         <p class="mt-1 text-sm text-stone-500 dark:text-gray-400">Je dagelijkse energie-inname</p>
                     </div>
-                    <span id="calorie-remaining" class="rounded-full bg-violet-50 px-3 py-1 text-sm font-semibold text-violet-800 dark:bg-violet-950 dark:text-violet-200"></span>
+                    <span id="calorie-remaining" class="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900 dark:bg-violet-950 dark:text-violet-200"></span>
                 </div>
                 <div class="flex items-end gap-2">
                     <p id="calorie-total" class="text-4xl font-bold tracking-tight">0</p>
                     <p class="pb-1 text-sm text-stone-500 dark:text-gray-400">kcal gegeten</p>
                     <p class="ml-auto pb-1 text-sm text-stone-500 dark:text-gray-400">Doel: <span id="calorie-goal-label" class="font-semibold text-stone-800 dark:text-gray-100"></span> kcal</p>
                 </div>
-                <div class="trackcal-progress mt-4 h-3 overflow-hidden rounded-full bg-stone-100 dark:bg-gray-700" role="progressbar" aria-label="Dagelijks caloriedoel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                    <div id="calorie-progress" class="trackcal-progress-fill h-full rounded-full bg-violet-600 transition-all duration-500 dark:bg-violet-400" style="width: 0%"></div>
+                <div class="trackcal-progress mt-4 h-3 overflow-hidden rounded-full bg-amber-100 dark:bg-gray-700" role="progressbar" aria-label="Dagelijks caloriedoel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="calorie-progress" class="trackcal-progress-fill h-full rounded-full bg-amber-500 transition-all duration-500 dark:bg-violet-400" style="width: 0%"></div>
                 </div>
-                <div class="mt-5 grid grid-cols-3 gap-3 border-t border-stone-100 pt-5 dark:border-gray-700">
+                <div class="mt-5 grid grid-cols-3 gap-3 border-t border-amber-100 pt-5 dark:border-gray-700">
                     <div>
                         <p class="text-xs text-stone-500 dark:text-gray-400">Eiwitten</p>
                         <p class="mt-1 font-semibold"><span id="protein-total">0</span><span class="ml-1 text-xs font-normal text-stone-500 dark:text-gray-400">g</span></p>
@@ -330,12 +385,12 @@
                         <h2 id="food-log-heading" class="text-lg font-semibold">Voedingsdagboek</h2>
                         <p class="text-sm text-stone-500 dark:text-gray-400">Invoer voor <span id="food-log-date"></span></p>
                     </div>
-                    <button id="show-food-form" type="button" class="rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 dark:bg-violet-600 dark:hover:bg-violet-500">
+                    <button id="show-food-form" type="button" class="rounded-lg bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 dark:focus:ring-violet-500 dark:bg-violet-600 dark:hover:bg-violet-500">
                         <span aria-hidden="true">+</span> Voeding toevoegen
                     </button>
                 </div>
 
-                <form id="food-form" method="post" action="caltracker.php" class="mb-4 space-y-4 rounded-2xl border border-violet-200 bg-violet-50 p-4 sm:p-5 dark:border-violet-900 dark:bg-gray-800" hidden>
+                <form id="food-form" method="post" action="caltracker.php" class="mb-4 space-y-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 dark:border-violet-900 dark:bg-gray-800" hidden>
                     <input type="hidden" name="action" value="add">
                     <input type="hidden" name="date" value="<?php echo htmlspecialchars($selectedDate, ENT_QUOTES, 'UTF-8'); ?>">
                     <div class="flex items-start justify-between gap-3">
@@ -348,7 +403,7 @@
                     <div class="grid gap-3 sm:grid-cols-2">
                         <div>
                             <label for="food-name" class="mb-1 block text-sm font-medium">Naam van het product</label>
-                            <input id="food-name" name="food_name" type="text" maxlength="200" required list="food-suggestions" placeholder="bijv. Griekse yoghurt" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <input id="food-name" name="food_name" type="text" maxlength="200" required list="food-suggestions" placeholder="bijv. Griekse yoghurt" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                             <datalist id="food-suggestions">
                                 <option value="Havermout"></option>
                                 <option value="Griekse yoghurt"></option>
@@ -362,7 +417,7 @@
                         </div>
                         <div>
                             <label for="meal-type" class="mb-1 block text-sm font-medium">Maaltijd</label>
-                            <select id="meal-type" name="meal_type" required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <select id="meal-type" name="meal_type" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                                 <option value="breakfast">Ontbijt</option>
                                 <option value="lunch">Lunch</option>
                                 <option value="dinner">Avondeten</option>
@@ -371,28 +426,28 @@
                         </div>
                         <div>
                             <label for="serving-description" class="mb-1 block text-sm font-medium">Portie</label>
-                            <input id="serving-description" name="serving_description" type="text" maxlength="100" placeholder="bijv. 1 kom (150 g)" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <input id="serving-description" name="serving_description" type="text" maxlength="100" placeholder="bijv. 1 kom (150 g)" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
                             <label for="food-calories" class="mb-1 block text-sm font-medium">Calorieën (kcal)</label>
-                            <input id="food-calories" name="calories" type="number" min="0" max="10000" step="1" required placeholder="0" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <input id="food-calories" name="calories" type="number" min="0" max="10000" step="1" required placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
                             <label for="food-protein" class="mb-1 block text-sm font-medium">Eiwitten (g) <span class="font-normal text-stone-500">optioneel</span></label>
-                            <input id="food-protein" name="protein_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <input id="food-protein" name="protein_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
                             <label for="food-carbs" class="mb-1 block text-sm font-medium">Koolhydraten (g) <span class="font-normal text-stone-500">optioneel</span></label>
-                            <input id="food-carbs" name="carbs_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <input id="food-carbs" name="carbs_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
                             <label for="food-fat" class="mb-1 block text-sm font-medium">Vetten (g) <span class="font-normal text-stone-500">optioneel</span></label>
-                            <input id="food-fat" name="fat_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <input id="food-fat" name="fat_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="submit" class="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500">Toevoegen aan dagboek</button>
-                        <button id="cancel-food-entry" type="button" class="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium hover:bg-stone-100 dark:border-gray-600 dark:bg-gray-900 dark:hover:bg-gray-700">Annuleren</button>
+                        <button type="submit" class="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 dark:bg-violet-600 dark:hover:bg-violet-500">Toevoegen aan dagboek</button>
+                        <button id="cancel-food-entry" type="button" class="rounded-lg border border-amber-200 bg-white px-4 py-2 text-sm font-medium hover:bg-amber-100 dark:border-gray-600 dark:bg-gray-900 dark:hover:bg-gray-700">Annuleren</button>
                     </div>
                 </form>
 
@@ -411,9 +466,9 @@
                     <input type="hidden" name="date" value="<?php echo htmlspecialchars($selectedDate, ENT_QUOTES, 'UTF-8'); ?>">
                     <div class="min-w-0 flex-1">
                         <label for="goal-input" class="mb-1 block text-xs font-medium text-stone-600 dark:text-gray-300">Calorieën per dag</label>
-                        <input id="goal-input" name="goal" type="number" min="500" max="10000" step="50" required class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                        <input id="goal-input" name="goal" type="number" min="500" max="10000" step="50" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                     </div>
-                    <button type="submit" class="rounded-lg border border-stone-300 px-3 py-2 text-sm font-semibold hover:bg-stone-100 dark:border-gray-600 dark:hover:bg-gray-700">Opslaan</button>
+                    <button type="submit" class="rounded-lg border border-amber-300 px-3 py-2 text-sm font-semibold hover:bg-amber-100 dark:border-gray-600 dark:hover:bg-gray-700">Opslaan</button>
                 </form>
             </section>
 
@@ -423,13 +478,13 @@
                         <h2 id="week-heading" class="font-semibold">Deze week</h2>
                         <p class="mt-1 text-sm text-stone-500 dark:text-gray-400">Overzicht van calorieën per dag</p>
                     </div>
-                    <span class="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600 dark:bg-gray-700 dark:text-gray-300">Uit database</span>
+                    <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-900 dark:bg-gray-700 dark:text-gray-300">Uit database</span>
                 </div>
                 <div id="weekly-chart" class="grid h-36 grid-cols-7 items-end gap-2" aria-label="Calorieën per dag deze week"></div>
                 <div class="mt-3 flex items-center justify-between text-xs text-stone-500 dark:text-gray-400">
                     <span>Ma</span><span>Di</span><span>Wo</span><span>Do</span><span>Vr</span><span>Za</span><span>Zo</span>
                 </div>
-                <p class="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500 dark:border-gray-700 dark:text-gray-400">De balken tonen je opgeslagen invoer per dag.</p>
+                <p class="mt-4 border-t border-amber-100 pt-3 text-xs leading-relaxed text-stone-500 dark:border-gray-700 dark:text-gray-400">De balken tonen je opgeslagen invoer per dag.</p>
             </section>
 
             <section class="trackcal-reminder">
@@ -538,10 +593,10 @@
             mealOrder.forEach((meal) => {
                 const mealEntries = state.entries.filter((entry) => entry.meal === meal);
                 const section = document.createElement('section');
-                section.className = 'trackcal-meal overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800';
+                section.className = 'trackcal-meal overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800';
 
                 const heading = document.createElement('div');
-                heading.className = 'trackcal-meal-heading flex items-center justify-between border-b border-stone-100 px-4 py-3.5 dark:border-gray-700';
+                heading.className = 'trackcal-meal-heading flex items-center justify-between border-b border-amber-100 px-4 py-3.5 dark:border-gray-700';
 
                 const title = document.createElement('h3');
                 title.className = 'font-semibold';
@@ -561,7 +616,7 @@
                     section.append(empty);
                 } else {
                     const list = document.createElement('ul');
-                    list.className = 'trackcal-meal-list divide-y divide-stone-100 dark:divide-gray-700';
+                    list.className = 'trackcal-meal-list divide-y divide-amber-100 dark:divide-gray-700';
 
                     mealEntries.forEach((entry) => {
                         const row = document.createElement('li');
@@ -646,7 +701,7 @@
                 const column = document.createElement('div');
                 column.className = 'trackcal-chart-column flex h-full flex-col items-center justify-end gap-1';
                 const bar = document.createElement('div');
-                bar.className = `trackcal-chart-bar w-full max-w-8 rounded-t-md transition-all ${isSelectedDay ? 'bg-violet-600 dark:bg-violet-400' : 'bg-violet-200 dark:bg-violet-900'}`;
+                bar.className = `trackcal-chart-bar w-full max-w-8 rounded-t-md transition-all ${isSelectedDay ? 'bg-amber-500 dark:bg-violet-400' : 'bg-amber-200 dark:bg-violet-900'}`;
                 bar.style.height = `${Math.max(4, Math.min(100, (value / 2500) * 100))}%`;
                 bar.title = `${day}: ${numberFormat.format(value)} kcal`;
                 bar.setAttribute('aria-label', bar.title);
@@ -685,7 +740,7 @@
             picker.type = 'date';
             picker.value = state.selectedDate || state.today;
             picker.setAttribute('aria-label', 'Kies een datum voor je dagboek');
-            picker.className = 'fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-lg border border-stone-300 bg-white p-3 shadow-xl dark:border-gray-600 dark:bg-gray-800 dark:text-white';
+            picker.className = 'fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-lg border border-amber-200 bg-white p-3 shadow-xl dark:border-gray-600 dark:bg-gray-800 dark:text-white';
             picker.addEventListener('change', () => {
                 if (picker.value) {
                     goToDate(parseDateKey(picker.value));
