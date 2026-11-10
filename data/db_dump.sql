@@ -7,14 +7,34 @@ CREATE TABLE users
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
     email             TEXT COLLATE NOCASE NOT NULL UNIQUE,
     display_name      TEXT NOT NULL,
+    first_name        TEXT,
+    last_name         TEXT,
     password_hash     TEXT NOT NULL,
-    email_verified_at INTEGER,
-    created_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
-    updated_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    email_verified_at TEXT,
+    created_at        TEXT DEFAULT (datetime('now')) NOT NULL,
+    updated_at        TEXT DEFAULT (datetime('now')) NOT NULL,
     avatar_path       TEXT,
     CHECK (email = trim(email) AND length(email) BETWEEN 3 AND 254),
-    CHECK (length(trim(display_name)) BETWEEN 1 AND 100)
+    CHECK (length(trim(display_name)) BETWEEN 1 AND 100),
+    CHECK (first_name IS NULL OR length(trim(first_name)) BETWEEN 1 AND 100),
+    CHECK (last_name IS NULL OR length(trim(last_name)) BETWEEN 1 AND 100)
 );
+
+CREATE TABLE friends
+(
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user1ID    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    user2ID    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    created_at TEXT DEFAULT (datetime('now')) NOT NULL,
+    CHECK (user1ID <> user2ID),
+    UNIQUE (user1ID, user2ID)
+);
+
+CREATE INDEX idx_friends_user1
+    ON friends (user1ID);
+
+CREATE INDEX idx_friends_user2
+    ON friends (user2ID);
 
 CREATE TABLE agenda_events
 (
@@ -24,19 +44,23 @@ CREATE TABLE agenda_events
     description       TEXT,
     location          TEXT,
     event_type        TEXT DEFAULT 'other' NOT NULL,
-    starts_at         INTEGER NOT NULL,
-    ends_at            INTEGER,
+    starts_at TEXT NOT NULL,
+    ends_at TEXT,
     status            TEXT DEFAULT 'planned' NOT NULL,
-    reminder_at       INTEGER,
-    reminder_sent_at  INTEGER,
-    created_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
-    updated_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    sets              INTEGER,
+    target            TEXT,
+    reminder_at       TEXT,
+    reminder_sent_at  TEXT,
+    created_at        TEXT DEFAULT (datetime('now')) NOT NULL,
+    updated_at        TEXT DEFAULT (datetime('now')) NOT NULL,
     UNIQUE (user_id, id),
     CHECK (ends_at IS NULL OR ends_at >= starts_at),
     CHECK (event_type IN ('workout', 'meal', 'appointment', 'other')),
     CHECK (length(trim(title)) BETWEEN 1 AND 200),
     CHECK (reminder_at IS NULL OR reminder_at <= starts_at),
-    CHECK (status IN ('planned', 'completed', 'cancelled'))
+    CHECK (status IN ('planned', 'completed', 'cancelled')),
+    CHECK (sets IS NULL OR sets BETWEEN 1 AND 100),
+    CHECK (target IS NULL OR length(trim(target)) BETWEEN 1 AND 40)
 );
 
 CREATE INDEX idx_agenda_pending_reminders
@@ -48,15 +72,54 @@ CREATE INDEX idx_agenda_pending_reminders
 CREATE INDEX idx_agenda_user_start
     ON agenda_events (user_id, starts_at);
 
+CREATE TABLE exercises
+(
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id        INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    name           TEXT COLLATE NOCASE NOT NULL,
+    category       TEXT DEFAULT 'Overig' NOT NULL,
+    description    TEXT,
+    default_sets   INTEGER DEFAULT 3 NOT NULL,
+    default_target TEXT DEFAULT '12 herhalingen' NOT NULL,
+    created_at     TEXT DEFAULT (datetime('now')) NOT NULL,
+    UNIQUE (user_id, name),
+    CHECK (category IN ('Bovenlichaam', 'Onderlichaam', 'Buikspieren', 'Cardio', 'Lenigheid', 'Overig')),
+    CHECK (default_sets BETWEEN 1 AND 100),
+    CHECK (length(trim(name)) BETWEEN 1 AND 100),
+    CHECK (length(trim(default_target)) BETWEEN 1 AND 40)
+);
+
+CREATE INDEX idx_exercises_user
+    ON exercises (user_id);
+
+CREATE TABLE reminders
+(
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id       INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+    title         TEXT NOT NULL,
+    reminder_time TEXT NOT NULL,
+    weekdays      TEXT DEFAULT '1,2,3,4,5,6,7' NOT NULL,
+    is_active     INTEGER DEFAULT 1 NOT NULL,
+    created_at    TEXT DEFAULT (datetime('now')) NOT NULL,
+    CHECK (length(trim(title)) BETWEEN 1 AND 100),
+    CHECK (reminder_time GLOB '[0-2][0-9]:[0-5][0-9]'),
+    CHECK (reminder_time BETWEEN '00:00' AND '23:59'),
+    CHECK (weekdays GLOB '[1-7]*' AND length(weekdays) BETWEEN 1 AND 13),
+    CHECK (is_active IN (0, 1))
+);
+
+CREATE INDEX idx_reminders_user
+    ON reminders (user_id);
+
 CREATE TABLE email_verification_tokens
 (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
     email      TEXT COLLATE NOCASE NOT NULL,
     token_hash TEXT NOT NULL UNIQUE,
-    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
-    expires_at INTEGER NOT NULL,
-    used_at    INTEGER,
+    created_at TEXT DEFAULT (datetime('now')) NOT NULL,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
     CHECK (expires_at > created_at),
     CHECK (used_at IS NULL OR used_at BETWEEN created_at AND expires_at)
 );
@@ -79,7 +142,7 @@ CREATE TABLE food_entries
     protein_g           REAL,
     carbs_g             REAL,
     fat_g               REAL,
-    created_at          INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    created_at          TEXT DEFAULT (datetime('now')) NOT NULL,
     CHECK (calories >= 0),
     CHECK (carbs_g >= 0),
     CHECK (
@@ -105,9 +168,9 @@ CREATE TABLE images
     size_bytes        INTEGER NOT NULL,
     purpose           TEXT DEFAULT 'other' NOT NULL,
     caption           TEXT,
-    taken_at          INTEGER,
-    created_at        INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
-    CHECK (mime_type IN ('image/jpeg', 'image/png', 'image/webp')),
+    taken_at TEXT,
+    created_at        TEXT DEFAULT (datetime('now')) NOT NULL,
+    CHECK (mime_type IN ('image/jpeg', 'image/png', 'image/gif', 'image/webp')),
     CHECK (purpose IN ('avatar', 'progress', 'other')),
     CHECK (size_bytes > 0)
 );
@@ -124,9 +187,9 @@ CREATE TABLE password_reset_tokens
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
     token_hash TEXT NOT NULL UNIQUE,
-    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
-    expires_at INTEGER NOT NULL,
-    used_at    INTEGER,
+    created_at TEXT DEFAULT (datetime('now')) NOT NULL,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
     CHECK (expires_at > created_at),
     CHECK (used_at IS NULL OR used_at BETWEEN created_at AND expires_at)
 );
@@ -142,9 +205,9 @@ CREATE TABLE sessions
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
     token_hash TEXT NOT NULL UNIQUE,
-    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
-    expires_at INTEGER NOT NULL,
-    revoked_at INTEGER,
+    created_at TEXT DEFAULT (datetime('now')) NOT NULL,
+    expires_at TEXT NOT NULL,
+    revoked_at TEXT,
     CHECK (expires_at > created_at),
     CHECK (revoked_at IS NULL OR revoked_at >= created_at)
 );
@@ -188,7 +251,7 @@ CREATE TABLE weight_entries
     entry_date TEXT NOT NULL,
     weight_kg  REAL NOT NULL,
     notes      TEXT,
-    created_at INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    created_at TEXT DEFAULT (datetime('now')) NOT NULL,
     UNIQUE (user_id, entry_date),
     CHECK (
         entry_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
@@ -203,12 +266,12 @@ CREATE TABLE workouts
     user_id          INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
     agenda_event_id  INTEGER UNIQUE,
     activity         TEXT NOT NULL,
-    performed_at     INTEGER NOT NULL,
+    performed_at TEXT NOT NULL,
     duration_seconds INTEGER NOT NULL,
     distance_meters  REAL,
     calories_burned  INTEGER,
     notes            TEXT,
-    created_at       INTEGER DEFAULT (CAST(strftime('%s', 'now') AS INTEGER)) NOT NULL,
+    created_at       TEXT DEFAULT (datetime('now')) NOT NULL,
     FOREIGN KEY (user_id, agenda_event_id)
         REFERENCES agenda_events (user_id, id),
     CHECK (calories_burned >= 0),
@@ -232,8 +295,8 @@ VALUES (
            'admin',
            '$2y$12$v/BeSuF1cIJydIjqoddCXuNDuCN8S28Aw00DBnvbd1RFMJeNdRVmi',
            NULL,
-           1793703784,
-           1793703784,
+           '2026-11-03 11:03:04',
+           '2026-11-03 11:03:04',
            NULL
        );
 
