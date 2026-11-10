@@ -92,7 +92,19 @@
 
                         <?php
 
-                  //hier zo beginen met het forach loop van GetWeeklyCalorieTotals(); in db helper.
+
+
+
+                             $rows = GetTodayWorkoutSqedual();
+                             foreach ($rows as $row) {
+
+                                 echo "<dt>" . $row['title'] . "</dt>";
+
+                             }
+
+
+
+
                         ?>
                         <div class="flex justify-between gap-4"><dt class="text-neutral-600 dark:text-gray-300">Afgerond</dt><dd class="font-semibold">1 / 3</dd></div>
                         <div class="flex justify-between gap-4"><dt class="text-neutral-600 dark:text-gray-300">Volgende herinnering</dt><dd class="font-semibold">18:30</dd></div>

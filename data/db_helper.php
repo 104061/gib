@@ -528,6 +528,14 @@ function GetTodayWorkoutSqedual(){
     return $todayWorkouts;
 }
 
+function CreateWorkoutSqedual($userId, $discription, $startDate, $endDate){
+    global $conn;
+    $query = "INSERT INTO agenda_events (title, discription, starts_at, ends_at) VALUES(:title, :discription, :start, :end)";
+    $stmt = $conn->prepare($query);
+    $stmt->execute([ 'title' => $discription, 'discription' => $startDate, 'start' => $endDate]);
+
+}
+
 
 
 
