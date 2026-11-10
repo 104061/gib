@@ -32,19 +32,28 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /* ---------- Theme + rainbow (applies on all pages via localStorage) ---------- */
+    /* ---------- Theme (applies on all pages via localStorage) ---------- */
     function setTheme(value) {
         localStorage.setItem("theme", value);
-        window.applyTheme();
-    }
-    function setRainbow(on) {
-        localStorage.setItem("rainbow", on ? "1" : "0");
         window.applyTheme();
     }
 
     $("dark-mode").value = localStorage.getItem("theme") || "system";
     $("dark-mode").addEventListener("change", (e) => setTheme(e.target.value));
-    $("rainbow-buttons").addEventListener("change", (e) => setRainbow(e.target.checked));
+
+    /* ---------- Hardcore rainbow (same switch as the old rainbow setting) ---------- */
+    const rainbowToggle = $("hardcore-rainbow");
+    if (rainbowToggle) {
+        const rainbowOn = typeof window.isHardcoreRainbowEnabled === "function"
+            ? window.isHardcoreRainbowEnabled()
+            : localStorage.getItem("rainbow") === "1";
+        rainbowToggle.checked = rainbowOn;
+        rainbowToggle.addEventListener("change", (e) => {
+            if (typeof window.setHardcoreRainbow === "function") {
+                window.setHardcoreRainbow(e.target.checked);
+            }
+        });
+    }
 
     /* ---------- Tabs ---------- */
     const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -111,10 +120,19 @@ document.addEventListener("DOMContentLoaded", () => {
             $("workout-goal").value = data.workout_goal ?? "";
             $("dark-mode").value = data.theme;
             $("animations").checked = data.animations;
-            $("rainbow-buttons").checked = data.rainbow;
+
+            if (rainbowToggle) {
+                const savedRainbow = !!data.rainbow;
+                rainbowToggle.checked = savedRainbow;
+                rainbowToggle.defaultChecked = savedRainbow;
+                if (typeof window.setHardcoreRainbow === "function" &&
+                    typeof window.isHardcoreRainbowEnabled === "function" &&
+                    window.isHardcoreRainbowEnabled() !== savedRainbow) {
+                    window.setHardcoreRainbow(savedRainbow);
+                }
+            }
 
             setTheme(data.theme);
-            setRainbow(data.rainbow);
             showAvatar(data.avatar);
 
             document.dispatchEvent(new Event("settings:loaded"));

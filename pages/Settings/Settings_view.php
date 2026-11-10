@@ -12,7 +12,20 @@ if (empty($_SESSION['loggedIn'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account settings</title>
     <script src="../javascript/theme.js"></script>
-    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme.css" id="rainbow-theme" media="not all">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rainbow") === "1") {
+                    var rainbowTheme = document.getElementById("rainbow-theme");
+                    if (rainbowTheme) rainbowTheme.media = "all";
+                    document.documentElement.classList.add("rainbow");
+                }
+            } catch (error) {
+                /* localStorage can be unavailable in private mode. */
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="../../src/output.css">
     <script src="script/settings.js" defer></script>
     <link rel="stylesheet" href="css/settings.css">
@@ -379,17 +392,16 @@ if (empty($_SESSION['loggedIn'])) {
                                 checked
                                 class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 text-purple-900">
                     </label>
-                    <label for="rainbow-buttons"
+
+                    <label for="hardcore-rainbow"
                            class="flex cursor-pointer flex-col items-start gap-2 text-xs">
-                        Rainbow buttons
+                        Hardcore rainbow
                         <input
-                                id="rainbow-buttons"
-                                name="rainbow_buttons"
+                                id="hardcore-rainbow"
+                                name="hardcore_rainbow"
                                 type="checkbox"
                                 class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 text-purple-900">
                     </label>
-
-
                     <button type="submit" class="btn settings-save">
                         Save
                     </button>

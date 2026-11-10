@@ -265,7 +265,21 @@
                 gap: 0 !important;
             }
         }
-    </style>   <link rel="stylesheet" href="../css/theme.css">
+    </style>
+    <link rel="stylesheet" href="../css/theme.css" id="rainbow-theme" media="not all">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rainbow") === "1") {
+                    var rainbowTheme = document.getElementById("rainbow-theme");
+                    if (rainbowTheme) rainbowTheme.media = "all";
+                    document.documentElement.classList.add("rainbow");
+                }
+            } catch (error) {
+                /* localStorage can be unavailable in private mode. */
+            }
+        })();
+    </script>
 </head>
 <body class="trackcal-page flex min-h-screen flex-col bg-stone-50 text-stone-900 dark:bg-gray-900 dark:text-gray-100">
 <?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>

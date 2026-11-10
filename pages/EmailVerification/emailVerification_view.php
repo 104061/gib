@@ -8,7 +8,20 @@
     <title>Document</title>
     <link rel="stylesheet" href="../../src/output.css">
     <script src="../javascript/theme.js"></script>
-    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme.css" id="rainbow-theme" media="not all">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rainbow") === "1") {
+                    var rainbowTheme = document.getElementById("rainbow-theme");
+                    if (rainbowTheme) rainbowTheme.media = "all";
+                    document.documentElement.classList.add("rainbow");
+                }
+            } catch (error) {
+                /* localStorage can be unavailable in private mode. */
+            }
+        })();
+    </script>
 </head>
 
 

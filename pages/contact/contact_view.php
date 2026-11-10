@@ -10,7 +10,20 @@
     <link rel="stylesheet" href="css/contact.css">
     <script src="script/contact.js" defer></script>
     <script src="../javascript/theme.js"></script>
-    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme.css" id="rainbow-theme" media="not all">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rainbow") === "1") {
+                    var rainbowTheme = document.getElementById("rainbow-theme");
+                    if (rainbowTheme) rainbowTheme.media = "all";
+                    document.documentElement.classList.add("rainbow");
+                }
+            } catch (error) {
+                /* localStorage can be unavailable in private mode. */
+            }
+        })();
+    </script>
 
 </head>
 <body class="contact-page m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900 dark:text-stone-100">

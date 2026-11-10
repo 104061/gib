@@ -124,7 +124,7 @@ switch ($action) {
                 numberOrNull($_POST['workout_goal'] ?? ''),
                 $theme,
                 isset($_POST['animations']) ? 1 : 0,
-                isset($_POST['rainbow_buttons']) ? 1 : 0,
+                isset($_POST['hardcore_rainbow']) ? 1 : 0,
                 $userId,
             ]);
 

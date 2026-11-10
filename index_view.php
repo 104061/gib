@@ -10,7 +10,20 @@
     <link rel="stylesheet" href="./src/output.css">
     <link rel="stylesheet" href="./pages/css/global.css">
     <script src="pages/javascript/theme.js"></script>
-    <link rel="stylesheet" href="pages/css/theme.css">
+    <link rel="stylesheet" href="pages/css/theme.css" id="rainbow-theme" media="not all">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("rainbow") === "1") {
+                    var rainbowTheme = document.getElementById("rainbow-theme");
+                    if (rainbowTheme) rainbowTheme.media = "all";
+                    document.documentElement.classList.add("rainbow");
+                }
+            } catch (error) {
+                /* localStorage can be unavailable in private mode. */
+            }
+        })();
+    </script>
 
 </head>
 <body>
@@ -34,6 +47,7 @@
             </div>
         </div>
     </hero>
+</section>
     <section class="bg-white dark:bg-gray-800">
         <div class="gap-16 items-center py-8 px-4 mx-auto max-w-screen-xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
             <div class="grid grid-cols-2 gap-4 mt-8">
@@ -55,7 +69,7 @@
                 <p>Sla favoriete maaltijden op en herken patronen in je eetgewoonten, zonder ieder gerecht opnieuw in te voeren. Gebruik de informatie als hulpmiddel, niet als strenge regel: voedingswaarden zijn schattingen en jouw behoeften verschillen per persoon en per dag.</p>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-8">
-                <img class="w-full rounded-lg" src="https://w0.peakpx.com/wallpaper/972/522/HD-wallpaper-greek-salad-food-healthy-cheese-spoon-tomato-olives-cucumber-diet.jpg">
+                <img class="w-full rounded-lg" src="https://i.pinimg.com/736x/b7/e7/24/b7e724e2c30e2154b62269ae49461011.jpg">
                 <img class="mt-4 w-full lg:mt-10 rounded-lg" src="https://i.pinimg.com/236x/96/14/46/961446cccb249c64b592cba3c3ad24b1.jpg">
             </div>
         </div>
@@ -303,7 +317,6 @@
         </div>
     </section>
     <?php include __DIR__ . '/ui/footer.php'; ?>
-</section>
 
 </body>
 
