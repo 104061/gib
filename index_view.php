@@ -14,7 +14,7 @@
 
 </head>
 <body>
-<?php include __DIR__ . '/ui/navigation.php'; ?>
+<?php require __DIR__ . '/ui/navigation.php'; ?>
 <section class="bg-amber-100" id="hero">
     <hero>
         <div

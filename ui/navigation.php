@@ -77,11 +77,42 @@ $navItems = [
                 >
                     <span class="sr-only">Gebruikersmenu openen</span>
 
+
+                    <?php
+
+
+
+
+                    if(isset($_SESSION['id']) && avatarUrl($_SESSION['id'],  "/media/avatars/") != null){
+
+
+                        ?>
+
+
+
+
+
+
+                    <img
+                            class="w-8 h-8 rounded-full"
+                            src="<?php echo htmlspecialchars(avatarUrl($_SESSION['id'],  __DIR__ . "../../media/avatars/"), ENT_QUOTES, 'UTF-8'); ?>"
+                            alt="user photo"
+                    />
+
+                    <?php }else{
+
+
+
+
+                        ?>
+
                     <img
                             class="w-8 h-8 rounded-full"
                             src="<?php echo htmlspecialchars($profileImg, ENT_QUOTES, 'UTF-8'); ?>"
                             alt="user photo"
                     />
+
+                    <?php  } ?>
                 </button>
 
                 <div

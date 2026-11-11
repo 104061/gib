@@ -558,3 +558,15 @@ function CreateWorkoutSqedual($userId, $title, $startDate, $endDate = null, $set
 
     return (int) $conn->lastInsertId();
 }
+
+
+function avatarUrl($userId, $dir)
+{
+    foreach (['jpg', 'png', 'gif', 'webp'] as $ext) {
+        $file = $dir. $userId . "." . $ext;
+        if (file_exists($file)) {
+            return "../../media/avatars/$userId.$ext?v=" . filemtime($file);
+        }
+    }
+    return null;
+}

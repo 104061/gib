@@ -399,9 +399,7 @@ if (empty($_SESSION['loggedIn'])) {
     </main>
 </section>
 
-<div class="settings-footer w-full shrink-0">
-    <?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
-</div>
+
 
 <div class="toast toast-end z-50">
     <div
@@ -450,6 +448,8 @@ if (empty($_SESSION['loggedIn'])) {
          */
         document.addEventListener("settings:loaded", syncBackgroundMotion);
     });
-</script>
+</script><div class="settings-footer w-full shrink-0">
+    <?php include dirname(__DIR__, 2) . '/ui/footer.php'; ?>
+</div>
 </body>
 </html>
