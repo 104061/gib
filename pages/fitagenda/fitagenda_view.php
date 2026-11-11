@@ -1,4 +1,13 @@
-<?php    session_start();   ?>
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (empty($_SESSION['loggedIn']) || empty($_SESSION['id'])) {
+    header("Location: ../signInPage/signInPage.php");
+    exit;
+}
+?>
 <!doctype html>
 <html lang="nl" data-logged-in="<?php echo !empty($_SESSION['loggedIn']) ? '1' : '0'; ?>">
 <head>
