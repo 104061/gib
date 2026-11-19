@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/signIn.css">
 
 </head>
+<body class="antialiased">
 <div class="min-h-screen flex flex-col"><?php include dirname(__DIR__, 2) . '/ui/navigation.php'; ?>
 
 
@@ -128,7 +129,7 @@
                                 First Name
                             </label>
                             <input id="voornaam" name="voornaam" type="text" required placeholder="John"
-                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
+                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
                                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                                           dark:focus:ring-indigo-400 dark:focus:border-indigo-400
                                           transition duration-200">
@@ -140,7 +141,7 @@
                                 Last Name
                             </label>
                             <input id="achternaam" name="achternaam" type="text" required placeholder="Doe"
-                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
+                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
                                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                                           dark:focus:ring-indigo-400 dark:focus:border-indigo-400
                                           transition duration-200">
@@ -152,7 +153,7 @@
                                 Display Name
                             </label>
                             <input id="displayName" name="displayName" type="text" required placeholder="johndoe"
-                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
+                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
                                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                                           dark:focus:ring-indigo-400 dark:focus:border-indigo-400
                                           transition duration-200">
@@ -164,7 +165,7 @@
                                 Email
                             </label>
                             <input id="email" name="email" type="email" required placeholder="you@example.com"
-                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
+                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
                                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                                           dark:focus:ring-indigo-400 dark:focus:border-indigo-400
                                           transition duration-200">
@@ -176,7 +177,7 @@
                                 Password
                             </label>
                             <input id="password" name="password" type="password" required minlength="8" placeholder="••••••••"
-                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
+                                   class="block w-full px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 bg-gray-50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg
                                           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                                           dark:focus:ring-indigo-400 dark:focus:border-indigo-400
                                           transition duration-200">
@@ -214,7 +215,7 @@
             </div>
 
             <!-- Subtle footer text -->
-            <p class="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">
+            <p class="mt-6 text-center text-xs text-stone-600 dark:text-gray-400">
                 &copy; <?= date('Y') ?> GIB. All rights reserved.
             </p>
         </div>

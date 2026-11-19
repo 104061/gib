@@ -10,7 +10,7 @@
         <p class="text-sm text-gray-200">© 2026. Alle rechten voorbehouden.</p>
 
         <div class="flex -mx-2">
-            <a href="#" class="mx-2 text-gray-600 transition-colors duration-300 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400" aria-label="Reddit">
+            <a href="#" class="mx-2 text-gray-300 transition-colors duration-300 hover:text-blue-400" aria-label="Reddit">
                 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" fill="none"
                      xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -19,7 +19,7 @@
                 </svg>
             </a>
 
-            <a href="#" class="mx-2 text-gray-600 transition-colors duration-300 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400" aria-label="Facebook">
+            <a href="#" class="mx-2 text-gray-300 transition-colors duration-300 hover:text-blue-400" aria-label="Facebook">
                 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" fill="none"
                      xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -28,7 +28,7 @@
                 </svg>
             </a>
 
-            <a href="#" class="mx-2 text-gray-600 transition-colors duration-300 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400" aria-label="Github">
+            <a href="#" class="mx-2 text-gray-300 transition-colors duration-300 hover:text-blue-400" aria-label="Github">
                 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" fill="none"
                      xmlns="http://www.w3.org/2000/svg">
                     <path

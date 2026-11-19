@@ -33,17 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['csrf'] ?? '') !== $_SESSIO
 $conn->prepare("INSERT OR IGNORE INTO user_settings (user_id) VALUES (?)")->execute([$userId]);
 
 $avatarDir = dirname(__DIR__, 2) . "/media/avatars/";
-
-function avatarUrl($userId, $dir)
-{
-    foreach (['jpg', 'png', 'gif', 'webp'] as $ext) {
-        $file = $dir . $userId . "." . $ext;
-        if (file_exists($file)) {
-            return "../../media/avatars/$userId.$ext?v=" . filemtime($file);
-        }
-    }
-    return null;
-}
+// avatarUrl() lives in data/db_helper.php (declaring it here too is a fatal error).
 
 function numberOrNull($value)
 {

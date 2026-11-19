@@ -16,6 +16,16 @@ $baseUrl = rtrim($baseUrl, '/');
 $profileImg = $baseUrl . '/media/gibLogo.png';
 $logoImg = $baseUrl . '/media/gibLogo.png';
 
+// Use the uploaded avatar when there is one. avatarUrl() checks the real
+// folder on disk and returns a "../../media/..." URL, which is only right for
+// pages two levels deep, so rebuild it from $baseUrl to work on every page.
+if (!empty($_SESSION['id'])) {
+    $avatar = avatarUrl($_SESSION['id'], dirname(__DIR__) . '/media/avatars/');
+    if ($avatar !== null) {
+        $profileImg = $baseUrl . '/' . substr($avatar, strlen('../../'));
+    }
+}
+
 $navItems = [
         [
                 'label' => 'Membership',
@@ -77,42 +87,11 @@ $navItems = [
                 >
                     <span class="sr-only">Gebruikersmenu openen</span>
 
-
-                    <?php
-
-
-
-
-                    if(isset($_SESSION['id']) && avatarUrl($_SESSION['id'],  "/media/avatars/") != null){
-
-
-                        ?>
-
-
-
-
-
-
                     <img
-                            class="w-8 h-8 rounded-full"
-                            src="<?php echo htmlspecialchars(avatarUrl($_SESSION['id'],  __DIR__ . "../../media/avatars/"), ENT_QUOTES, 'UTF-8'); ?>"
-                            alt="user photo"
-                    />
-
-                    <?php }else{
-
-
-
-
-                        ?>
-
-                    <img
-                            class="w-8 h-8 rounded-full"
+                            class="w-8 h-8 rounded-full object-cover"
                             src="<?php echo htmlspecialchars($profileImg, ENT_QUOTES, 'UTF-8'); ?>"
                             alt="user photo"
                     />
-
-                    <?php  } ?>
                 </button>
 
                 <div

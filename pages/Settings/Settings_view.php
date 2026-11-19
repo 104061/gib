@@ -19,7 +19,7 @@ if (empty($_SESSION['loggedIn'])) {
 
 </head>
 
-<body class="m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900">
+<body class="m-0 flex min-h-screen flex-col bg-amber-100 dark:bg-gray-800 font-sans text-stone-900 dark:text-gray-100">
 
 <!-- Decorative background only. Hidden from assistive technology. -->
 <div class="settings-background" aria-hidden="true">
@@ -360,7 +360,7 @@ if (empty($_SESSION['loggedIn'])) {
                         <select id="dark-mode"
                                 name="dark_mode"
                                 type="dropdown"
-                                class="dropdown rounded border-stone-200 bg-white dark:bg-gray-400 text-purple-900 hover:bg-gray-600">
+                                class="dropdown rounded border-stone-200 bg-white text-purple-900 hover:bg-amber-50 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600">
                             <option value="system">Default</option>
                             <option value="light">Light Mode</option>
                             <option value="dark">Dark Mode</option>
@@ -377,7 +377,7 @@ if (empty($_SESSION['loggedIn'])) {
                                 name="animations"
                                 type="checkbox"
                                 checked
-                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 text-purple-900">
+                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white text-purple-900 dark:border-gray-500 dark:bg-gray-700 dark:text-violet-300">
                     </label>
                     <label for="rainbow-buttons"
                            class="flex cursor-pointer flex-col items-start gap-2 text-xs">
@@ -386,7 +386,7 @@ if (empty($_SESSION['loggedIn'])) {
                                 id="rainbow-buttons"
                                 name="rainbow_buttons"
                                 type="checkbox"
-                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white dark:bg-gray-400 text-purple-900">
+                                class="checkbox checkbox-xs rounded-none border-stone-200 bg-white text-purple-900 dark:border-gray-500 dark:bg-gray-700 dark:text-violet-300">
                     </label>
 
 
@@ -407,7 +407,7 @@ if (empty($_SESSION['loggedIn'])) {
             role="status"
             aria-live="polite"
             hidden
-            class="alert max-w-sm border border-purple-200 bg-white text-sm text-stone-900 shadow-lg">
+            class="alert max-w-sm border border-purple-200 bg-white text-sm text-stone-900 shadow-lg dark:border-violet-800 dark:bg-gray-800 dark:text-white">
         <span id="feedback-message"></span>
     </div>
 </div>

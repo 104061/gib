@@ -57,3 +57,4 @@
 /node_modules/to-regex-range/
 /node_modules/vanilla-calendar-pro/
 /node_modules/.package-lock.json
+/data/db.sqlite
