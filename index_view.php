@@ -51,7 +51,7 @@
         <div class="gap-16 items-center py-8 px-4 mx-auto max-w-screen-xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
             <div class="font-light text-gray-500 sm:text-lg dark:text-gray-400">
                 <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">TrackCal: inzicht in wat je eet</h2>
-                <p class="mb-4">Met TrackCal verzamel je jouw ontbijt, lunch, avondeten en tussendoortjes in een handig voedingsdagboek. Voeg producten en porties toe en krijg een schatting van je dagelijkse calorie-inname. Bekijk daarnaast de verdeling van eiwitten, koolhydraten en vetten.</p>
+                <p class="mb-4">Met TrackCal verzamel je jouw ontbijt, lunch, avondeten en tussendoortjes in een handig voedingsdagboek. Je vult de eiwitten, koolhydraten en vetten in en TrackCal berekent daar zelf de calorieën bij. Zo zie je meteen hoeveel ruimte je nog hebt binnen je dagelijkse doel.</p>
                 <p>Sla favoriete maaltijden op en herken patronen in je eetgewoonten, zonder ieder gerecht opnieuw in te voeren. Gebruik de informatie als hulpmiddel, niet als strenge regel: voedingswaarden zijn schattingen en jouw behoeften verschillen per persoon en per dag.</p>
             </div>
             <div class="grid grid-cols-2 gap-4 mt-8">
@@ -116,7 +116,7 @@
                             <span>Altijd gratis: <span class="font-semibold">geen betaalgegevens nodig</span></span>
                         </li>
                     </ul>
-                    <a href="#" class="text-white bg-blue-900 hover:bg-primary-700 focus:ring-4 focus:ring-primary-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:text-white  dark:focus:ring-primary-900">Start gratis</a>
+                    <a href="#" class="text-white bg-blue-900 hover:bg-blue-800 focus:ring-4 focus:ring-blue-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-violet-700 dark:hover:bg-violet-600 dark:focus:ring-violet-900">Start gratis</a>
                 </div>
                 <!-- Pricing Card -->
                 <div class="flex flex-col p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
@@ -154,7 +154,7 @@
                             <span>Voortgang: <span class="font-semibold">uitgebreide weekoverzichten</span></span>
                         </li>
                     </ul>
-                    <a href="#" class="text-white bg-blue-900 hover:bg-primary-700 focus:ring-4 focus:ring-primary-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:text-white  dark:focus:ring-primary-900">Kies Plus</a>
+                    <a href="#" class="text-white bg-blue-900 hover:bg-blue-800 focus:ring-4 focus:ring-blue-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-violet-700 dark:hover:bg-violet-600 dark:focus:ring-violet-900">Kies Plus</a>
                 </div>
                 <!-- Pricing Card -->
                 <div class="flex flex-col p-6 mx-auto max-w-lg text-center text-gray-900 bg-white rounded-lg border border-gray-100 shadow dark:border-gray-600 xl:p-8 dark:bg-gray-800 dark:text-white">
@@ -192,7 +192,7 @@
                             <span>Jouw gegevens: <span class="font-semibold">exporteren en vergelijken</span></span>
                         </li>
                     </ul>
-                    <a href="#" class="text-white bg-blue-900 hover:bg-primary-700 focus:ring-4 focus:ring-primary-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:text-white  dark:focus:ring-primary-900">Kies Compleet</a>
+                    <a href="#" class="text-white bg-blue-900 hover:bg-blue-800 focus:ring-4 focus:ring-blue-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-violet-700 dark:hover:bg-violet-600 dark:focus:ring-violet-900">Kies Compleet</a>
                 </div>
             </div>
         </div>
@@ -216,11 +216,11 @@
                                 <blockquote class="relative">
                                     <p class="text-lg tracking-tight text-slate-900 dark:text-slate-50">Ik vergat steeds met welke gewichten ik had getraind. Met FiTracker zie ik mijn vorige workout meteen terug. Handig om mijn volgende training te plannen en kleine stappen vooruit te zien.</p>
                                 </blockquote>
-                                <figcaption class="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-6">
+                                <figcaption class="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-6 dark:border-gray-600">
                                     <div>
                                         <div class="font-display text-base text-slate-900 dark:text-slate-50">Thomas</div>
                                     </div>
-                                    <div class="overflow-hidden rounded-full bg-slate-50">
+                                    <div class="overflow-hidden rounded-full bg-slate-50 dark:bg-gray-600">
                                         <img alt="" class="h-14 w-14 object-cover" style="color:transparent" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNVg5rc6w3LH8Hp2RM8AJsSr-AEAhp_nhThTBZC35awJh7WyZ8XWujWHsY&s=10">
                                     </div>
                                 </figcaption>
@@ -240,11 +240,11 @@
                                 <blockquote class="relative">
                                     <p class="text-lg tracking-tight text-slate-900 dark:text-slate-50">Met TrackCal heb ik mijn maaltijden op een plek staan. Vooral het opslaan van mijn vaste ontbijt scheelt tijd. Ik gebruik het om overzicht te krijgen, zonder dat eten alleen om cijfers draait.</p>
                                 </blockquote>
-                                <figcaption class="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-6">
+                                <figcaption class="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-6 dark:border-gray-600">
                                     <div>
                                         <div class="font-display text-base text-slate-900 dark:text-slate-50">Chester</div>
                                     </div>
-                                    <div class="overflow-hidden rounded-full bg-slate-50">
+                                    <div class="overflow-hidden rounded-full bg-slate-50 dark:bg-gray-600">
                                         <img alt="" class="h-14 w-14 object-cover" style="color:transparent" src="https://www.billboard.com/wp-content/uploads/media/05-bw-chester-bennington-performs-2017-billboard-1548.jpg">
                                     </div>
                                 </figcaption>
@@ -264,11 +264,11 @@
                                 <blockquote class="relative">
                                     <p class="text-lg tracking-tight text-slate-900 dark:text-slate-50">Na een avond leren bleef ik vaak maar doorscrollen. Nu zet ik met ZenMode tien minuten natuurgeluiden aan en leg ik mijn telefoon weg. Een fijne manier om de dag rustig af te sluiten.</p>
                                 </blockquote>
-                                <figcaption class="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-6">
+                                <figcaption class="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-6 dark:border-gray-600">
                                     <div>
                                         <div class="font-display text-base text-slate-900 dark:text-slate-50">Greta</div>
                                     </div>
-                                    <div class="overflow-hidden rounded-full bg-slate-50">
+                                    <div class="overflow-hidden rounded-full bg-slate-50 dark:bg-gray-600">
                                         <img alt="" class="h-14 w-14 object-cover" style="color:transparent" src="https://pyxis.nymag.com/v1/imgs/a5f/c48/63df7c9e3b3837e474de4658bf759d2b38-30-greta-thunberg.rsquare.w400.jpg">
                                     </div>
                                 </figcaption>
@@ -291,13 +291,13 @@
                             <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                                 <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
                             </div>
-                            <input class="block p-3 pl-10 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 sm:rounded-none sm:rounded-l-lg focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" placeholder="Vul je e-mailadres in" type="email" id="email" required="">
+                            <input class="block p-3 pl-10 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 sm:rounded-none sm:rounded-l-lg placeholder-gray-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-violet-500 dark:focus:border-violet-500" placeholder="Vul je e-mailadres in" type="email" id="email" required="">
                         </div>
                         <div>
-                            <button type="submit" class="py-3 px-5 w-full text-sm font-medium text-center text-white rounded-lg border cursor-pointer bg-blue-900 border-primary-600 sm:rounded-none sm:rounded-r-lg hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Aanmelden</button>
+                            <button type="submit" class="py-3 px-5 w-full text-sm font-medium text-center text-white rounded-lg border cursor-pointer bg-blue-900 border-blue-900 sm:rounded-none sm:rounded-r-lg hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:bg-violet-700 dark:border-violet-700 dark:hover:bg-violet-600 dark:focus:ring-violet-800">Aanmelden</button>
                         </div>
                     </div>
-                    <div class="mx-auto max-w-screen-sm text-sm text-left text-gray-500 newsletter-form-footer dark:text-gray-300">Je kunt je op elk moment afmelden. Meer weten over het gebruik van je gegevens? <a href="#" class="font-medium text-primary-600 dark:text-primary-500 hover:underline">Lees onze privacyverklaring</a>.</div>
+                    <div class="mx-auto max-w-screen-sm text-sm text-left text-gray-500 newsletter-form-footer dark:text-gray-300">Je kunt je op elk moment afmelden. Meer weten over het gebruik van je gegevens? <a href="#" class="font-medium text-blue-900 dark:text-violet-300 hover:underline">Lees onze privacyverklaring</a>.</div>
                 </form>
             </div>
         </div>

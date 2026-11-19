@@ -26,6 +26,22 @@ function TrackcalValidDate($value)
     return $date && $date->format('Y-m-d') === $value ? $value : date('Y-m-d');
 }
 
+function TrackcalMacroValue($value)
+{
+    if ($value === null || $value === '' || !is_numeric($value)) {
+        return null;
+    }
+
+    $number = (float)$value;
+
+    return $number >= 0 && $number <= 1000 ? round($number, 1) : null;
+}
+
+function TrackcalCaloriesFromMacros($proteinG, $carbsG, $fatG)
+{
+    return (int)round($proteinG * 4 + $carbsG * 4 + $fatG * 9);
+}
+
 $selectedDate = TrackcalValidDate($_GET['date'] ?? null);
 $message = '';
 
@@ -43,18 +59,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $foodName = trim($_POST['food_name'] ?? '');
         $servingDescription = trim($_POST['serving_description'] ?? '');
-        $calories = (float)($_POST['calories'] ?? 0);
-        $optionalNumber = static function ($value) {
-            if ($value === null || $value === '') {
-                return null;
-            }
+        $proteinG = TrackcalMacroValue($_POST['protein_g'] ?? null);
+        $carbsG = TrackcalMacroValue($_POST['carbs_g'] ?? null);
+        $fatG = TrackcalMacroValue($_POST['fat_g'] ?? null);
 
-            $number = (float)$value;
+        if ($foodName === '' || strlen($foodName) > 200) {
+            $message = 'Vul een naam voor het product in.';
+        } elseif ($proteinG === null || $carbsG === null || $fatG === null) {
+            $message = 'Vul eiwitten, koolhydraten en vetten in als getal van 0 of hoger.';
+        } elseif ($proteinG + $carbsG + $fatG <= 0) {
+            $message = 'Vul minstens één macro in, anders kunnen we de calorieën niet berekenen.';
+        } else {
+            $calories = TrackcalCaloriesFromMacros($proteinG, $carbsG, $fatG);
 
-            return $number >= 0 ? $number : null;
-        };
-
-        if ($foodName !== '' && strlen($foodName) <= 200 && $calories >= 0) {
             AddFoodEntry(
                 $userId,
                 $postDate,
@@ -62,13 +79,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $foodName,
                 $servingDescription,
                 $calories,
-                $optionalNumber($_POST['protein_g'] ?? null),
-                $optionalNumber($_POST['carbs_g'] ?? null),
-                $optionalNumber($_POST['fat_g'] ?? null)
+                $proteinG,
+                $carbsG,
+                $fatG
             );
-            $message = $foodName . ' toegevoegd aan je dagboek.';
-        } else {
-            $message = 'Vul een naam en een geldig aantal calorieën in.';
+            $message = $foodName . ' toegevoegd aan je dagboek (' . $calories . ' kcal).';
         }
     } elseif ($action === 'delete') {
         DeleteFoodEntry($userId, (int)($_POST['entry_id'] ?? 0));

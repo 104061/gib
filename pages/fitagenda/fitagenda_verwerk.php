@@ -18,7 +18,6 @@ if (empty($_SESSION['loggedIn']) || empty($_SESSION['id'])) {
 
 $userId = (int) $_SESSION['id'];
 $categories = ['Bovenlichaam', 'Onderlichaam', 'Buikspieren', 'Cardio', 'Lenigheid', 'Overig'];
-$presetExercises = ['opdrukken', 'kniebuigingen', 'plank', 'uitstappen', 'roeien met dumbbells', 'spreidsprongen'];
 
 if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(16));
@@ -33,6 +32,87 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['csrf'] ?? '') !== $_SESSIO
 function text($value, $maxLength)
 {
     return substr(trim((string) $value), 0, $maxLength);
+}
+
+function presetExercises()
+{
+    return [
+        [
+            'name' => 'Opdrukken',
+            'category' => 'Bovenlichaam',
+            'description' => 'Een oefening met je eigen lichaamsgewicht voor je borst, schouders en armen.',
+            'sets' => 3,
+            'target' => '12 herhalingen',
+        ],
+        [
+            'name' => 'Kniebuigingen',
+            'category' => 'Onderlichaam',
+            'description' => 'Een eenvoudige krachtoefening voor je benen en billen.',
+            'sets' => 3,
+            'target' => '12 herhalingen',
+        ],
+        [
+            'name' => 'Plank',
+            'category' => 'Buikspieren',
+            'description' => 'Houd deze houding vast om je romp- en buikspieren te trainen.',
+            'sets' => 3,
+            'target' => '45 sec.',
+        ],
+        [
+            'name' => 'Uitstappen',
+            'category' => 'Onderlichaam',
+            'description' => 'Een oefening op één been voor je balans en beenkracht.',
+            'sets' => 3,
+            'target' => '12 herhalingen',
+        ],
+        [
+            'name' => 'Roeien met dumbbells',
+            'category' => 'Bovenlichaam',
+            'description' => 'Een trekoefening om je rug en armen sterker te maken.',
+            'sets' => 3,
+            'target' => '10 herhalingen',
+        ],
+        [
+            'name' => 'Spreidsprongen',
+            'category' => 'Cardio',
+            'description' => 'Een oefening voor je hele lichaam die je hartslag verhoogt.',
+            'sets' => 3,
+            'target' => '30 sec.',
+        ],
+    ];
+}
+
+function ensurePresetExercises(PDO $conn, int $userId)
+{
+    $conn->exec("CREATE TABLE IF NOT EXISTS exercise_presets
+                 (
+                     user_id   INTEGER PRIMARY KEY REFERENCES users ON DELETE CASCADE,
+                     seeded_at TEXT DEFAULT (datetime('now')) NOT NULL
+                 )");
+
+    $stmt = $conn->prepare("SELECT 1 FROM exercise_presets WHERE user_id = ?");
+    $stmt->execute([$userId]);
+
+    if ($stmt->fetchColumn()) {
+        return;
+    }
+
+    $insert = $conn->prepare("INSERT OR IGNORE INTO exercises
+                              (user_id, name, category, description, default_sets, default_target)
+                              VALUES (?, ?, ?, ?, ?, ?)");
+
+    foreach (presetExercises() as $preset) {
+        $insert->execute([
+            $userId,
+            $preset['name'],
+            $preset['category'],
+            $preset['description'],
+            $preset['sets'],
+            $preset['target'],
+        ]);
+    }
+
+    $conn->prepare("INSERT OR IGNORE INTO exercise_presets (user_id) VALUES (?)")->execute([$userId]);
 }
 
 function validDate($value)
@@ -260,6 +340,8 @@ function fetchStats(PDO $conn, int $userId)
 switch ($action) {
 
     case 'list':
+        ensurePresetExercises($conn, $userId);
+
         reply(true, '', [
             'csrf' => $_SESSION['csrf'],
             'exercises' => fetchExercises($conn, $userId),
@@ -295,9 +377,6 @@ switch ($action) {
 
         if ($name === '') {
             reply(false, 'Vul een naam voor de oefening in.');
-        }
-        if (in_array(strtolower($name), $presetExercises, true)) {
-            reply(false, 'Deze oefening staat al bij de standaardoefeningen.');
         }
         if (!in_array($category, $categories, true)) {
             $category = 'Overig';
@@ -339,6 +418,36 @@ switch ($action) {
                 'default_target' => $target,
             ]),
         ]);
+
+    case 'exercise-restore-presets':
+        try {
+            $conn->prepare("DELETE FROM exercise_presets WHERE user_id = ?")->execute([$userId]);
+            ensurePresetExercises($conn, $userId);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            reply(false, 'Herstellen van de standaardoefeningen is mislukt.');
+        }
+
+        reply(true, 'De standaardoefeningen staan weer in je bibliotheek.', [
+            'exercises' => fetchExercises($conn, $userId),
+        ]);
+
+    case 'exercise-delete':
+        $id = (int) ($_POST['id'] ?? 0);
+
+        try {
+            $stmt = $conn->prepare("DELETE FROM exercises WHERE id = ? AND user_id = ?");
+            $stmt->execute([$id, $userId]);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            reply(false, 'Verwijderen van de oefening is mislukt.');
+        }
+
+        if ($stmt->rowCount() === 0) {
+            reply(false, 'Deze oefening bestaat niet meer.');
+        }
+
+        reply(true, 'Oefening is verwijderd.');
 
     case 'plan':
         $title = text($_POST['title'] ?? '', 200);

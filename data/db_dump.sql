@@ -92,6 +92,12 @@ CREATE TABLE exercises
 CREATE INDEX idx_exercises_user
     ON exercises (user_id);
 
+CREATE TABLE exercise_presets
+(
+    user_id   INTEGER PRIMARY KEY REFERENCES users ON DELETE CASCADE,
+    seeded_at TEXT DEFAULT (datetime('now')) NOT NULL
+);
+
 CREATE TABLE reminders
 (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -396,7 +396,7 @@
                     <div class="flex items-start justify-between gap-3">
                         <div>
                             <h3 class="font-semibold">Voeding toevoegen</h3>
-                            <p class="text-sm text-stone-600 dark:text-gray-300">Vul de gegevens van je maaltijd in.</p>
+                            <p class="text-sm text-stone-600 dark:text-gray-300">Vul de macro's van je maaltijd in, wij berekenen de calorieën.</p>
                         </div>
                         <button id="cancel-food-form" type="button" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-white dark:text-gray-300 dark:hover:bg-gray-700" aria-label="Formulier sluiten">&times;</button>
                     </div>
@@ -429,20 +429,21 @@
                             <input id="serving-description" name="serving_description" type="text" maxlength="100" placeholder="bijv. 1 kom (150 g)" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
-                            <label for="food-calories" class="mb-1 block text-sm font-medium">Calorieën (kcal)</label>
-                            <input id="food-calories" name="calories" type="number" min="0" max="10000" step="1" required placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <label for="food-protein" class="mb-1 block text-sm font-medium">Eiwitten (g)</label>
+                            <input id="food-protein" name="protein_g" type="number" min="0" max="1000" step="0.1" placeholder="0" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
-                            <label for="food-protein" class="mb-1 block text-sm font-medium">Eiwitten (g) <span class="font-normal text-stone-500">optioneel</span></label>
-                            <input id="food-protein" name="protein_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <label for="food-carbs" class="mb-1 block text-sm font-medium">Koolhydraten (g)</label>
+                            <input id="food-carbs" name="carbs_g" type="number" min="0" max="1000" step="0.1" placeholder="0" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
-                            <label for="food-carbs" class="mb-1 block text-sm font-medium">Koolhydraten (g) <span class="font-normal text-stone-500">optioneel</span></label>
-                            <input id="food-carbs" name="carbs_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <label for="food-fat" class="mb-1 block text-sm font-medium">Vetten (g)</label>
+                            <input id="food-fat" name="fat_g" type="number" min="0" max="1000" step="0.1" placeholder="0" required class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
                         </div>
                         <div>
-                            <label for="food-fat" class="mb-1 block text-sm font-medium">Vetten (g) <span class="font-normal text-stone-500">optioneel</span></label>
-                            <input id="food-fat" name="fat_g" type="number" min="0" max="1000" step="0.1" placeholder="0" class="w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-200 dark:focus:border-violet-500 dark:focus:ring-violet-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            <span class="mb-1 block text-sm font-medium">Calorieën (berekend)</span>
+                            <p class="flex items-baseline gap-1 rounded-lg border border-dashed border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-900 dark:border-violet-700 dark:bg-gray-900 dark:text-violet-200" role="status" aria-live="polite"><span id="food-calories-value">0</span><span class="text-xs font-normal text-stone-500 dark:text-gray-400">kcal</span></p>
+                            <p class="mt-1 text-xs text-stone-500 dark:text-gray-400">Automatisch berekend: eiwitten &times; 4 + koolhydraten &times; 4 + vetten &times; 9.</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2">
@@ -529,7 +530,13 @@
             mealList: document.getElementById('meal-list'),
             foodForm: document.getElementById('food-form'),
             message: document.getElementById('tracker-message'),
-            chart: document.getElementById('weekly-chart')
+            chart: document.getElementById('weekly-chart'),
+            calculatedCalories: document.getElementById('food-calories-value'),
+            macroInputs: [
+                document.getElementById('food-protein'),
+                document.getElementById('food-carbs'),
+                document.getElementById('food-fat')
+            ]
         };
 
         const mealLabels = {
@@ -630,7 +637,16 @@
                         const serving = document.createElement('p');
                         serving.className = 'mt-0.5 text-xs text-stone-500 dark:text-gray-400';
                         serving.textContent = entry.serving || 'Geen portie opgegeven';
+
+                        const macros = document.createElement('p');
+                        macros.className = 'mt-0.5 text-xs text-stone-500 dark:text-gray-400';
+                        macros.textContent = `E ${macroFormat.format(entry.protein || 0)} g · K ${macroFormat.format(entry.carbs || 0)} g · V ${macroFormat.format(entry.fat || 0)} g`;
+
                         details.append(name, serving);
+
+                        if ((entry.protein || 0) + (entry.carbs || 0) + (entry.fat || 0) > 0) {
+                            details.append(macros);
+                        }
 
                         const values = document.createElement('div');
                         values.className = 'flex shrink-0 items-center gap-3';
@@ -715,12 +731,34 @@
             renderSummary();
             renderMeals();
             renderWeeklyChart();
+            updateCalculatedCalories();
         }
 
         function closeFoodForm() {
             elements.foodForm.hidden = true;
             elements.foodForm.reset();
+            updateCalculatedCalories();
         }
+
+        function macroValue(input) {
+            const value = Number(input.value);
+
+            return Number.isFinite(value) && value > 0 ? value : 0;
+        }
+
+        function updateCalculatedCalories() {
+            const [protein, carbs, fat] = elements.macroInputs;
+            const calories = Math.round(
+                macroValue(protein) * 4 + macroValue(carbs) * 4 + macroValue(fat) * 9
+            );
+
+            elements.calculatedCalories.textContent = numberFormat.format(calories);
+        }
+
+        elements.macroInputs.forEach((input) => {
+            input.addEventListener('input', updateCalculatedCalories);
+            input.addEventListener('change', updateCalculatedCalories);
+        });
 
         document.getElementById('previous-day').addEventListener('click', () => {
             const date = parseDateKey(state.selectedDate || state.today);
